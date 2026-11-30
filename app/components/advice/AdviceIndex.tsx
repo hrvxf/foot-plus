@@ -135,8 +135,8 @@ export default function AdviceIndex({ topics, items }: { topics: AdviceIndexTopi
                 topic === item.id ? "bg-brand-wash font-semibold" : "font-medium hover:bg-brand-wash/60"
               }`}
             >
-              {item.title}
-              <span className="text-xs font-medium text-brand-muted">{item.count}</span>
+              {item.title}{" "}
+              <span className="text-xs font-medium text-brand-muted">{item.count}</span>{" "}
             </button>
           ))}
         </div>
@@ -168,7 +168,7 @@ export default function AdviceIndex({ topics, items }: { topics: AdviceIndexTopi
                     <span>
                       <span className="block font-heading text-[1.0625rem] font-semibold leading-[1.25] tracking-[-0.01em] text-brand-charcoal">
                         {item.title}
-                      </span>
+                      </span>{" "}
                       <span className="mt-0.5 block text-xs font-medium text-brand-muted">{item.readingTime}</span>
                     </span>
                     <span aria-hidden="true" className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-brand-wash font-bold text-brand-sageDeep">

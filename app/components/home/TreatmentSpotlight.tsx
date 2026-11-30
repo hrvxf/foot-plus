@@ -129,7 +129,7 @@ export default function TreatmentSpotlight() {
               className={`mt-6 inline-flex min-h-12 items-center rounded-full bg-white px-[22px] text-base font-semibold text-brand-sageDeep transition-colors hover:bg-brand-offwhite ${focusRing}`}
             >
               More about {homeServices[shown].title.toLowerCase()} →
-            </Link>
+            </Link>{" "}
             <Link
               href="/foot-care-services"
               className={`mt-7 flex min-h-11 items-center border-t border-white/20 pt-5 text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-[#A8E6B8] hover:text-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white`}

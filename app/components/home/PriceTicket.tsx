@@ -47,7 +47,7 @@ export default function PriceTicket() {
           id="prices-heading"
           className="mt-2.5 font-heading text-[2.125rem] font-semibold leading-[1.05] tracking-[-0.025em] text-white md:text-5xl"
         >
-          Simple,
+          Simple,{" "}
           <span className="block text-[#A8E6B8]">upfront prices.</span>
         </h2>
         <Ticket className="mx-auto mt-[26px] max-w-[330px]" />

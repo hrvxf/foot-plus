@@ -123,7 +123,7 @@ export default function VisitChat({
             id={`${id}-heading`}
             className="mt-3 font-heading text-[2.125rem] font-semibold leading-[1.05] tracking-[-0.02em] text-brand-charcoal md:text-5xl"
           >
-            Just send
+            Just send{" "}
             <span className="block text-brand-sage">a message.</span>
           </h2>
 
@@ -165,7 +165,7 @@ export default function VisitChat({
                       <span className="mb-0.5 block text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-brand-sageDark">
                         {practitioner}
                       </span>
-                    )}
+                    )}{" "}
                     {message.text}
                   </div>
                 </div>

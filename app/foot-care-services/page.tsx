@@ -237,7 +237,7 @@ function ChooseArea() {
               className="hidden h-[72px] w-[72px] shrink-0 rounded-full object-cover object-[center_15%] lg:block"
             />
             <span className="lg:min-w-0 lg:flex-1">
-              <span className="block font-heading text-xl font-semibold text-brand-charcoal lg:text-2xl">{location.name}</span>
+              <span className="block font-heading text-xl font-semibold text-brand-charcoal lg:text-2xl">{location.name}</span>{" "}
               <span className="text-[0.8125rem] text-brand-muted lg:text-base">with {location.practitioner?.name.split(" ")[0]}</span>
             </span>
             <span

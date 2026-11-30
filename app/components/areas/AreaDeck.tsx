@@ -75,7 +75,7 @@ export default function AreaDeck({ groups }: { groups: AreaGroup[] }) {
                 : "bg-white text-brand-sageDeep shadow-[0_0_0_1px_var(--color-brand-line)]"
             }`}
           >
-            {group.short}
+            {group.short}{" "}
           </a>
         ))}
       </div>

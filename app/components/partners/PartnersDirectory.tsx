@@ -51,7 +51,7 @@ export function PartnersList({ asked }: { asked: string | null }) {
                 l.id === location ? "bg-brand-sageDark text-white" : "text-brand-muted"
               }`}
             >
-              {l.label}
+              {l.label}{" "}
             </button>
           ))}
         </div>
@@ -103,7 +103,7 @@ export function PartnersList({ asked }: { asked: string | null }) {
                       <div className="mt-3 flex flex-wrap gap-2">
                         <a className={pill} href={partner.website} target="_blank" rel="noopener noreferrer">
                           Website<span className="sr-only"> for {partner.name} (opens in a new tab)</span>
-                        </a>
+                        </a>{" "}
                         {partner.phone && (
                           <a className={pill} href={`tel:${partner.phone.replace(/\s/g, "")}`}>
                             Call<span className="sr-only"> {partner.name} on {partner.phone}</span>

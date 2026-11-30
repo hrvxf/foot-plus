@@ -57,7 +57,7 @@ export function PriceBuilderIncluded() {
           <li key={point} className="flex gap-3 py-1.5 text-[1.0625rem] text-brand-charcoal">
             <span className="font-heading font-semibold text-brand-sage" aria-hidden="true">
               +
-            </span>
+            </span>{" "}
             {point}
           </li>
         ))}
@@ -144,14 +144,14 @@ export function PriceBuilderReceipt() {
                   index === visit ? "bg-brand-sageDark text-white" : "text-brand-sageDeep hover:bg-white/60"
                 }`}
               >
-                {option.name}
+                {option.name}{" "}
               </button>
             ))}
           </div>
 
           <div className="mt-[26px] flex items-baseline justify-between">
             <p>
-              <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-brand-sageDark">{ticket.tag}</span>
+              <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-brand-sageDark">{ticket.tag}</span>{" "}
               <span className="mt-1 block font-heading text-[1.375rem] font-semibold text-brand-charcoal">{ticket.name}</span>
             </p>
             <p className="font-heading text-[1.875rem] font-semibold text-brand-charcoal">{ticket.price}</p>
@@ -181,13 +181,13 @@ export function PriceBuilderReceipt() {
               style={{ "--p": `${pct}%` } as CSSProperties}
             />
             <div className="relative mt-1 h-4 text-[11px] text-brand-muted" aria-hidden="true">
-              <span className="absolute left-0">0</span>
+              <span className="absolute left-0">0</span>{" "}
               <span className="absolute -translate-x-1/2" style={{ left: `${(FREE_UP_TO_MILES / MAX_MILES) * 100}%` }}>
                 {FREE_UP_TO_MILES} mi
-              </span>
+              </span>{" "}
               <span className="absolute -translate-x-1/2" style={{ left: `${(STANDARD_UP_TO_MILES / MAX_MILES) * 100}%` }}>
                 {STANDARD_UP_TO_MILES} mi
-              </span>
+              </span>{" "}
               <span className="absolute right-0">{MAX_MILES}+</span>
             </div>
           </div>

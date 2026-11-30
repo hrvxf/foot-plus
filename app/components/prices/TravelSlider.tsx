@@ -42,18 +42,18 @@ export default function TravelSlider() {
           style={{ "--p": `${pct}%` } as CSSProperties}
         />
         <div className="relative mt-1 h-4 text-[11px] text-white/55" aria-hidden="true">
-          <span className="absolute left-0">0</span>
+          <span className="absolute left-0">0</span>{" "}
           <span className="absolute -translate-x-1/2" style={{ left: `${(FREE_UP_TO_MILES / MAX) * 100}%` }}>
             {FREE_UP_TO_MILES} mi
-          </span>
+          </span>{" "}
           <span className="absolute -translate-x-1/2" style={{ left: `${(STANDARD_UP_TO_MILES / MAX) * 100}%` }}>
             {STANDARD_UP_TO_MILES} mi
-          </span>
+          </span>{" "}
           <span className="absolute right-0">{MAX}+</span>
         </div>
       </div>
       <p className="mt-7 flex items-baseline justify-center gap-2.5" aria-live="polite">
-        <span className="font-heading text-[2.75rem] font-bold leading-none tracking-[-0.02em]">{band.fee}</span>
+        <span className="font-heading text-[2.75rem] font-bold leading-none tracking-[-0.02em]">{band.fee}</span>{" "}
         <span className="text-sm text-white/70">{band.range.toLowerCase()}</span>
       </p>
     </div>

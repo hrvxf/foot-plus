@@ -32,7 +32,7 @@ export default function WhereWeVisit({ checkerId }: { checkerId: string }) {
                     height={168}
                     className="h-[84px] w-[84px] rounded-full object-cover object-[center_15%] shadow-[0_0_0_4px_#fff,0_0_0_5px_var(--color-brand-line)]"
                   />
-                  <span className="font-heading text-[1.0625rem] font-semibold text-brand-charcoal">{first}</span>
+                  <span className="font-heading text-[1.0625rem] font-semibold text-brand-charcoal">{first}</span>{" "}
                   <span className="text-[0.78125rem] font-semibold text-brand-sageDark group-hover:text-brand-sageDeep">
                     {location.name} →
                   </span>

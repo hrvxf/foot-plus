@@ -22,7 +22,7 @@ export default function HeroVisit() {
         id="hero-visit-heading"
         className="mt-2 font-heading text-[1.875rem] font-semibold leading-[1.1] tracking-[-0.02em] text-brand-charcoal"
       >
-        Two practitioners.
+        Two practitioners.{" "}
         <span className="block text-brand-sage">Two cities.</span>
       </h2>
       <ul className="mt-6 grid gap-2">
@@ -41,7 +41,7 @@ export default function HeroVisit() {
                   height={112}
                   className="h-12 w-12 rounded-full object-cover object-[center_15%]"
                 />
-                <span className="font-heading text-[1.0625rem] font-semibold text-brand-charcoal">{first}</span>
+                <span className="font-heading text-[1.0625rem] font-semibold text-brand-charcoal">{first}</span>{" "}
                 <span className="ml-auto pr-2 text-[0.9375rem] font-semibold text-brand-sageDark group-hover:text-brand-sageDeep">
                   {location.name} →
                 </span>

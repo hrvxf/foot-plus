@@ -227,10 +227,10 @@ export default function NailCuttingPage({
                   href={`/advice/${article.slug}`}
                   className={`flex h-full flex-col rounded-[22px] bg-brand-wash px-5 pb-[18px] pt-5 transition-colors hover:bg-brand-line ${focusRing}`}
                 >
-                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brand-sage">Guide</span>
+                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brand-sage">Guide</span>{" "}
                   <span className="mt-2 flex-1 font-heading text-[1.1875rem] font-semibold leading-[1.2] tracking-[-0.01em] text-brand-charcoal">
                     {article.shortTitle}
-                  </span>
+                  </span>{" "}
                   <span className="mt-2.5 text-[0.84375rem] font-semibold text-brand-sageDeep">
                     Read <span aria-hidden="true">→</span>
                   </span>

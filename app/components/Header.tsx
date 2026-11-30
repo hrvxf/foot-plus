@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Phone } from "lucide-react";
 import AnimatedFootPlusLogo from "./AnimatedFootPlusLogo";
 import CallButton from "./site/CallButton";
@@ -138,17 +138,19 @@ export default function Header() {
 
           {/* Desktop */}
           <div ref={links} className="hidden shrink-0 items-center gap-1 md:flex lg:gap-3" data-intro-fade>
+            {/* {" "} between items: flex ignores it, but search engines and copy-paste need the word breaks. */}
             {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                aria-current={link.active ? "page" : undefined}
-                className={`rounded-full px-3 py-2 text-base font-medium transition-colors lg:px-4 ${focusRing} ${
-                  link.active ? "text-brand-sage" : "text-brand-charcoal/80 hover:text-brand-sageDark"
-                }`}
-              >
-                {link.label}
-              </Link>
+              <Fragment key={link.label}>
+                <Link
+                  href={link.href}
+                  aria-current={link.active ? "page" : undefined}
+                  className={`rounded-full px-3 py-2 text-base font-medium transition-colors lg:px-4 ${focusRing} ${
+                    link.active ? "text-brand-sage" : "text-brand-charcoal/80 hover:text-brand-sageDark"
+                  }`}
+                >
+                  {link.label}
+                </Link>{" "}
+              </Fragment>
             ))}
             <CallButton
               className={`hidden items-center gap-2 rounded-full px-3 py-2 text-base font-semibold text-brand-sageDark hover:text-brand-sageDeep lg:inline-flex ${focusRing}`}
@@ -160,7 +162,7 @@ export default function Header() {
                   {number ?? "Call us"}
                 </>
               )}
-            </CallButton>
+            </CallButton>{" "}
             {isPatientFormPage ? (
               <a className={pillButton} href={phoneHref} data-analytics-id="header-forms-phone">
                 <Phone className="h-4.5 w-4.5" aria-hidden="true" />
@@ -213,19 +215,20 @@ export default function Header() {
               ))}
               <div className="flex flex-col items-center">
                 {navLinks.map((link, index) => (
-                  <Link
-                    key={link.label}
-                    href={link.href}
-                    onClick={close}
-                    aria-current={link.active ? "page" : undefined}
-                    style={{ "--i": index } as CSSProperties}
-                    className={`site-pill-item rounded-xl px-3 font-heading text-[2.125rem] font-semibold leading-[1.3] tracking-[-0.02em] ${focusRing} ${
-                      link.active ? "text-brand-sage" : "text-brand-charcoal"
-                    }`}
-                  >
-                    {link.label}
-                    {link.active ? "." : null}
-                  </Link>
+                  <Fragment key={link.label}>
+                    <Link
+                      href={link.href}
+                      onClick={close}
+                      aria-current={link.active ? "page" : undefined}
+                      style={{ "--i": index } as CSSProperties}
+                      className={`site-pill-item rounded-xl px-3 font-heading text-[2.125rem] font-semibold leading-[1.3] tracking-[-0.02em] ${focusRing} ${
+                        link.active ? "text-brand-sage" : "text-brand-charcoal"
+                      }`}
+                    >
+                      {link.label}
+                      {link.active ? "." : null}
+                    </Link>{" "}
+                  </Fragment>
                 ))}
               </div>
               <div

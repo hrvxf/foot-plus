@@ -38,7 +38,7 @@ export default function PartnersPage() {
             id="partners-heading"
             className="mt-3 font-heading text-[2.625rem] font-semibold leading-[1.02] tracking-[-0.025em] text-brand-charcoal md:text-6xl"
           >
-            Care that
+            Care that{" "}
             <span className="block text-brand-sage">joins up.</span>
           </h1>
           <p className="mx-auto mt-4 max-w-[34ch] text-base leading-[1.5] text-brand-muted md:text-lg">

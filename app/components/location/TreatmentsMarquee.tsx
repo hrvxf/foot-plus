@@ -120,7 +120,7 @@ export default function TreatmentsMarquee({ id, place }: { id: string; place: st
             ].map((visit) => (
               <div key={visit.name} className="flex items-baseline justify-between border-b border-brand-line py-3 last:border-b-0">
                 <dt>
-                  <span className="block font-semibold text-brand-sageDeep">{visit.name}</span>
+                  <span className="block font-semibold text-brand-sageDeep">{visit.name}</span>{" "}
                   <span className="block text-[0.8125rem] text-brand-muted">{visit.detail}</span>
                 </dt>
                 <dd className="font-heading text-[2.25rem] font-semibold leading-none text-brand-sageDeep">{visit.price}</dd>

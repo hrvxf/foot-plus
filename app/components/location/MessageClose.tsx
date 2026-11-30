@@ -59,7 +59,7 @@ export default function MessageClose({
     >
       <div className={shell}>
         <h2 id={id} className="font-heading text-[2.375rem] font-semibold leading-[1.03] tracking-[-0.025em] md:text-5xl">
-          {greeting}
+          {greeting}{" "}
           <span className={`block ${care ? "text-care-soft" : "text-[#A8E6B8]"}`}>to {name}.</span>
         </h2>
 

@@ -47,7 +47,7 @@ export default function FootCareFor({ aside }: { aside?: ReactNode }) {
           className="font-heading text-[2.5rem] font-semibold leading-[1.06] tracking-[-0.025em] text-white md:text-6xl lg:text-[4rem]"
         >
           <span aria-hidden="true">
-            Foot care for
+            Foot care for{" "}
             {/* Fixed-height line, never wrapping, so changing the word can't move anything around it. */}
             <span className="block h-[1.06em] whitespace-nowrap">
               <span className={`inline-block text-[#A8E6B8] transition-opacity duration-300 ${out ? "opacity-0" : "opacity-100"}`}>
