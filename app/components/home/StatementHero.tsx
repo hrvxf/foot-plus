@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 
 import { stableViewportHeight } from "../../lib/stableViewport";
 import { ChristmasAvailability } from "./ChristmasNotes";
@@ -136,10 +136,14 @@ export default function StatementHero({ aside }: { aside?: ReactNode }) {
                 Foot+ · Home foot care
               </p>
               <p aria-label={[...lines, last].join(" ")}>
+                {/* The spaces between lines keep the words apart for search engines and copy-paste; the spans are
+                    block-level, so they don't show. */}
                 {lines.map((text, index) => (
-                  <span key={text} aria-hidden="true" className={`${line} ${index < shown ? "text-brand-charcoal" : "text-brand-line"}`}>
-                    {text}
-                  </span>
+                  <Fragment key={text}>
+                    <span aria-hidden="true" className={`${line} ${index < shown ? "text-brand-charcoal" : "text-brand-line"}`}>
+                      {text}
+                    </span>{" "}
+                  </Fragment>
                 ))}
                 <span aria-hidden="true" className={`${line} ${shown > lines.length ? "text-brand-sage" : "text-brand-line"}`}>
                   {last}

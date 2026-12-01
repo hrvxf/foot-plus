@@ -25,7 +25,7 @@ export default function PartnersStrip({ id, location }: { id: string; location: 
           id={`${id}-heading`}
           className="mt-3 font-heading text-[1.875rem] font-semibold leading-[1.08] tracking-[-0.02em] text-brand-charcoal md:text-5xl"
         >
-          More than feet?
+          More than feet?{" "}
           <span className="block text-brand-sage">We know who to call.</span>
         </h2>
       </div>

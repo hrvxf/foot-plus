@@ -121,7 +121,7 @@ export default function ServiceSpotlight({ services }: { services: ServiceDetail
             <p className="flex items-baseline justify-between">
               <span aria-hidden="true" className="font-heading text-[4.5rem] font-bold leading-none text-white/25">
                 {String(active + 1).padStart(2, "0")}
-              </span>
+              </span>{" "}
               <span className="text-xs font-semibold uppercase tracking-[0.24em] text-[#A8E6B8]">{currentGroup}</span>
             </p>
             <h3 className="mt-5 font-heading text-[1.875rem] font-semibold leading-[1.15] tracking-[-0.02em]">{current.title}</h3>

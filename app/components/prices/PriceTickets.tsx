@@ -38,9 +38,9 @@ export default function PriceTickets({ tickets }: { tickets: Ticket[] }) {
               className={`flex w-full items-center justify-between gap-4 rounded-[22px] px-[22px] py-[22px] text-left ${focusRing}`}
             >
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-brand-sageDark">{ticket.tag}</span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.2em] text-brand-sageDark">{ticket.tag}</span>{" "}
                 <span className="mt-1 block font-heading text-xl font-semibold text-brand-charcoal">{ticket.name}</span>
-              </span>
+              </span>{" "}
               <span className="font-heading text-[2.875rem] font-bold leading-none tracking-[-0.03em] text-brand-charcoal">
                 {ticket.price}
               </span>
@@ -64,7 +64,7 @@ export default function PriceTickets({ tickets }: { tickets: Ticket[] }) {
                     <li key={point} className="flex gap-2.5 py-2 text-[0.9375rem] text-brand-muted">
                       <span className="font-heading font-semibold text-brand-sage" aria-hidden="true">
                         +
-                      </span>
+                      </span>{" "}
                       {point}
                     </li>
                   ))}

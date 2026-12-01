@@ -110,7 +110,7 @@ export default function ServiceDeck({ services }: { services: ServiceDetail[] })
               group === key ? "text-white" : "text-brand-sageDeep"
             }`}
           >
-            {label}
+            {label}{" "}
           </button>
         ))}
       </div>

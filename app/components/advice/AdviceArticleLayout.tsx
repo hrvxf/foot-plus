@@ -35,7 +35,7 @@ function PlusList({ items }: { items: string[] }) {
         >
           <span aria-hidden="true" className="font-heading text-[1.1875rem] font-semibold leading-[1.2] text-brand-sage">
             +
-          </span>
+          </span>{" "}
           <span>{item}</span>
         </li>
       ))}
@@ -74,7 +74,7 @@ function SectionLinks({ links, slug }: { links: AdviceLink[]; slug: string }) {
         >
           {link.label} <span aria-hidden="true">→</span>
         </AdviceTrackedLink>
-      ))}
+      )).flatMap((element, index) => (index ? [" ", element] : [element]))}
     </div>
   );
 }
@@ -125,7 +125,7 @@ function Section({ section, slug }: { section: AdviceSection; slug: string }) {
               <h3 className="flex items-baseline gap-2.5 font-heading text-[1.09375rem] font-semibold text-brand-charcoal lg:text-xl lg:font-medium lg:text-[#2F3D35]">
                 <span className="text-xs font-semibold tracking-[0.16em] text-brand-sage" aria-hidden="true">
                   {String(index + 1).padStart(2, "0")}
-                </span>
+                </span>{" "}
                 {subsection.heading}
               </h3>
               {subsection.body?.map((paragraph) => (
@@ -188,7 +188,7 @@ function NextStep({ slug, step }: { slug: string; step: AdviceNextStep }) {
           >
             {link.label} <span aria-hidden="true">→</span>
           </AdviceTrackedLink>
-        ))}
+        )).flatMap((element, index) => (index ? [" ", element] : [element]))}
       </div>
     </section>
   );
@@ -331,10 +331,10 @@ export default function AdviceArticleLayout({ article }: { article: AdviceArticl
                   params={{ article_slug: article.slug, related_article_slug: item.slug, position: "article_end" }}
                   className={`flex h-full flex-col rounded-[22px] bg-brand-wash px-5 pb-[18px] pt-5 transition-colors hover:bg-brand-line ${focusRing}`}
                 >
-                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brand-sage">{item.readingTime}</span>
+                  <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brand-sage">{item.readingTime}</span>{" "}
                   <span className="mt-2 flex-1 font-heading text-[1.1875rem] font-semibold leading-[1.2] tracking-[-0.01em] text-brand-charcoal lg:text-[1.3125rem] lg:font-medium lg:text-[#2F3D35]">
                     {item.title}
-                  </span>
+                  </span>{" "}
                   <span className="mt-2.5 text-[0.84375rem] font-semibold text-brand-sageDeep">
                     Read <span aria-hidden="true">→</span>
                   </span>

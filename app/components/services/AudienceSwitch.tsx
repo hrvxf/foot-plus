@@ -43,7 +43,7 @@ export default function AudienceSwitch() {
                 active ? "text-white" : idle
               }`}
             >
-              {option.label}
+              {option.label}{" "}
             </Link>
           );
         })}

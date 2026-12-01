@@ -64,12 +64,12 @@ export default function ReviewWall() {
           id="review-wall-heading"
           className="font-heading text-5xl font-semibold leading-[1.06] tracking-[-0.02em] text-brand-charcoal"
         >
-          Kind words,
+          Kind words,{" "}
           <span className="block text-brand-sage">from every visit.</span>
         </h2>
         {rating && (
           <p className="flex items-center gap-4">
-            <span className="sr-only">Rated {rating.average.toFixed(1)} out of 5 from {rating.count} Google reviews.</span>
+            <span className="sr-only">Rated {rating.average.toFixed(1)} out of 5 from {rating.count} Google reviews.</span>{" "}
             <span aria-hidden="true" className="font-heading text-5xl font-semibold leading-none text-brand-sageDeep">
               {rating.average.toFixed(1)}
             </span>

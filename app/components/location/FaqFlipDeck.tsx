@@ -70,11 +70,11 @@ export default function FaqFlipDeck({ id }: { id: string }) {
                 <span className={`${face} border border-brand-line bg-brand-offwhite`} aria-hidden={flipped}>
                   <span aria-hidden="true" className="absolute right-4 top-3 font-heading text-[1.375rem] font-semibold text-brand-sage">
                     +
-                  </span>
+                  </span>{" "}
                   <span className="pr-5 font-heading text-[1.1875rem] font-semibold leading-[1.2] tracking-[-0.01em] text-brand-charcoal">
                     {faq.short}
                   </span>
-                </span>
+                </span>{" "}
                 <span
                   className={`${face} bg-brand-sageDark text-[0.9375rem] leading-[1.45] text-white [transform:rotateY(180deg)]`}
                   aria-hidden={!flipped}

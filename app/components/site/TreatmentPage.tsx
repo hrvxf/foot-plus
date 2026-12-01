@@ -218,7 +218,7 @@ export default function TreatmentPage({ treatment }: { treatment: Treatment }) {
                   />
                   <span className="mt-2.5 font-heading text-base font-semibold tracking-[-0.02em] text-brand-charcoal">
                     {practitioner.name.split(" ")[0]}
-                  </span>
+                  </span>{" "}
                   <span className="text-[0.8125rem] text-brand-muted">{location.name}</span>
                 </Link>
               </li>
@@ -266,10 +266,10 @@ export default function TreatmentPage({ treatment }: { treatment: Treatment }) {
             href={`/advice/${guide.slug}`}
             className={`mx-auto mb-9 flex max-w-md flex-col rounded-[22px] bg-brand-wash px-5 pb-[18px] pt-5 text-left lg:mx-0 lg:mb-0 lg:max-w-none lg:p-6 transition-colors hover:bg-brand-line ${focusRing}`}
           >
-            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brand-sage">Guide</span>
+            <span className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brand-sage">Guide</span>{" "}
             <span className="mt-2 font-heading text-[1.1875rem] font-semibold leading-[1.2] tracking-[-0.01em] text-brand-charcoal">
               {guide.shortTitle}
-            </span>
+            </span>{" "}
             <span className="mt-2.5 text-[0.84375rem] font-semibold text-brand-sageDeep">
               Read <span aria-hidden="true">→</span>
             </span>
@@ -330,7 +330,7 @@ function WhoVisitsCard({ analytics }: { analytics: string }) {
         id="who-desktop-heading"
         className="mt-2.5 font-heading text-[1.875rem] font-bold leading-[1.06] tracking-[-0.025em] text-brand-charcoal"
       >
-        Your practitioner
+        Your practitioner{" "}
         <span className="block text-brand-sage">comes to you.</span>
       </h2>
       <p className="mt-3 text-[0.9375rem] text-brand-muted">Foot Health Practitioners · Insured and DBS-checked</p>
@@ -353,7 +353,7 @@ function WhoVisitsCard({ analytics }: { analytics: string }) {
                   className="h-16 w-16 rounded-full object-cover object-[center_15%]"
                 />
                 <span>
-                  <span className="block font-heading text-lg font-semibold text-brand-charcoal">{practitioner.name}</span>
+                  <span className="block font-heading text-lg font-semibold text-brand-charcoal">{practitioner.name}</span>{" "}
                   <span className="text-sm font-semibold text-brand-sageDark group-hover:text-brand-sageDeep">{location.name} →</span>
                 </span>
               </Link>

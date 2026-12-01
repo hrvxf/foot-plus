@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import { Phone } from "lucide-react";
 
 import AnimatedFootPlusLogo from "./AnimatedFootPlusLogo";
@@ -180,8 +180,8 @@ export default function Footer() {
             {menuLinks.map((link, index) => {
               const active = isActive(pathname, link.href);
               return (
+                <Fragment key={link.href}>
                 <Link
-                  key={link.href}
                   href={link.href}
                   onClick={close}
                   aria-current={active ? "page" : undefined}
@@ -192,7 +192,8 @@ export default function Footer() {
                 >
                   {link.label}
                   {active ? "." : null}
-                </Link>
+                </Link>{" "}
+                </Fragment>
               );
             })}
           </nav>

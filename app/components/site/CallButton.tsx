@@ -95,7 +95,7 @@ export default function CallButton({
                     <Phone className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span className="flex flex-col">
-                    <span className="text-base font-medium leading-6 text-brand-muted">{name}</span>
+                    <span className="text-base font-medium leading-6 text-brand-muted">{name}</span>{" "}
                     <span className="font-heading text-lg font-semibold leading-6 text-brand-sageDeep">{locationPhones[slug].display}</span>
                   </span>
                 </a>

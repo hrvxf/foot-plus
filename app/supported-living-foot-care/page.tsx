@@ -210,7 +210,7 @@ export default function SupportedLivingFootCarePage() {
                   <Image src={portraits[contact.slug]} alt="" fill sizes="52px" className="object-cover object-[center_15%]" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-heading text-lg font-semibold">{contact.area}</span>
+                  <span className="block font-heading text-lg font-semibold">{contact.area}</span>{" "}
                   <span className="text-sm text-care-muted">{contact.action}</span>
                 </span>
                 <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-care-deep text-white">

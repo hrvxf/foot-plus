@@ -77,7 +77,7 @@ export default function SharedExperience({
           ))}
         </div>
         <p className="mt-7 font-heading text-[6.5rem] font-bold leading-[0.95] tracking-[-0.04em] tabular-nums">
-          <span aria-hidden="true">{count}</span>
+          <span aria-hidden="true" data-nosnippet>{count}</span>
           <span className="sr-only">{YEARS}</span>
           <span className="text-[2.375rem] tracking-[-0.02em] text-care-soft"> years</span>
         </p>
@@ -99,7 +99,7 @@ export default function SharedExperience({
         Our experience
       </h2>
       <p className="mt-3.5 font-heading text-[4.75rem] font-bold leading-[0.95] tracking-[-0.04em] text-care-deep tabular-nums md:text-8xl">
-        <span aria-hidden="true">{count}</span>
+        <span aria-hidden="true" data-nosnippet>{count}</span>
         <span className="sr-only">{YEARS}</span>
         <span className="text-[1.875rem] tracking-[-0.02em] md:text-[2.5rem]"> years</span>
       </p>
