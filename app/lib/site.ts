@@ -88,6 +88,7 @@ export function emailForPath(pathname: string | null) {
   return { display: emailDisplay, href: emailHref, label: "Email Foot+", heading: "General enquiries" };
 }
 export const bristolWhatsAppHref = `https://wa.me/447380301555?text=${encodeURIComponent("Hi Adam, I’d like to enquire about a Foot+ Bristol appointment.")}`;
+export const southamptonWhatsAppHref = `https://wa.me/447564614967?text=${encodeURIComponent("Hi Katie, I’d like to enquire about a Foot+ Southampton appointment.")}`;
 
 /** Place names shown on the location pages' coverage wall. */
 /**
