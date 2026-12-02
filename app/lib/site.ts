@@ -102,6 +102,8 @@ export const businessProfiles = {
     "https://maps.google.com/maps?cid=6111773793229409736",
     "https://share.google/MinQI5l61up6bKj7H",
     "https://bcpasw.co.uk/directory/foot-bristol/",
+    // HousingCare directory (published 2 Dec 2026).
+    "https://housingcare.org/service/ser-info-foot-bristol-foot-care-at-home-16773",
   ],
   southampton: [
     "https://share.google/u2rQi70oqemsMhsK1",
