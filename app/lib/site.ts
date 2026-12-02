@@ -102,7 +102,11 @@ export const businessProfiles = {
     "https://share.google/MinQI5l61up6bKj7H",
     "https://bcpasw.co.uk/directory/foot-bristol/",
   ],
-  southampton: ["https://share.google/u2rQi70oqemsMhsK1"],
+  southampton: [
+    "https://share.google/u2rQi70oqemsMhsK1",
+    // Southampton City Council directory of support services (live 2 Dec 2026).
+    "https://www.southampton.gov.uk/directory/service/9619",
+  ],
 };
 
 export const coveragePlaces = {
