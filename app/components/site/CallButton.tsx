@@ -59,7 +59,9 @@ export default function CallButton({
       >
         {children(null)}
       </button>
+      {/* data-nosnippet: keeps this pop-up's phone list out of Google's result snippets. */}
       <dialog
+        data-nosnippet
         ref={dialogRef}
         aria-labelledby={`${analyticsId}-title`}
         className="call-sheet fixed inset-x-0 bottom-0 top-auto m-0 w-full max-w-none rounded-t-2xl bg-white p-0 text-brand-charcoal shadow-2xl sm:inset-0 sm:m-auto sm:max-w-sm sm:rounded-2xl"

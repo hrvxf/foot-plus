@@ -1,6 +1,6 @@
 # SEO third-party listing URL audit checklist
 
-Last updated: 23 November 2026 (two locations; Calendly removed, the site no longer uses it).
+Last updated: 2 December 2026 (listings check; see "Check on 2 December 2026" below).
 
 Canonical website URL for every external listing: `https://foot-plus.co.uk`
 
@@ -28,3 +28,17 @@ Do not mark any item as updated until the listing owner has authenticated with t
 | Referral partner websites | Unknown | `https://foot-plus.co.uk` | Business name, website, email, phone number, service area, business description | To verify | Ask clinics, care providers, charities or other referral partners to update old links. |
 | Social-media profiles | Unknown | `https://foot-plus.co.uk` | Business name, website, email, phone number, service area, business description | To verify | Check profile links and bio links on every active social channel. |
 | Splose public patient form | `https://foot-plus.splose.com/public-form/e373fa16-a7c8-4138-a4fb-c2b9b8a1aa7d` | `https://foot-plus.co.uk` for website/profile fields | Business name, website, email, phone number, service area, business description | To verify | Repository references this external form. Keep the form URL where needed for forms, but verify any Splose profile/business website field uses the canonical site URL. |
+
+## Check on 2 December 2026
+
+| Listing | What it shows | Status |
+| --- | --- | --- |
+| Google Business Profile, Bristol | Foot+ Bristol, 07380 301555, foot-plus.co.uk (gbp-bristol UTM), category Foot care, 10 reviews | Matches |
+| Google Business Profile, Southampton | Foot+ Southampton, 07564 614967, foot-plus.co.uk, category Foot care; in Search, not Maps; no photos or reviews | Matches. Add photos; follow up on Maps |
+| BCPASW directory (`bcpasw.co.uk/directory/foot-bristol`) | Foot+ Bristol, 07380 301555, bristol@foot-plus.co.uk, Bristol location page (bcpasw UTM), £60 / £55 | Matches (the old http/www issue is fixed) |
+| Facebook (`facebook.com/footplushealth`) | Name "Foot+ Foot Health"; website `http://www.foot-plus.co.uk/`; Bristol phone only; hello@foot-plus.co.uk | Fix: rename to "Foot+ Home Visits", website to `https://foot-plus.co.uk`, add the Southampton number |
+| Nextdoor (`nextdoor.co.uk/pages/foot-bristol-bristol-england`) | Foot+ Bristol; category **Podiatrist**; hours Tue–Wed 09:00–17:00 only; hello@foot-plus.co.uk | Fix: category (protected title), hours to match Google, email to bristol@foot-plus.co.uk |
+| findglocal.com (scraper of Facebook) | Was "Foot+ Bristol, Anvil Street"; page now 404 | No action unless it reappears. Never publish a street address |
+| housingcare.org | Not checked (site search 404s) | To verify |
+| Bing Places, Apple Business Connect | Not live yet | To verify |
+| Yell, Cylex | Being set up (`claude/listings-yell-cylex.md` in the Foot+ Claude project) | To verify |
