@@ -201,7 +201,7 @@ export default function PostcodeChecker({
   return (
     <div id={anchorId} data-postcode-checker className={`scroll-mt-24 ${style.wrap}`}>
       {title ? <h2 className={`mb-4 ${style.title}`}>{title}</h2> : null}
-      <form onSubmit={onSubmit} noValidate>
+      <form data-clarity-mask="True" onSubmit={onSubmit} noValidate>
         <label htmlFor={inputId} className={style.label}>
           {label}
         </label>

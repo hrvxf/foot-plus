@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 /** Update this when the notice changes. */
-const LAST_UPDATED = "21 November 2026";
+const LAST_UPDATED = "2 December 2026";
 
 /** ICO registration numbers. Leave null until the ICO confirms them; only the numbers that are set are shown. */
 const ICO_REGISTRATION: Record<"bristol" | "southampton", string | null> = {
@@ -322,12 +322,13 @@ export default function PrivacyPage() {
         </Section>
 
         <Section id="cookies" title="Our website, cookies and tracking">
-          <p>Our website uses two optional tools to understand how it&rsquo;s used and to measure our adverts.</p>
+          <p>Our website uses three optional tools to understand how it&rsquo;s used and to measure our adverts.</p>
           <Table
             head={["Tool", "What it does", "Needs your agreement?"]}
             rows={[
               ["Meta (Facebook) Pixel", "Measures visits from our Facebook adverts and whether they lead to an enquiry or a call", "Yes, only runs if you accept cookies"],
               ["Google Analytics", "Counts visits, shows which pages are used and where people get stuck on our enquiry form", "Yes, only runs if you accept cookies"],
+              ["Microsoft Clarity", "Records how people scroll and tap around the site, with anything typed into forms hidden, so we can see where pages are confusing", "Yes, only runs if you accept cookies"],
             ]}
           />
           <p>
