@@ -60,8 +60,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     name: "Foot+",
-    // Fallbacks Google can use if it won't display the "+" symbol name.
-    alternateName: ["Foot Plus", "FootPlus"],
+    // Fallbacks Google can use if it won't show "Foot+" (also the name of
+    // Canal+'s football channel). "Foot+ Home Visits" is the distinctive one.
+    alternateName: ["Foot+ Home Visits", "Foot Plus", "FootPlus"],
     url: `${SITE_URL}/`,
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en-GB",
@@ -74,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@type": "Organization",
     "@id": `${SITE_URL}/#organization`,
     name: "Foot+",
-    alternateName: ["Foot Plus", "FootPlus"],
+    alternateName: ["Foot+ Home Visits", "Foot Plus", "FootPlus"],
     url: `${SITE_URL}/`,
     logo: { "@type": "ImageObject", url: LOGO_IMAGE, width: 512, height: 512 },
     image: DEFAULT_SOCIAL_IMAGE.url,
