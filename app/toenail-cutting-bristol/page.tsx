@@ -8,7 +8,7 @@ import PreferredImage from "../components/site/PreferredImage";
 import { googleRatingLine } from "../lib/reviews";
 
 const canonical = `${SITE_URL}/toenail-cutting-bristol`;
-const title = "Toenail Cutting at Home in Bristol | Foot+";
+const title = "Toenail Cutting in Bristol | Nail Cutting at Home | Foot+";
 const description = `We come to you. Toenail cutting in your own home across Bristol, by a qualified Foot Health Practitioner. ${googleRatingLine("bristol")}Check your postcode and request a visit.`;
 // Route-level openGraph/twitter objects replace the layout's, so restate the
 // site-wide social image, site name and card type here.
