@@ -206,6 +206,7 @@ export default function Header() {
               {plusMarks.map((mark, index) => (
                 <span
                   key={index}
+                  data-nosnippet
                   className="site-pill-plus pointer-events-none absolute font-heading font-semibold leading-none text-brand-sage"
                   style={mark}
                   aria-hidden="true"

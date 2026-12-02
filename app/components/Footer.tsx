@@ -169,6 +169,7 @@ export default function Footer() {
           {plusMarks.map((mark, index) => (
             <span
               key={index}
+              data-nosnippet
               className="footer-menu-plus pointer-events-none absolute font-heading font-semibold leading-none text-brand-sage"
               style={mark}
               aria-hidden="true"
