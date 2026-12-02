@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { serviceLocations, type ServiceLocation } from "../../lib/locations";
@@ -47,10 +48,17 @@ export default function LocationChooser({
           >
             {before}{" "}
             <Link href="/" className={`mx-[0.14em] inline-block rounded-sm align-baseline ${focus}`}>
-              <span
-                role="img"
-                aria-label="Foot+"
-                className="inline-block h-[1em] w-[3.19em] translate-y-[0.14em] bg-white [mask:url('/images/footplus-generic-logo_MASTER_FINAL.svg')_center/contain_no-repeat]"
+              {/* A real image, not a CSS mask: a mask is only fetched once the styles apply, so the
+                  heading painted without the logo and it popped in a moment later. The SVG is
+                  already white, and preload fetches it with the page. */}
+              <Image
+                src="/images/footplus-generic-logo_MASTER_FINAL.svg"
+                alt="Foot+"
+                width={939}
+                height={295}
+                preload
+                unoptimized
+                className="inline-block h-[1em] w-[3.19em] translate-y-[0.14em] object-contain"
               />
             </Link>
             {after ? ` ${after}` : null}
