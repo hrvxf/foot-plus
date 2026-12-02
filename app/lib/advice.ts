@@ -1051,11 +1051,11 @@ export const adviceArticles: AdviceArticle[] = [
     "category": "Choosing the right professional",
     "authorId": "adam-james",
     "datePublished": "2026-07-13",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-12-02",
     "isPublished": true,
     "approvalStatus": "approved",
     "readingTime": "1 min read",
-    "wordCount": 299,
+    "wordCount": 345,
     "intro": "The titles sound alike but mean different things. Here's who does what, so you can choose the right person.",
     "inBrief": [],
     "sections": [
@@ -1064,7 +1064,7 @@ export const adviceArticles: AdviceArticle[] = [
         "navLabel": "FHP",
         "body": [
           "A Foot Health Practitioner provides routine foot care: nail cutting, thick nails, non-surgical ingrown and fungal nail care, hard skin and callus, corns, cracked heels, verrucas, athlete's foot and practical advice. Scope depends on training.",
-          "Foot+ practitioners are Foot Health Practitioners (MCFHP, MAFHP), not podiatrists or chiropodists."
+          "Foot+ practitioners are Foot Health Practitioners, not podiatrists or chiropodists. The letters MCFHP and MAFHP after our names mean Member of the College of Foot Health Practitioners and Member of the Association of Foot Health Practitioners."
         ],
         "links": [
           {
@@ -1167,6 +1167,10 @@ export const adviceArticles: AdviceArticle[] = [
       {
         "question": "Is Adam James a podiatrist?",
         "answer": "No. Adam James is a Foot Health Practitioner (MCFHP, MAFHP)."
+      },
+      {
+        "question": "What do MCFHP and MAFHP mean?",
+        "answer": "MCFHP means Member of the College of Foot Health Practitioners. MAFHP means Member of the Association of Foot Health Practitioners. They show membership of two professional bodies for Foot Health Practitioners."
       },
       {
         "question": "Are podiatrist and chiropodist protected titles?",
