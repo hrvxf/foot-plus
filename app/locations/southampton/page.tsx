@@ -7,7 +7,7 @@ import { locationFaqs } from "../../lib/locationFaqs";
 import PartnersStrip from "../../components/partners/PartnersStrip";
 import { southamptonContactActions } from "../../components/site/ContactIcons";
 import { serviceLocations } from "../../lib/locations";
-import { KATIE_ID, SITE_URL, SOUTHAMPTON_BUSINESS_ID, businessProfiles, coveragePlaces, facebookUrl, locationEmails, locationPhones, DEFAULT_SOCIAL_IMAGE, searchImages } from "../../lib/site";
+import { KATIE_ID, SITE_URL, SOUTHAMPTON_BUSINESS_ID, businessProfiles, coveragePlaces, facebookUrl, locationEmails, locationPhones, DEFAULT_SOCIAL_IMAGE, searchImages, southamptonWhatsAppHref } from "../../lib/site";
 import PreferredImage from "../../components/site/PreferredImage";
 import { googleRatingLine } from "../../lib/reviews";
 import ReviewsSection from "../../components/reviews/ReviewsSection";
@@ -92,7 +92,7 @@ export default function SouthamptonLocationPage() {
 
       <CoverageWall id="southampton-coverage" source="southampton" summary="Southampton and nearby." places={coveragePlaces.southampton} />
 
-      <VisitChat id="southampton-process" practitioner="Katie" place="Romsey" replies="Replies within 24 hours by phone or email." />
+      <VisitChat id="southampton-process" practitioner="Katie" place="Romsey" replies="Replies within 24 hours by WhatsApp or email." />
 
       {/* Bristol has a "Connected care" partners section here. Add the same block once
           Southampton has published local partners. */}
@@ -105,8 +105,8 @@ export default function SouthamptonLocationPage() {
         id="southampton-closing"
         name="Katie"
         portraitSrc={portraits.southampton}
-        messageHref={locationEmails.southampton.href}
-        messageLabel="Email Katie"
+        messageHref={southamptonWhatsAppHref}
+        messageLabel="Message Katie on WhatsApp"
       />
     </div>
   );

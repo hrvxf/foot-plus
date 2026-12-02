@@ -1,6 +1,6 @@
 import { Mail, Phone } from "lucide-react";
 
-import { bristolWhatsAppHref, locationEmails, locationPhones, phoneDisplay, phoneHref } from "../../lib/site";
+import { bristolWhatsAppHref, locationEmails, locationPhones, phoneDisplay, phoneHref, southamptonWhatsAppHref } from "../../lib/site";
 
 export type ContactAction = {
   kind: "phone" | "whatsapp" | "email";
@@ -27,11 +27,12 @@ export function bristolContactActions({
   ];
 }
 
-/** Default Southampton contact set: call Katie on the Southampton number and email southampton@. */
+/** Default Southampton contact set: call Katie on the Southampton number, WhatsApp Katie, email southampton@. */
 export function southamptonContactActions({ analyticsPrefix }: { analyticsPrefix?: string } = {}): ContactAction[] {
   const id = (name: string) => (analyticsPrefix ? `${analyticsPrefix}-${name}` : undefined);
   return [
     { kind: "phone", href: locationPhones.southampton.href, label: `Call Foot+ Southampton on ${locationPhones.southampton.display}`, analyticsId: id("phone") },
+    { kind: "whatsapp", href: southamptonWhatsAppHref, label: "WhatsApp Katie", external: true, analyticsId: id("whatsapp") },
     { kind: "email", href: locationEmails.southampton.href, label: locationEmails.southampton.label, analyticsId: id("email") },
   ];
 }
