@@ -39,6 +39,7 @@ Do not mark any item as updated until the listing owner has authenticated with t
 | Facebook (`facebook.com/footplushealth`) | Name "Foot+ Foot Health"; website `http://www.foot-plus.co.uk/`; Bristol phone only; hello@foot-plus.co.uk | Fix: rename to "Foot+ Home Visits", website to `https://foot-plus.co.uk`, add the Southampton number |
 | Nextdoor (`nextdoor.co.uk/pages/foot-bristol-bristol-england`) | Foot+ Bristol; category **Podiatrist**; hours Tue–Wed 09:00–17:00 only; hello@foot-plus.co.uk | Fix: category (protected title), hours to match Google, email to bristol@foot-plus.co.uk |
 | findglocal.com (scraper of Facebook) | Was "Foot+ Bristol, Anvil Street"; page now 404 | No action unless it reappears. Never publish a street address |
+| Southampton City Council directory of support services (record 9619, `southampton.gov.uk/directory/service/9619`) | Foot+ Southampton, 07564 614967, southampton@foot-plus.co.uk, Southampton location page; no address or prices | Live (approved 2 Dec 2026). The council emails southampton@ when the record is due for an update |
 | housingcare.org | Not checked (site search 404s) | To verify |
 | Bing Places, Apple Business Connect | Not live yet | To verify |
 | Yell, Cylex | Being set up (`claude/listings-yell-cylex.md` in the Foot+ Claude project) | To verify |
