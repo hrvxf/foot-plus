@@ -6,13 +6,16 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 /**
- * Cookie consent for the two optional trackers: the Google tag (Analytics) and the Meta Pixel.
+ * Cookie consent for the optional trackers: the Google tag (Analytics), Microsoft Clarity
+ * (session recordings and heatmaps) and the Meta Pixel.
  * Nothing optional loads until the visitor accepts. The choice is kept in localStorage;
  * the footer's "Cookie settings" button reopens the banner via the OPEN_EVENT.
  */
 const STORAGE_KEY = "fp-cookie-consent";
 const GOOGLE_TAG_ID = "GT-NNS2WW3K";
 const META_PIXEL_ID = "948452367747908";
+/** Clarity masks form text wherever an element carries data-clarity-mask="True" (see the enquiry and postcode forms). */
+const CLARITY_ID = "zmixwv0d3k";
 export const OPEN_COOKIE_SETTINGS_EVENT = "fp:cookie-settings";
 
 /**
@@ -73,7 +76,7 @@ function clearTrackingCookies() {
   const host = location.hostname.replace(/^www\./, "");
   for (const part of document.cookie.split(";")) {
     const name = part.split("=")[0]?.trim();
-    if (!name || !/^(_ga|_gid|_gat|_gcl|_fbp|_fbc)/.test(name)) continue;
+    if (!name || !/^(_ga|_gid|_gat|_gcl|_fbp|_fbc|_clck|_clsk)/.test(name)) continue;
     for (const domain of ["", `; domain=${host}`, `; domain=.${host}`]) {
       document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
     }
@@ -131,6 +134,17 @@ export default function CookieConsent() {
               window.gtag = gtag;
               gtag('js', new Date());
               gtag('config', '${GOOGLE_TAG_ID}');
+            `}
+          </Script>
+          <Script id="microsoft-clarity" strategy="afterInteractive">
+            {`
+              (function(c,l,a,r,i,t,y){
+                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+              })(window, document, "clarity", "script", "${CLARITY_ID}");
+              // Only loaded after Accept, so tell Clarity consent was given (needed for UK visitors).
+              window.clarity('consent');
             `}
           </Script>
         </>

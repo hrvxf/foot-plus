@@ -382,7 +382,7 @@ export default function ClinicFlow() {
               <span className="font-semibold text-brand-sageDeep">{slotLabel}</span>
             </p>
           )}
-          <form onSubmit={submit} className="mt-8 space-y-6">
+          <form data-clarity-mask="True" onSubmit={submit} className="mt-8 space-y-6">
             <fieldset>
               <legend className={label}>Who is the appointment for?</legend>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">

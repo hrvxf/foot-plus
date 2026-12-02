@@ -279,7 +279,7 @@ function ReceiptPostcode({ onDistance }: { onDistance: (miles: number) => void }
     check.state === "checking" ? `Checking ${check.postcode}\u2026` : check.state === "idle" ? "" : check.text;
 
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form data-clarity-mask="True" onSubmit={onSubmit} noValidate>
       <div className="relative h-6">
         <label
           htmlFor={inputId}

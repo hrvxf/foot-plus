@@ -272,7 +272,7 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
         />
       </div>
 
-      <form
+      <form data-clarity-mask="True"
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
