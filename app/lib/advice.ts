@@ -728,20 +728,20 @@ export const adviceArticles: AdviceArticle[] = [
   },
   {
     "slug": "how-often-older-adults-should-cut-toenails",
-    "title": "How Often Should Older Adults Have Their Toenails Cut?",
+    "title": "Toenail Cutting for Older Adults: How Often, and Who Can Help",
     "shortTitle": "Toenail cutting for older adults",
     "shareLine1": "Toenail cutting",
     "shareLine2": "for older adults.",
-    "seoTitle": "Toenail Cutting for the Elderly: How Often? | Foot+",
-    "description": "How often elderly people need their toenails cut, why it varies and the signs care is needed sooner. Practical advice for families and carers.",
+    "seoTitle": "Toenail Cutting for the Elderly: How Often, Who Helps | Foot+",
+    "description": "How often elderly people need their toenails cut, the signs care is needed sooner, and who can help: the NHS, Age UK or a home visit.",
     "category": "Foot care for older adults",
     "authorId": "adam-james",
     "datePublished": "2026-07-13",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-12-02",
     "isPublished": true,
     "approvalStatus": "approved",
-    "readingTime": "2 min read",
-    "wordCount": 303,
+    "readingTime": "3 min read",
+    "wordCount": 470,
     "intro": "There's no single schedule. It depends on how fast your nails grow, how thick or curved they are, and how easily you can manage them yourself.",
     "inBrief": [],
     "sections": [
@@ -795,12 +795,46 @@ export const adviceArticles: AdviceArticle[] = [
         ]
       },
       {
+        "heading": "Who can cut them",
+        "navLabel": "Who can help",
+        "body": [
+          "If cutting at home has become hard, there are three usual routes.",
+          "NHS podiatry is mainly for feet at higher risk, such as some people with diabetes or circulation problems. Routine nail cutting usually isn't covered, even in later life. Your GP can tell you if you qualify.",
+          "Some local Age UK charities run nail-cutting services. What's on offer varies by area, so ask your local branch.",
+          "A Foot Health Practitioner can come to you. We cut, file and thin nails at home, in your own chair, with no travel or waiting room."
+        ],
+        "links": [
+          {
+            "href": "/advice/can-i-get-my-toenails-cut-on-the-nhs",
+            "label": "Can I get my toenails cut on the NHS?",
+            "kind": "article"
+          },
+          {
+            "href": "/advice/what-happens-home-foot-health-appointment",
+            "label": "What happens at a home visit",
+            "kind": "article"
+          }
+        ]
+      },
+      {
         "heading": "Arranging care for a relative",
         "navLabel": "For a relative",
         "body": [
-          "A family member can enquire and help with arrangements, but the person having care should be involved and agree to it. Home visits help when travel, stairs or parking make a clinic hard."
+          "A family member can enquire and help with arrangements, but the person having care should be involved and agree to it. Home visits help when travel, stairs or parking make a clinic hard.",
+          "If you help your mum or dad with their nails yourself, read how to cut toenails safely first. It also lists when not to try it at home.",
+          "If they live in a care home or supported living, we can visit them there too."
         ],
         "links": [
+          {
+            "href": "/advice/why-toenails-are-difficult-to-cut",
+            "label": "How to cut toenails safely",
+            "kind": "article"
+          },
+          {
+            "href": "/supported-living-foot-care",
+            "label": "Care homes and supported living",
+            "kind": "service"
+          },
           {
             "href": "/prices",
             "label": "Prices",
@@ -865,6 +899,14 @@ export const adviceArticles: AdviceArticle[] = [
       {
         "question": "Can a relative book for a parent?",
         "answer": "Yes, a relative can enquire and help arrange it. The person having care still needs to agree to it."
+      },
+      {
+        "question": "Will the NHS cut an older person's toenails?",
+        "answer": "Usually only if their feet are at higher risk, for example from diabetes or circulation problems. Finding nails hard to reach or cut isn't usually enough on its own. Your GP can refer you if you qualify."
+      },
+      {
+        "question": "Can you visit someone in a care home?",
+        "answer": "Yes. We visit care homes and supported living, either for one person or for several residents on the same day."
       }
     ]
   },
