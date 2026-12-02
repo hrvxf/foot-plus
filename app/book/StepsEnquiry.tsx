@@ -259,6 +259,16 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
 
   const onLast = step === LAST;
 
+  /** Next on steps before the last: checks a typed postcode first, otherwise moves on. */
+  function advance() {
+    if (step === 1 && area.status === "empty" && postcode.trim()) {
+      window.clearTimeout(typingTimer.current);
+      void check(postcode);
+      return;
+    }
+    if (canContinue) go(step + 1);
+  }
+
   return (
     // Desktop (lg+): a step list on the left, the form in the middle and who replies, the rating and
     // "Already enquired?" on the right. Phones only show the middle column, as before.
@@ -272,18 +282,18 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
         />
       </div>
 
+      {/* Only the last step is a real form submit. Google's tag counts every submit event as a lead,
+          so earlier steps move on with a plain button (and Enter) instead of submitting the form. */}
       <form data-clarity-mask="True"
         noValidate
+        onKeyDown={(event) => {
+          if (onLast || event.key !== "Enter" || !(event.target instanceof HTMLInputElement)) return;
+          event.preventDefault();
+          advance();
+        }}
         onSubmit={(event) => {
           event.preventDefault();
-          if (step === 1 && area.status === "empty" && postcode.trim()) {
-            window.clearTimeout(typingTimer.current);
-            void check(postcode);
-            return;
-          }
-          if (!canContinue) return;
-          if (onLast) void send();
-          else go(step + 1);
+          if (onLast && canContinue) void send();
         }}
       >
         {/* Spam trap: hidden from people and screen readers; bots tend to fill it in. */}
@@ -587,7 +597,12 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
             </button>
           ) : null}
           {step === 0 || step === 3 ? null : (
-            <button type="submit" disabled={!canContinue || isSubmitting} className={solid}>
+            <button
+              type={onLast ? "submit" : "button"}
+              onClick={onLast ? undefined : advance}
+              disabled={!canContinue || isSubmitting}
+              className={solid}
+            >
               {onLast ? (isSubmitting ? "Sending…" : `Send to ${practitionerName ?? "Foot+"}`) : "Next"}
             </button>
           )}
