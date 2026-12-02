@@ -1,5 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+
+import FootPlusLogoMark from "./FootPlusLogoMark";
 
 import { serviceLocations, type ServiceLocation } from "../../lib/locations";
 
@@ -48,18 +49,9 @@ export default function LocationChooser({
           >
             {before}{" "}
             <Link href="/" className={`mx-[0.14em] inline-block rounded-sm align-baseline ${focus}`}>
-              {/* A real image, not a CSS mask: a mask is only fetched once the styles apply, so the
-                  heading painted without the logo and it popped in a moment later. The SVG is
-                  already white, and preload fetches it with the page. */}
-              <Image
-                src="/images/footplus-generic-logo_MASTER_FINAL.svg"
-                alt="Foot+"
-                width={939}
-                height={295}
-                preload
-                unoptimized
-                className="inline-block h-[1em] w-[3.19em] translate-y-[0.14em] object-contain"
-              />
+              {/* Inline SVG, so the logo is part of the HTML and paints with the heading. As a CSS mask
+                  (and then as an image) it was a separate download and showed up after the text. */}
+              <FootPlusLogoMark className="inline-block h-[1em] w-[3.19em] translate-y-[0.14em] text-white" />
             </Link>
             {after ? ` ${after}` : null}
           </h1>
