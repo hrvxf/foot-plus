@@ -168,10 +168,14 @@ export default function ReviewsDeck({
 
   return (
     <div ref={track} style={{ height: `calc(100svh + ${steps * 60}svh)` }}>
-      <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col overflow-hidden pb-5 pt-8">
+      {/* The heading, cards, counter and buttons sit together as one group straight under the header. Nothing
+          here stretches to fill the screen, so the reviews can be any length without opening gaps inside the
+          section. */}
+      <div ref={stage} className="sticky top-16 flex h-[calc(100svh-4rem)] flex-col justify-start overflow-hidden pb-5 pt-8">
         <div className="px-5 sm:px-8">{header}</div>
-        {/* Clipped, so a card being dealt rises from just above the buttons rather than over them. */}
-        <div className="relative mt-2 flex min-h-0 flex-1 items-center overflow-hidden px-5 py-4 sm:px-8">
+        {/* Clipped, so a card being dealt rises from just above the buttons rather than over them. The top
+            padding leaves room for the edges of the cards underneath to peek out above the front one. */}
+        <div className="relative overflow-hidden px-5 pb-4 pt-12 sm:px-8">
           <div ref={deck} className="relative w-full" role="list" aria-label="Recent Google reviews">
             {reviews.map((review) => (
               <div
