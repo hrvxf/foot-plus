@@ -39,7 +39,7 @@ export const serviceLocations: Record<ServiceLocation["slug"], ServiceLocation> 
       imageSrc: "/images/adam-james-hero.webp",
       imageAlt: "Portrait of Adam James, Foot+ Bristol foot health practitioner.",
       intro:
-        "I’ve spent over six years in healthcare and rehabilitation. My visits are unhurried, friendly and in the comfort of your own home.",
+        "I get so much joy from spending time with my patients, you’d think we’d known each other for years.",
       bio: [
         "Adam has over six years’ experience working in healthcare and rehabilitation, supporting people to regain confidence, mobility and independence.",
         "As a fully trained Foot Health Practitioner, Adam offers a friendly, relaxed service built on trust, clear communication and achievable outcomes.",
