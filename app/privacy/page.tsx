@@ -18,7 +18,7 @@ const LAST_UPDATED = "3 December 2026";
 /** ICO registration numbers. Leave null until the ICO confirms them; only the numbers that are set are shown. */
 const ICO_REGISTRATION: Record<"bristol" | "southampton", string | null> = {
   bristol: "ZC309179",
-  southampton: null,
+  southampton: "ZC309631",
 };
 
 const link =
