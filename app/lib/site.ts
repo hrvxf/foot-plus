@@ -87,8 +87,8 @@ export function emailForPath(pathname: string | null) {
   if (pathname?.startsWith("/locations/southampton") || pathname?.endsWith("-southampton")) return locationEmails.southampton;
   return { display: emailDisplay, href: emailHref, label: "Email Foot+", heading: "General enquiries" };
 }
-export const bristolWhatsAppHref = `https://wa.me/447380301555?text=${encodeURIComponent("Hi Adam, I’d like to enquire about a Foot+ Bristol appointment.")}`;
-export const southamptonWhatsAppHref = `https://wa.me/447564614967?text=${encodeURIComponent("Hi Katie, I’d like to enquire about a Foot+ Southampton appointment.")}`;
+export const bristolWhatsAppHref = `https://wa.me/447380301555?text=${encodeURIComponent("Hi Adam, I’d like to enquire about a Foot+ Bristol home visit. My postcode is")}`;
+export const southamptonWhatsAppHref = `https://wa.me/447564614967?text=${encodeURIComponent("Hi Katie, I’d like to enquire about a Foot+ Southampton home visit. My postcode is")}`;
 
 /** Place names shown on the location pages' coverage wall. */
 /**
