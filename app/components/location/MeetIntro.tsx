@@ -38,7 +38,8 @@ const CARD_GAP = 16;
 /**
  * Location page opening: the practitioner's portrait, name and one clear action. On phones, scrolling
  * settles the portrait into a green card with their own introduction, so arriving on the page feels like
- * meeting them. Large screens and reduced motion get the finished layout without the animation.
+ * meeting them. Large screens pin for half a screen while the portrait settles and the introduction rises
+ * into the card. Reduced motion gets the finished layout.
  */
 export default function MeetIntro({ title, status, practitioner, portraitSrc, primaryAction, contactActions, anchorId }: Props) {
   const firstName = practitioner.name.split(" ")[0];
@@ -54,6 +55,11 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
   const cardText = useRef<HTMLDivElement>(null);
   const hint = useRef<HTMLDivElement>(null);
   const actionsRow = useRef<HTMLDivElement>(null);
+  // Large screens: the settle-in as you scroll.
+  const deskTrack = useRef<HTMLDivElement>(null);
+  const deskStage = useRef<HTMLDivElement>(null);
+  const deskImage = useRef<HTMLDivElement>(null);
+  const deskQuote = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!intro) return;
@@ -61,10 +67,33 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
+    // Large screens stay pinned for about half a screen: the portrait settles and the introduction rises in.
+    // The layout never changes size, so nothing around it moves.
+    function renderDesktop() {
+      const t0 = deskTrack.current, s = deskStage.current;
+      if (!t0 || !s) return;
+      const header = document.querySelector("header");
+      const top = header ? header.getBoundingClientRect().height : 64;
+      const travel = t0.offsetHeight - s.offsetHeight;
+      let progress = travel > 0 ? clamp((top - t0.getBoundingClientRect().top) / travel) : 1;
+      if (reduce.matches) progress = 1;
+      const t = ease(clamp(progress / 0.8));
+      if (deskImage.current) deskImage.current.style.transform = `scale(${lerp(1.12, 1, t)})`;
+      if (deskQuote.current) {
+        const q = clamp((t - 0.15) / 0.6);
+        deskQuote.current.style.opacity = String(q);
+        deskQuote.current.style.transform = `translateY(${(1 - q) * 24}px)`;
+      }
+    }
+
     function render() {
       frame = 0;
+      if (wide.matches) {
+        renderDesktop();
+        return;
+      }
       const t0 = track.current, m = media.current, p = portrait.current, s = stage.current;
-      if (!t0 || !m || !p || !s || wide.matches) return;
+      if (!t0 || !m || !p || !s) return;
       const header = document.querySelector("header");
       const top = header ? header.getBoundingClientRect().height : 64;
       const vh = stableViewportHeight();
@@ -243,27 +272,31 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
       </div>
 
       {/* Large screens: the same content, laid out side by side. */}
-      <div className={`${shell} hidden gap-10 pb-16 pt-10 lg:grid lg:grid-cols-12 lg:items-stretch`}>
-        <div className="lg:col-span-5">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white">
-            <Image src={portraitSrc} alt="" fill sizes="480px" className="object-cover object-[center_18%]" />
+      <div ref={deskTrack} className={`hidden lg:block ${intro ? "lg:h-[135vh]" : ""}`}>
+        <div ref={deskStage} className={`${shell} grid gap-10 pb-16 pt-10 lg:grid-cols-12 lg:items-stretch ${intro ? "lg:sticky lg:top-16" : ""}`}>
+          <div className="lg:col-span-5">
+            <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl bg-white ${intro ? "lg:max-h-[calc(100svh-11rem)]" : ""}`}>
+              <div ref={deskImage} className="absolute inset-0 will-change-transform">
+                <Image src={portraitSrc} alt="" fill sizes="480px" className="object-cover object-[center_18%]" />
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="flex flex-col justify-between gap-8 lg:col-span-7">
-          <div>{pill}</div>
-          {intro ? (
-            <div className={`rounded-2xl p-8 ${textured}`}>
-              {/* The large portrait sits beside the card here, so no avatar. */}
-              {greeting}
-              <div className="mt-6 max-w-[46ch]">{quote}</div>
-            </div>
-          ) : (
-            <div>
-              <p className="font-heading text-[2.5rem] font-semibold leading-tight text-brand-sageDeep">{practitioner.name}</p>
-              <p className="text-lg text-brand-muted">{practitioner.role}</p>
-            </div>
-          )}
-          <div className="max-w-md">{actions}</div>
+          <div className="flex flex-col justify-between gap-8 lg:col-span-7">
+            <div>{pill}</div>
+            {intro ? (
+              <div className={`rounded-2xl p-8 ${textured}`}>
+                {/* The large portrait sits beside the card here, so no avatar. */}
+                {greeting}
+                <div ref={deskQuote} className="mt-6 max-w-[46ch]">{quote}</div>
+              </div>
+            ) : (
+              <div>
+                <p className="font-heading text-[2.5rem] font-semibold leading-tight text-brand-sageDeep">{practitioner.name}</p>
+                <p className="text-lg text-brand-muted">{practitioner.role}</p>
+              </div>
+            )}
+            <div className="max-w-md">{actions}</div>
+          </div>
         </div>
       </div>
     </section>

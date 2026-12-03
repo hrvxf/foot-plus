@@ -6,6 +6,7 @@ import {
   getReviews,
   type ReviewScope,
 } from "../../lib/reviews";
+import Reveal from "../site/Reveal";
 import Stars from "./Stars";
 import ReviewQuote from "./ReviewQuote";
 import ReviewsDeck from "./ReviewsDeck";
@@ -67,7 +68,7 @@ export default function ReviewsSection({
     {/* Large screens: rating summary and three reviews in ruled columns. */}
     <section className="hidden py-12 md:py-20 lg:block" aria-labelledby={`${id}-heading`}>
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
+        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
           <h2
             id={`${id}-heading`}
             className="font-heading text-[1.625rem] font-semibold leading-[1.2] tracking-[-0.01em] text-brand-sageDeep md:text-[2.125rem] md:leading-[1.15]"
@@ -88,12 +89,12 @@ export default function ReviewsSection({
             </div>
             <ReviewLinks links={links} analyticsPrefix={analyticsPrefix} />
           </div>
-        </div>
+        </Reveal>
 
         {/* Ruled columns rather than cards, in line with the rest of the site. */}
         <ul className="mt-8 grid gap-8 md:mt-10 md:grid-cols-3 md:gap-10" aria-label="Recent Google reviews">
-          {shown.map((review) => (
-            <li key={review.name + review.month} className="flex flex-col border-t border-brand-charcoal/15 pt-5">
+          {shown.map((review, index) => (
+            <Reveal as="li" delay={index * 140} key={review.name + review.month} className="flex flex-col border-t border-brand-charcoal/15 pt-5">
               <ReviewQuote text={review.text} excerpt={review.excerpt} highlight={review.highlight} />
               {/* Reviewer, then their rating and date: the quote mark leads the column.
                   mt-auto lines the names up across columns; long reviews start
@@ -107,7 +108,7 @@ export default function ReviewsSection({
                   </span>
                 </p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>
