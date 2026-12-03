@@ -77,8 +77,8 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
-    // Large screens: the stage stays pinned for three screens while the portrait opens, the words of the
-    // introduction light one by one, and Call and Email spring out from behind WhatsApp. Progress is
+    // Large screens: the stage stays pinned for a screen and a half while the portrait opens, the words of the
+    // introduction light one by one, and Call and Email grow out from small dots beside WhatsApp. Progress is
     // eased towards the scroll position so it feels weighted rather than tied to the wheel.
     let shown = 0;
     function drawDesktop(p: number) {
@@ -92,31 +92,29 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
       const words = deskQuote.current?.querySelectorAll<HTMLElement>("[data-w]");
       words?.forEach((w, i) => {
         const n = words.length;
-        const a = lerp(0.1, 0.62, i / n), b = lerp(0.1, 0.62, Math.min(1, (i + 2.2) / n));
-        w.style.opacity = String(lerp(0.18, 1, seg(p, a, b)));
+        const a = lerp(0.08, 0.55, i / n), b = lerp(0.08, 0.55, Math.min(1, (i + 2.2) / n));
+        w.style.opacity = String(lerp(0.35, 1, seg(p, a, b)));
       });
       const who = el("who");
       if (who) {
-        const k = seg(p, 0.6, 0.74);
+        const k = seg(p, 0.5, 0.64);
         who.style.opacity = String(k);
         who.style.transform = `translate3d(0,${(1 - k) * 10}px,0)`;
       }
       const rate = el("rate");
-      if (rate) rate.style.opacity = String(seg(p, 0.8, 0.92));
-      // Contacts: WhatsApp leads on its own; Call and Email spring out from behind it.
-      const e = back(seg(p, 0.62, 0.84));
-      const op = seg(p, 0.62, 0.7);
+      if (rate) rate.style.opacity = String(seg(p, 0.7, 0.82));
+      // Contacts: WhatsApp leads; Call and Email are small dots beside it that grow into place.
+      const e = back(seg(p, 0.55, 0.78));
       const call = el("call"), mail = el("email"), wa = el("whatsapp");
+      // Call and Email wait as small dots beside WhatsApp, then grow into place with a little spin.
       for (const [node, dir] of [[call, 1], [mail, -1]] as const) {
         if (!node) continue;
-        node.style.opacity = String(op);
-        node.style.transform = `translate3d(${(1 - e) * 72 * dir}px,0,0) scale(${lerp(0.5, 1, e)}) rotate(${(1 - e) * -140 * dir}deg)`;
-        node.style.pointerEvents = op < 0.6 ? "none" : "auto";
-        node.tabIndex = op < 0.6 ? -1 : 0;
+        node.style.opacity = String(lerp(0.55, 1, clamp(e)));
+        node.style.transform = `scale(${lerp(0.3, 1, e)}) rotate(${(1 - e) * -140 * dir}deg)`;
       }
       if (wa) {
-        wa.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * seg(p, 0.6, 0.86))})`;
-        const halo = seg(p, 0.62, 0.95);
+        wa.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * seg(p, 0.55, 0.8))})`;
+        const halo = seg(p, 0.55, 0.9);
         wa.style.boxShadow = `0 18px 34px -16px rgba(0,0,0,0.55), 0 0 0 ${halo * 30}px rgba(255,255,255,${0.22 * (1 - halo)})`;
       }
       const hintEl = el("hint");
@@ -323,9 +321,9 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
       </div>
 
       {/* Large screens: a pinned green stage. The portrait opens, the introduction lights word by word,
-          and the contact buttons spring out from behind WhatsApp as you scroll. */}
+          and the contact buttons grow out beside WhatsApp as you scroll. */}
       {intro ? (
-        <div ref={deskTrack} className="hidden h-[300vh] lg:block">
+        <div ref={deskTrack} className="hidden h-[230vh] lg:block">
           <div ref={deskStage} className="sticky top-0 h-svh overflow-hidden bg-brand-sageDeep text-white">
             <span data-par="-50" aria-hidden="true" className="absolute left-[5%] top-[20%] font-heading text-4xl font-semibold text-brand-sageLight/45 will-change-transform">+</span>
             <span data-par="-90" aria-hidden="true" className="absolute right-[5%] top-[34%] font-heading text-6xl font-semibold text-brand-sageLight/30 will-change-transform">+</span>
@@ -357,7 +355,7 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
                 </p>
                 <p ref={deskQuote} className="mt-7 max-w-[34ch] text-[1.5rem] leading-[1.45] text-white">
                   {intro.split(" ").map((word, i) => (
-                    <span key={i} data-w style={{ opacity: 0.18 }}>{word}{" "}</span>
+                    <span key={i} data-w style={{ opacity: 0.35 }}>{word}{" "}</span>
                   ))}
                 </p>
                 <p data-d="who" className="mt-3 text-[0.9375rem] font-medium text-brand-sageLight" style={{ opacity: 0 }}>
@@ -381,8 +379,7 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
                               ? "h-[62px] w-[62px] bg-white text-brand-sageDeep shadow-[0_18px_34px_-16px_rgba(0,0,0,0.55)] hover:bg-brand-wash"
                               : "h-[54px] w-[54px] border-[1.5px] border-white/70 bg-white/15 text-white hover:bg-white/25"
                           }`}
-                          style={lead ? undefined : { opacity: 0, pointerEvents: "none" }}
-                          tabIndex={lead ? undefined : -1}
+                          style={lead ? undefined : { opacity: 0.55, transform: "scale(0.3)" }}
                         >
                           {lead ? <span aria-hidden="true" className="absolute inset-[-2px] animate-ping rounded-full border-2 border-white/70 motion-reduce:hidden" /> : null}
                           <ContactGlyph kind={action.kind} className={lead ? "h-7 w-7" : "h-5 w-5"} />
