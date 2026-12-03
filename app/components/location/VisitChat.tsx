@@ -9,13 +9,13 @@ type Message = { from: "visitor" | "practitioner"; text: string };
 
 /** Header height (top-16): the pinned stage sits below it. */
 const HEADER = 64;
-/** How many screens of scrolling the conversation plays over on phones. */
+/** How many screens of scrolling the conversation plays over. */
 const SCREENS = 3.4;
 
 /**
- * Location page "how it works", told as a short text conversation with the practitioner. On phones the
- * section pins and the messages arrive one at a time as you scroll, with typing dots before each reply.
- * Desktop and reduced motion show the whole conversation at once. Every message stays in the page for
+ * Location page "how it works", told as a short text conversation with the practitioner. The
+ * section pins and the messages arrive one at a time as you scroll, on phones and desktop alike, with
+ * typing dots before each reply. Reduced motion shows the whole conversation at once. Every message stays in the page for
  * screen readers and search; only its opacity changes.
  */
 export default function VisitChat({
@@ -43,23 +43,20 @@ export default function VisitChat({
   const bubbles = useRef<(HTMLDivElement | null)[]>([]);
   const dots = useRef<(HTMLDivElement | null)[]>([]);
   const footer = useRef<HTMLParagraphElement>(null);
-  // Off until the browser confirms a phone without reduced motion, so the server render shows everything.
+  // Off until the browser confirms reduced motion is not requested, so the server render shows everything.
   const [pinned, setPinned] = useState(false);
   const [height, setHeight] = useState(0);
 
   useEffect(() => {
-    const phone = window.matchMedia("(max-width: 767px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const decide = () => {
-      setPinned(phone.matches && !reduce.matches);
+      setPinned(!reduce.matches);
       setHeight(stableViewportHeight());
     };
     decide();
-    phone.addEventListener("change", decide);
     reduce.addEventListener("change", decide);
     window.addEventListener("resize", decide);
     return () => {
-      phone.removeEventListener("change", decide);
       reduce.removeEventListener("change", decide);
       window.removeEventListener("resize", decide);
     };
@@ -115,7 +112,7 @@ export default function VisitChat({
     <section id={id} className="scroll-mt-24 bg-white" aria-labelledby={`${id}-heading`}>
       <div ref={track} style={pinned && height ? { height: SCREENS * (height - HEADER) } : undefined}>
         <div
-          className={`${shell} flex flex-col items-center text-center ${pinned ? "sticky top-16 justify-start pt-10" : "py-16 md:py-24"}`}
+          className={`${shell} flex flex-col items-center text-center ${pinned ? "sticky top-16 justify-start pt-10 md:justify-center md:pb-16 md:pt-0" : "py-16 md:py-24"}`}
           style={pinned && height ? { height: height - HEADER } : undefined}
         >
           <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-brand-sageDark">How it works</p>
