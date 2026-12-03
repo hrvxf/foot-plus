@@ -9,6 +9,8 @@ import { focusRing } from "../site/ui";
 const HEADER = 64;
 /** How many screens of scrolling the three cards arrive over on phones. */
 const SCREENS = 2.4;
+/** The same on large screens, where the scroll lights each of the three lines in turn. */
+const SCREENS_WIDE = 2.2;
 /** Scroll progress at which each card arrives, and when the first card's light comes on. */
 const ARRIVE = [0.04, 0.34, 0.64];
 const LIGHT_ON = 0.18;
@@ -60,13 +62,14 @@ function Icon({ name }: { name: Point["icon"] }) {
 /**
  * Care settings page "Comfortable first. Feet second.": how a visit is shaped around the person. On phones the
  * section pins and the three cards rise in one at a time as you scroll; soon after the first arrives its light
- * comes on (a soft warm glow), a nod to "plenty of light". Desktop and reduced motion show all three at once,
- * lit. Every card stays in the page for screen readers and search; only opacity and position change.
+ * comes on (a soft warm glow), a nod to "plenty of light". On large screens the section pins too and the scroll lights the three lines in turn (pointing at
+ * one still lights it). Tablets and reduced motion show all three at once, lit. Every card stays in the page for screen readers and search; only opacity and position change.
  */
 export default function ComfortStage({ id }: { id: string }) {
   const track = useRef<HTMLDivElement>(null);
   // Off until the browser confirms a phone without reduced motion, so the server render shows everything.
   const [pinned, setPinned] = useState(false);
+  const [widePinned, setWidePinned] = useState(false);
   const [height, setHeight] = useState(0);
   const [shown, setShown] = useState(points.length);
   const [lit, setLit] = useState(true);
@@ -76,24 +79,31 @@ export default function ComfortStage({ id }: { id: string }) {
 
   useEffect(() => {
     const phone = window.matchMedia("(max-width: 767px)");
+    const wide = window.matchMedia("(min-width: 1024px)");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const decide = () => {
       setPinned(phone.matches && !reduce.matches);
+      setWidePinned(wide.matches && !reduce.matches);
       setHeight(stableViewportHeight());
     };
     decide();
     phone.addEventListener("change", decide);
+    wide.addEventListener("change", decide);
     reduce.addEventListener("change", decide);
     window.addEventListener("resize", decide);
     return () => {
       phone.removeEventListener("change", decide);
+      wide.removeEventListener("change", decide);
       reduce.removeEventListener("change", decide);
       window.removeEventListener("resize", decide);
     };
   }, []);
 
+  // The line the scroll last lit on large screens; pointing at another line takes over until the scroll moves on.
+  const scrollLine = useRef(0);
+
   useEffect(() => {
-    if (!pinned) return;
+    if (!pinned && !widePinned) return;
     let frame = 0;
     function render() {
       frame = 0;
@@ -102,6 +112,14 @@ export default function ComfortStage({ id }: { id: string }) {
       const rect = t.getBoundingClientRect();
       const travel = rect.height - (height - HEADER);
       const progress = Math.min(1, Math.max(0, (HEADER - rect.top) / travel));
+      if (widePinned) {
+        const line = Math.min(points.length - 1, Math.floor(progress * points.length));
+        if (line !== scrollLine.current) {
+          scrollLine.current = line;
+          setActive(line);
+        }
+        return;
+      }
       setShown(ARRIVE.filter((at) => progress > at).length);
       setLit(progress > LIGHT_ON);
     }
@@ -114,14 +132,16 @@ export default function ComfortStage({ id }: { id: string }) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
     };
-  }, [pinned, height]);
+  }, [pinned, widePinned, height]);
+
+  const pinHeight = pinned ? SCREENS * (height - HEADER) : widePinned ? SCREENS_WIDE * (height - HEADER) : 0;
 
   return (
     <section id={id} aria-labelledby={`${id}-heading`} className="scroll-mt-24">
-      <div ref={track} style={pinned && height ? { height: SCREENS * (height - HEADER) } : undefined}>
+      <div ref={track} style={(pinned || widePinned) && height ? { height: pinHeight } : undefined}>
         <div
-          className={`mx-auto flex max-w-5xl flex-col px-[22px] text-center lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-14 lg:px-8 lg:pt-[104px] lg:text-left ${pinned ? "sticky top-16 justify-center" : "pt-14 md:pt-20"}`}
-          style={pinned && height ? { height: height - HEADER } : undefined}
+          className={`mx-auto flex max-w-5xl flex-col px-[22px] text-center lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-center lg:gap-14 lg:px-8 lg:pt-[104px] lg:text-left ${pinned ? "sticky top-16 justify-center" : "pt-14 md:pt-20"} ${widePinned ? "lg:sticky lg:top-16" : ""}`}
+          style={(pinned || widePinned) && height ? { height: height - HEADER } : undefined}
         >
           <div>
           <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-care-deep lg:hidden">Their visit, their way</p>
