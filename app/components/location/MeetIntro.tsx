@@ -88,7 +88,7 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
       const open = easeOut(seg(p, 0, 0.4));
       const inset = (1 - open) * 20;
       if (deskPhoto.current) deskPhoto.current.style.clipPath = `inset(0 ${inset}% 0 ${inset}% round 260px 260px 28px 28px)`;
-      if (deskImage.current) deskImage.current.style.transform = `scale(${lerp(1.28, 1, easeOut(seg(p, 0, 0.55)))}) translate3d(0,${lerp(5, 0, open)}%,0)`;
+      if (deskImage.current) deskImage.current.style.transform = `scale(${lerp(1.1, 1, easeOut(seg(p, 0, 0.55)))}) translate3d(0,${lerp(5, 0, open)}%,0)`;
       const words = deskQuote.current?.querySelectorAll<HTMLElement>("[data-w]");
       words?.forEach((w, i) => {
         const n = words.length;
@@ -336,8 +336,9 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
                   className="relative h-[min(640px,calc(100svh-11rem))] overflow-hidden bg-brand-wash will-change-[clip-path]"
                   style={{ clipPath: "inset(0 20% 0 20% round 260px 260px 28px 28px)" }}
                 >
-                  <div ref={deskImage} className="absolute inset-0 will-change-transform" style={{ transform: "scale(1.28) translate3d(0,5%,0)" }}>
-                    <Image src={portraitSrc} alt="" fill sizes="480px" className="object-cover object-[center_18%]" />
+                  <div ref={deskImage} className="absolute inset-0" style={{ transform: "scale(1.1) translate3d(0,5%,0)" }}>
+                    {/* sizes asks for the largest width so the original file is served as it is, not re-compressed smaller. */}
+                    <Image src={portraitSrc} alt="" fill sizes="1080px" quality={90} className="object-cover object-[center_18%]" />
                   </div>
                 </div>
               </div>
