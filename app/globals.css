@@ -796,3 +796,14 @@ html[data-intro] [data-header-logo] [data-logo="plus"] {
 @media (prefers-reduced-motion: no-preference) {
   .intro-line { animation: intro-line-rise 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 }
+
+/* Key phrase in a review card: a soft marker that sweeps in as the card comes into focus. */
+.review-mark {
+  font-weight: 600;
+  color: var(--color-brand-sageDeep);
+  margin: 0 -3px;
+  padding: 0 3px;
+  background: linear-gradient(var(--color-brand-wash), var(--color-brand-wash)) no-repeat 0 88% / var(--s, 100%) 46%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
