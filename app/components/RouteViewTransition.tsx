@@ -12,6 +12,10 @@ import { useEffect, useLayoutEffect } from "react";
  * The fade also waits briefly for pictures on the new screen (practitioner portraits)
  * so they appear with the page instead of popping in a moment later.
  *
+ * Moving between an ordinary page and a full-screen green one (the location chooser, review
+ * card) swings the whole screen from paper to green and drops the header and footer, so that
+ * change gets a longer, softer fade (html[data-vt="green"] in globals.css).
+ *
  * Browsers without the API (older iOS) keep the CSS fade in PageTransition.tsx.
  * Skipped for reduced-motion visitors, new tabs, downloads, hash links and anything
  * off-site. If the new page is slow to arrive the transition is abandoned so the
@@ -30,9 +34,17 @@ const MAX_IMAGE_WAIT_MS = 500;
 
 let pending: { resolve: () => void; timer: number } | null = null;
 
+/** Whether the screen being left was a full-screen green page. */
+let leavingFullscreen = false;
+
+const isFullscreenPage = () => !!document.querySelector("[data-fullscreen-page]");
+
 function settle() {
   if (!pending) return;
   window.clearTimeout(pending.timer);
+  // The new page is in place and the browser is about to animate: if one side is a
+  // full-screen green page and the other is not, ask for the softer fade.
+  if (isFullscreenPage() !== leavingFullscreen) document.documentElement.dataset.vt = "green";
   pending.resolve();
   pending = null;
 }
@@ -95,12 +107,18 @@ export default function RouteViewTransition() {
       if (url.pathname === location.pathname) return; // same page, hash or query only
 
       settle();
-      doc.startViewTransition!(
-        () =>
-          new Promise<void>((resolve) => {
-            pending = { resolve, timer: window.setTimeout(settle, MAX_WAIT_MS) };
-          }),
-      );
+      leavingFullscreen = isFullscreenPage();
+      const clear = () => {
+        delete document.documentElement.dataset.vt;
+      };
+      doc
+        .startViewTransition!(
+          () =>
+            new Promise<void>((resolve) => {
+              pending = { resolve, timer: window.setTimeout(settle, MAX_WAIT_MS) };
+            }),
+        )
+        .finished.then(clear, clear);
     };
 
     // Capture phase on window, so this runs before Next's Link handler starts the navigation.

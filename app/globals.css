@@ -162,6 +162,24 @@ body {
   animation-timing-function: ease-out;
 }
 
+/* Paper to green (or back): the colour of the whole screen changes and the header and footer
+   go, which at 200ms reads as a snap. Longer and softer, with the chooser's content arriving
+   once the green has mostly settled. Set in RouteViewTransition.tsx. */
+html[data-vt="green"]::view-transition-old(root),
+html[data-vt="green"]::view-transition-new(root) {
+  animation-duration: 450ms;
+  animation-timing-function: ease-in-out;
+}
+
+html[data-vt="green"]::view-transition-old(fullscreen-content) {
+  animation-duration: 200ms;
+}
+
+html[data-vt="green"]::view-transition-new(fullscreen-content) {
+  animation-duration: 450ms;
+  animation-delay: 220ms;
+}
+
 /* Between the full-screen green pages (location chooser, review card) the green is
    the same on both sides, so only the content changes: the old content fades out
    quickly, then the new content fades in with a small rise. The green underneath (part
