@@ -323,12 +323,12 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
       {/* Large screens: a pinned green stage. The portrait opens, the introduction lights word by word,
           and the contact buttons grow out beside WhatsApp as you scroll. */}
       {intro ? (
-        <div ref={deskTrack} className="hidden h-[230vh] lg:block">
+        <div ref={deskTrack} className="hidden h-[230vh] lg:-mt-[84px] lg:block">
           <div ref={deskStage} className="sticky top-0 h-svh overflow-hidden bg-brand-sageDeep text-white">
             <span data-par="-50" aria-hidden="true" className="absolute left-[5%] top-[20%] font-heading text-4xl font-semibold text-brand-sageLight/45 will-change-transform">+</span>
             <span data-par="-90" aria-hidden="true" className="absolute right-[5%] top-[34%] font-heading text-6xl font-semibold text-brand-sageLight/30 will-change-transform">+</span>
             <span data-par="-30" aria-hidden="true" className="absolute bottom-[12%] left-[9%] font-heading text-2xl font-semibold text-brand-sageLight/45 will-change-transform">+</span>
-            <div className={`${shell} relative grid h-full grid-cols-12 items-center gap-16 pt-20`}>
+            <div className={`${shell} relative grid h-full grid-cols-12 items-center gap-16 pt-24`}>
               <div className="col-span-5">
                 <div
                   ref={deskPhoto}
