@@ -9,7 +9,7 @@ import { southamptonContactActions } from "../../components/site/ContactIcons";
 import { serviceLocations } from "../../lib/locations";
 import { KATIE_ID, SITE_URL, SOUTHAMPTON_BUSINESS_ID, businessProfiles, coveragePlaces, facebookUrl, locationEmails, locationPhones, DEFAULT_SOCIAL_IMAGE, searchImages, southamptonWhatsAppHref } from "../../lib/site";
 import PreferredImage from "../../components/site/PreferredImage";
-import { googleRatingLine } from "../../lib/reviews";
+import { getRating, googleRatingLine } from "../../lib/reviews";
 import ReviewsSection from "../../components/reviews/ReviewsSection";
 import TreatmentsMarquee from "../../components/location/TreatmentsMarquee";
 import CoverageWall from "../../components/location/CoverageWall";
@@ -84,6 +84,7 @@ export default function SouthamptonLocationPage() {
         primaryAction={{ label: "Request a visit", href: "/book?location=southampton" }}
         contactActions={southamptonContactActions({ analyticsPrefix: "southampton-hero" })}
         practitioner={practitioner}
+        rating={getRating("southampton")}
       />
 
       <ReviewsSection scope="southampton" id="southampton-reviews" analyticsPrefix="southampton" />
