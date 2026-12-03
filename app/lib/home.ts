@@ -76,10 +76,6 @@ export const homeStandards = [
     body: "Diploma-trained Foot Health Practitioners and members of professional bodies.",
   },
   {
-    title: "Sterile instruments",
-    body: "Clean, sterilised instruments for every appointment.",
-  },
-  {
     title: "Insured and DBS-checked",
     body: "Full professional insurance and background checks.",
   },
