@@ -62,24 +62,19 @@ export default function StandardsStage({ standards }: { standards: Standard[] })
     function draw(p: number) {
       const s = stage.current;
       if (!s) return;
-      const pos = p * n;
+      // Each standard rises into its own slot and stays, so all of them are on screen together by the end.
       s.querySelectorAll<HTMLElement>("[data-item]").forEach((item, i) => {
-        const loc = pos - i;
-        const inT = i === 0 ? 1 : easeOut(seg(loc, -0.1, 0.06));
-        const outT = i === n - 1 ? 0 : easeOut(seg(loc, 0.78, 0.9));
+        const start = 0.04 + (i * 0.8) / n;
+        const t = easeOut(seg(p, start, start + 0.8 / n - 0.06));
         const title = item.querySelector<HTMLElement>("[data-title]");
         const body = item.querySelector<HTMLElement>("[data-body]");
-        if (title) title.style.transform = `translate3d(0,${(1 - inT) * 110 - outT * 110}%,0)`;
+        const rule = item.querySelector<HTMLElement>("[data-rule]");
+        if (title) title.style.transform = `translate3d(0,${(1 - t) * 110}%,0)`;
         if (body) {
-          const arrive = i === 0 ? 1 : easeOut(seg(loc, 0, 0.2));
-          const leave = i === n - 1 ? 1 : 1 - easeOut(seg(loc, 0.58, 0.74));
-          body.style.opacity = String(arrive * leave);
-          body.style.transform = `translate3d(0,${(1 - arrive) * 14}px,0)`;
+          body.style.opacity = String(easeOut(seg(t, 0.3, 1)));
+          body.style.transform = `translate3d(0,${(1 - t) * 14}px,0)`;
         }
-        item.style.visibility = loc > -0.2 && loc < 1.1 ? "visible" : "hidden";
-      });
-      s.querySelectorAll<HTMLElement>("[data-dash]").forEach((dash, i) => {
-        dash.style.transform = `scaleX(${clamp(pos - i)})`;
+        if (rule) rule.style.transform = `scaleX(${t})`;
       });
       s.querySelectorAll<HTMLElement>("[data-plus]").forEach((plus, i) => {
         const v = Number(plus.dataset.v);
@@ -141,45 +136,34 @@ export default function StandardsStage({ standards }: { standards: Standard[] })
   }
 
   return (
-    <div ref={track} style={{ height: `${n * 100}vh` }}>
+    <div ref={track} style={{ height: `${n * 85 + 60}vh` }}>
       <div ref={stage} className="sticky top-0 h-svh overflow-hidden bg-brand-sageDeep text-white">
         {pluses}
-        <h2 className="absolute inset-x-0 top-[13%] text-center text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageLight">
-          The Foot+ standard
-        </h2>
-        <ul className="absolute inset-0">
-          {standards.map((standard, i) => (
-            <li
-              key={standard.title}
-              data-item
-              className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center"
-              style={{ visibility: i === 0 ? "visible" : "hidden" }}
-            >
-              <div className="overflow-hidden px-[0.1em] pb-[0.14em] pt-[0.06em]">
-                <h3
-                  data-title
-                  className="block font-heading text-[clamp(3.25rem,6.4vw,6rem)] font-bold leading-[1.04] tracking-[-0.03em] will-change-transform"
-                  style={{ transform: i === 0 ? undefined : "translate3d(0,110%,0)" }}
-                >
-                  {standard.title}
-                </h3>
-              </div>
-              <p
-                data-body
-                className="mt-5 max-w-[28em] text-[1.375rem] leading-normal text-brand-sageLight"
-                style={{ opacity: i === 0 ? 1 : 0 }}
-              >
-                {standard.body}
-              </p>
-            </li>
-          ))}
-        </ul>
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-[12%] flex justify-center gap-3">
-          {standards.map((standard) => (
-            <i key={standard.title} className="relative block h-[3px] w-[46px] overflow-hidden bg-white/20">
-              <b data-dash className="absolute inset-0 origin-left bg-white" style={{ transform: "scaleX(0)" }} />
-            </i>
-          ))}
+        <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-center px-10">
+          <h2 className="mb-10 text-center text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageLight">
+            The Foot+ standard
+          </h2>
+          <ul>
+            {standards.map((standard) => (
+              <li key={standard.title} data-item className="relative py-6">
+                <i data-rule aria-hidden="true" className="absolute inset-x-0 top-0 block h-px origin-left bg-white/25" style={{ transform: "scaleX(0)" }} />
+                <div className="grid grid-cols-[1.5fr_1fr] items-end gap-12">
+                  <div className="overflow-hidden pb-[0.14em] pt-[0.06em]">
+                    <h3
+                      data-title
+                      className="font-heading whitespace-nowrap text-[clamp(1.75rem,3vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.03em] will-change-transform"
+                      style={{ transform: "translate3d(0,110%,0)" }}
+                    >
+                      {standard.title}
+                    </h3>
+                  </div>
+                  <p data-body className="pb-2 text-[1.25rem] leading-normal text-brand-sageLight" style={{ opacity: 0 }}>
+                    {standard.body}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </div>
