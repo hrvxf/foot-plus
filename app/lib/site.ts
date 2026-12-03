@@ -109,6 +109,8 @@ export const businessProfiles = {
     "https://share.google/u2rQi70oqemsMhsK1",
     // Southampton City Council directory of support services (live 2 Dec 2026).
     "https://www.southampton.gov.uk/directory/service/9619",
+    // HousingCare directory (published 3 Dec 2026).
+    "https://housingcare.org/service/ser-info-foot-southampton-foot-care-at-home-16776",
   ],
 };
 
