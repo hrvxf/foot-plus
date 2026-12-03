@@ -115,7 +115,7 @@ export default function VisitChat({
     <section id={id} className="scroll-mt-24 bg-white" aria-labelledby={`${id}-heading`}>
       <div ref={track} style={pinned && height ? { height: SCREENS * (height - HEADER) } : undefined}>
         <div
-          className={`${shell} flex flex-col items-center text-center ${pinned ? "sticky top-16 justify-center" : "py-16 md:py-24"}`}
+          className={`${shell} flex flex-col items-center text-center ${pinned ? "sticky top-16 justify-start pt-10" : "py-16 md:py-24"}`}
           style={pinned && height ? { height: height - HEADER } : undefined}
         >
           <p className="text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-brand-sageDark">How it works</p>

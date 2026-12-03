@@ -44,3 +44,5 @@ npm run build
 ```
 
 Then remove any stray `AGENTS.md` the Next.js tooling generates. Full workflow: `docs/01-workflow/CONTEXT.md`.
+
+Changed a pinned phone section (reviews deck, VisitChat, MeetIntro, StatementHero, ComfortStage) or the reviews/text it shows? Also run `python3 scripts/check-pinned-gaps.py http://localhost:3101` against a local `next start`. Those sections are as tall as the screen, so they must keep their content at the top and never centre or stretch it to fill the screen.
