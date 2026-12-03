@@ -22,6 +22,7 @@ const subscribeReduce = (cb: () => void) => {
 };
 
 const CARD_W = 400;
+const FIRST_X = 24;
 const GAP = 28;
 
 /**
@@ -45,6 +46,7 @@ export default function ReviewsFilmstrip({
   const rail = useRef<HTMLUListElement>(null);
   const num = useRef<HTMLParagraphElement>(null);
   const progressBar = useRef<HTMLDivElement>(null);
+  const windowEl = useRef<HTMLDivElement>(null);
   const still = useSyncExternalStore(subscribeReduce, () => window.matchMedia(REDUCE).matches, () => false);
 
   useEffect(() => {
@@ -53,8 +55,11 @@ export default function ReviewsFilmstrip({
     let frame = 0;
     let shown = 0;
     let count = 0;
+    let arrival = 0;
 
-    function draw(p: number, c: number) {
+    // The strip lives in a window that starts just right of the heading column, so cards are cut off
+    // cleanly there instead of sliding underneath the heading.
+    function draw(p: number, c: number, arrival: number) {
       const s = stage.current, r = rail.current;
       if (!s || !r) return;
       if (num.current) num.current.textContent = (rating.average * easeOut(c)).toFixed(1);
@@ -63,13 +68,15 @@ export default function ReviewsFilmstrip({
         star.style.clipPath = `inset(0 ${(1 - fill) * 100}% 0 0)`;
       });
       const cards = Array.from(r.children) as HTMLElement[];
-      const wrapW = s.clientWidth - 64;
       const n = cards.length;
-      const startX = Math.min(wrapW * 0.34, 380) + 40;
-      const endX = wrapW - CARD_W - 40;
-      const x = lerp(startX, endX - (n - 1) * (CARD_W + GAP), ease(p));
-      r.style.transform = `translate3d(${x}px,-44%,0)`;
-      const focus = Math.min(wrapW * 0.52, 640);
+      // Card 1 starts in focus; the last card ends in focus, so the sequence finishes on a full-strength review.
+      const focus = FIRST_X + CARD_W / 2;
+      const x = lerp(FIRST_X, FIRST_X - (n - 1) * (CARD_W + GAP), ease(seg(p, 0.02, 0.92)));
+      r.style.transform = `translate3d(${x}px,-50%,0)`;
+      if (windowEl.current) {
+        windowEl.current.style.opacity = String(arrival);
+        windowEl.current.style.transform = `translate3d(0,${(1 - arrival) * 36}px,0)`;
+      }
       cards.forEach((card, i) => {
         const d = Math.abs(x + i * (CARD_W + GAP) + CARD_W / 2 - focus) / (CARD_W + GAP);
         const f = easeOut(clamp(1 - d));
@@ -88,14 +95,18 @@ export default function ReviewsFilmstrip({
       const rect = t.getBoundingClientRect();
       const travel = t.offsetHeight - window.innerHeight;
       const target = clamp(-rect.top / travel);
-      // The count runs while the section scrolls into view, so it is done by the time it pins.
-      const countTarget = ease(seg(1 - rect.top / window.innerHeight, 0.35, 1));
+      // The count belongs to the first review: it runs while you scroll through it, and is smoothed
+      // more slowly than the strip so a quick scroll still shows it counting.
+      const countTarget = seg(target, 0, 0.2);
+      const arrivalTarget = easeOut(seg(1 - rect.top / window.innerHeight, 0.1, 0.75));
       shown += (target - shown) * 0.14;
-      count += (countTarget - count) * 0.14;
+      count += (countTarget - count) * 0.06;
+      arrival += (arrivalTarget - arrival) * 0.14;
       if (Math.abs(target - shown) < 0.0004) shown = target;
       if (Math.abs(countTarget - count) < 0.0004) count = countTarget;
-      draw(shown, count);
-      if (shown !== target || count !== countTarget) frame = requestAnimationFrame(tick);
+      if (Math.abs(arrivalTarget - arrival) < 0.0004) arrival = arrivalTarget;
+      draw(shown, count, arrival);
+      if (shown !== target || count !== countTarget || arrival !== arrivalTarget) frame = requestAnimationFrame(tick);
     }
     const kick = () => {
       if (!frame) frame = requestAnimationFrame(tick);
@@ -113,7 +124,7 @@ export default function ReviewsFilmstrip({
   return (
     <div ref={track} className={still ? "" : "h-[300vh]"}>
       <div ref={stage} className={`relative overflow-hidden ${still ? "py-20" : "sticky top-0 h-svh"}`}>
-        <div className={`absolute z-[3] ${still ? "relative mx-auto max-w-[1200px] px-8" : "left-8 top-[17%] w-[360px] bg-[linear-gradient(90deg,var(--color-brand-offwhite)_88%,transparent)] pb-4 pr-16"}`}>
+        <div className={`absolute z-[3] ${still ? "relative mx-auto max-w-[1200px] px-8" : "left-8 top-1/2 w-[360px] -translate-y-1/2"}`}>
           <h2 id={headingId} className="font-heading text-[2.125rem] font-semibold leading-[1.15] tracking-[-0.01em] text-brand-sageDeep">
             What patients say
           </h2>
@@ -137,34 +148,39 @@ export default function ReviewsFilmstrip({
           <div className="mt-6">{links}</div>
         </div>
 
-        <ul
-          ref={rail}
-          aria-label="Recent Google reviews"
-          className={
-            still
-              ? "mx-auto mt-10 flex max-w-[1200px] gap-7 overflow-x-auto px-8 pb-4"
-              : "absolute left-8 top-1/2 flex -translate-y-[44%] items-stretch gap-7 will-change-transform"
-          }
+        <div
+          ref={windowEl}
+          className={still ? "" : "absolute inset-y-0 left-[400px] right-0 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_32px)]"}
         >
-          {reviews.map((review) => (
-            <li
-              key={review.name + review.when}
-              className="flex h-[360px] w-[400px] flex-none flex-col rounded-[26px] bg-white p-8 shadow-[0_0_0_1px_var(--color-brand-line),0_30px_50px_-36px_rgba(36,48,40,0.5)] will-change-[transform,opacity]"
-            >
-              <Stars rating={review.rating} className="h-6 w-6" />
-              <blockquote className="mt-5 text-[1.25rem] leading-[1.5] text-brand-charcoal">
-                {withHighlight(review.text, review.highlight)}
-              </blockquote>
-              <div className="mt-auto">
-                <p className="font-semibold text-brand-sageDeep">{review.name}</p>
-                <p className="text-sm text-brand-muted">{review.when}, on Google</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+          <ul
+            ref={rail}
+            aria-label="Recent Google reviews"
+            className={
+              still
+                ? "mx-auto mt-10 flex max-w-[1200px] gap-7 overflow-x-auto px-8 pb-4"
+                : "absolute left-0 top-1/2 flex items-stretch gap-7 will-change-transform"
+            }
+          >
+            {reviews.map((review) => (
+              <li
+                key={review.name + review.when}
+                className="flex h-[400px] w-[400px] flex-none flex-col rounded-[26px] bg-white p-8 shadow-[0_0_0_1px_var(--color-brand-line),0_30px_50px_-36px_rgba(36,48,40,0.5)] will-change-[transform,opacity]"
+              >
+                <Stars rating={review.rating} className="h-6 w-6" />
+                <blockquote className="mt-5 text-[1.375rem] leading-[1.5] text-brand-charcoal">
+                  {withHighlight(review.text, review.highlight)}
+                </blockquote>
+                <div className="mt-auto">
+                  <p className="font-semibold text-brand-sageDeep">{review.name}</p>
+                  <p className="text-sm text-brand-muted">{review.when}, on Google</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {still ? null : (
-          <div aria-hidden="true" className="absolute inset-x-8 bottom-14 z-[3] h-0.5 bg-brand-line">
+          <div aria-hidden="true" className="absolute inset-x-8 bottom-12 z-[3] h-0.5 bg-brand-line">
             <div ref={progressBar} className="absolute inset-0 origin-left bg-brand-sageDark" style={{ transform: "scaleX(0)" }} />
           </div>
         )}
