@@ -108,21 +108,44 @@ export default function ServicesPage() {
   );
 }
 
+const heroMarks = [
+  "left-[7%] top-12 text-[1.625rem] opacity-50",
+  "right-[6%] top-36 text-[2.875rem] opacity-30 lg:hidden xl:inline",
+  "bottom-7 left-[10%] text-xl opacity-50",
+];
+
 function Hero() {
   return (
-    <section aria-labelledby="services-heading" className="pt-7 md:pt-12 lg:pt-14">
-      <div className="px-6 text-center">
+    <section aria-labelledby="services-heading">
+      {/* Deep green panel on phones, full-width band on desktop: the same shape as the care settings page. */}
+      <div className="relative mx-3.5 mt-5 overflow-hidden rounded-[32px] bg-brand-sageDeep px-6 pb-11 pt-12 text-center text-white md:mx-auto md:mt-8 md:max-w-5xl md:pb-16 md:pt-16 lg:mx-0 lg:mt-10 lg:max-w-none lg:rounded-none lg:pb-20 lg:pt-[88px]">
+        {heroMarks.map((className) => (
+          <span key={className} aria-hidden="true" className={`pointer-events-none absolute font-heading font-semibold text-brand-sageLight ${className}`}>
+            +
+          </span>
+        ))}
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-brand-sageLight">Home visits</p>
         <h1
           id="services-heading"
-          className={`${headline} mb-7 text-[2.75rem] leading-[1.04] md:text-7xl lg:mb-16 lg:text-[4rem] xl:text-[5rem]`}
+          className="mt-3.5 font-heading text-[2.375rem] font-bold leading-[1.05] tracking-[-0.025em] md:text-6xl lg:text-[4.5rem] lg:leading-none xl:text-[5rem]"
         >
           Foot care,{" "}
           {/* One line on desktop. */}
           <br className="lg:hidden" />
-          <span className="text-brand-sage">in your own chair.</span>
+          <span className="text-brand-sageLight">in your own chair.</span>
         </h1>
+        <p className="mx-auto mt-4 max-w-[30ch] text-base leading-[1.55] text-white/85 md:text-lg lg:mt-5 lg:max-w-none lg:text-[1.1875rem]">
+          Toenails, corns, hard skin and diabetic foot care, at home.
+        </p>
+        {/* Phones scroll to the swipeable deck; desktop to the spotlight list. */}
+        <a href="#treatments" className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 font-heading text-[0.9375rem] font-semibold text-brand-sageDeep transition-colors hover:bg-brand-wash ${focusRing} lg:hidden`} data-analytics-id="services-hero-treatments">
+          See treatments
+        </a>
+        <a href="#treatments-desktop" className={`mt-6 hidden min-h-12 items-center justify-center rounded-full bg-white px-7 font-heading text-[0.9375rem] font-semibold text-brand-sageDeep transition-colors hover:bg-brand-wash ${focusRing} lg:inline-flex`} data-analytics-id="services-hero-treatments">
+          See treatments
+        </a>
       </div>
-      <div className="lg:hidden">
+      <div className="mt-6 lg:hidden">
         <ServiceDeck services={serviceDetails} />
       </div>
       <ServiceSpotlight services={serviceDetails} />
