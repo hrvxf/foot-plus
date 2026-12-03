@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 /** Update this when the notice changes. */
-const LAST_UPDATED = "2 December 2026";
+const LAST_UPDATED = "3 December 2026";
 
 /** ICO registration numbers. Leave null until the ICO confirms them; only the numbers that are set are shown. */
 const ICO_REGISTRATION: Record<"bristol" | "southampton", string | null> = {
@@ -238,6 +238,7 @@ export default function PrivacyPage() {
               ["Resend", "Delivers messages sent through our website forms", "US"],
               ["WhatsApp (Meta)", "Messages, if you choose to contact us this way", "Meta's servers, including outside the UK"],
               ["Vercel", "Runs foot-plus.co.uk", "Global network, US-based company"],
+              ["Microsoft", "Runs Microsoft Clarity on this website, only if you accept cookies", "Microsoft's servers, including outside the UK"],
               ["Google", "Shows our service-area map and loads the site's fonts", "US-based company"],
             ]}
           />
@@ -259,6 +260,11 @@ export default function PrivacyPage() {
             This follows the minimum period in the NHS records management code for adult health records.
           </p>
           <ul className="list-disc space-y-1.5 pl-5">
+            <li>
+              <strong className="font-semibold text-brand-charcoal">Photos of your feet:</strong> kept with your
+              record for the same period as the rest of it. If you&rsquo;d rather we didn&rsquo;t keep a photo,
+              tell us and we&rsquo;ll delete it, unless we need it for your care or a legal matter.
+            </li>
             <li>
               <strong className="font-semibold text-brand-charcoal">Under-18s:</strong> until their 25th
               birthday, or their 26th if they were 17 when treatment ended.
@@ -300,6 +306,10 @@ export default function PrivacyPage() {
             <li>delete your information, where we don&rsquo;t need to keep it by law</li>
             <li>restrict or object to how we use it</li>
             <li>send it to you or another provider in a usable format</li>
+            <li>
+              take back your agreement at any time, where we rely on it, such as for photos, marketing or
+              cookies. This doesn&rsquo;t affect anything done before then
+            </li>
           </ul>
           <p>
             We also treat children. For patients under 16, a parent or guardian can make these requests on the
