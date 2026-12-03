@@ -6,10 +6,9 @@ import {
   getReviews,
   type ReviewScope,
 } from "../../lib/reviews";
-import Reveal from "../site/Reveal";
 import Stars from "./Stars";
-import ReviewQuote from "./ReviewQuote";
 import ReviewsDeck from "./ReviewsDeck";
+import ReviewsFilmstrip from "./ReviewsFilmstrip";
 
 /**
  * Rating summary above up to three reviews in ruled columns. Use scope "all" on shared pages and a location on
@@ -25,7 +24,6 @@ export default function ReviewsSection({
   analyticsPrefix: string;
 }) {
   const rating = getRating(scope);
-  const shown = getReviews(scope, 3);
   const deck = getReviews(scope, 5).map((review) => ({
     name: review.name,
     when: formatReviewMonth(review.month),
@@ -35,7 +33,7 @@ export default function ReviewsSection({
     highlight: review.highlight,
   }));
   const links = getReviewLinks(scope);
-  if (!rating || !shown.length) return null;
+  if (!rating || !deck.length) return null;
 
   return (
     <>
@@ -65,53 +63,14 @@ export default function ReviewsSection({
       />
     </section>
 
-    {/* Large screens: rating summary and three reviews in ruled columns. */}
-    <section className="hidden py-12 md:py-20 lg:block" aria-labelledby={`${id}-heading`}>
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
-        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between md:gap-10">
-          <h2
-            id={`${id}-heading`}
-            className="font-heading text-[1.625rem] font-semibold leading-[1.2] tracking-[-0.01em] text-brand-sageDeep md:text-[2.125rem] md:leading-[1.15]"
-          >
-            What patients say
-          </h2>
-
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-10">
-            <div className="flex items-center gap-3">
-              <p className="sr-only">Rated {rating.average.toFixed(1)} out of 5 from {rating.count} Google reviews.</p>
-              <p aria-hidden="true" className="font-heading text-[2.75rem] font-semibold leading-none tracking-[-0.02em] text-brand-sageDeep md:text-[3.25rem]">
-                {rating.average.toFixed(1)}
-              </p>
-              <div>
-                <Stars rating={rating.average} className="h-5 w-5" />
-                <p aria-hidden="true" className="mt-1 text-base text-brand-muted">from {rating.count} Google reviews</p>
-              </div>
-            </div>
-            <ReviewLinks links={links} analyticsPrefix={analyticsPrefix} />
-          </div>
-        </Reveal>
-
-        {/* Ruled columns rather than cards, in line with the rest of the site. */}
-        <ul className="mt-8 grid gap-8 md:mt-10 md:grid-cols-3 md:gap-10" aria-label="Recent Google reviews">
-          {shown.map((review, index) => (
-            <Reveal as="li" delay={index * 140} key={review.name + review.month} className="flex flex-col border-t border-brand-charcoal/15 pt-5">
-              <ReviewQuote text={review.text} excerpt={review.excerpt} highlight={review.highlight} />
-              {/* Reviewer, then their rating and date: the quote mark leads the column.
-                  mt-auto lines the names up across columns; long reviews start
-                  collapsed, so the gap above a shorter review stays small. */}
-              <div className="mt-auto pt-4 text-base">
-                <p className="font-semibold text-brand-sageDeep">{review.name}</p>
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-brand-muted">
-                  <Stars rating={review.rating} />
-                  <span>
-                    {formatReviewMonth(review.month)}, on Google
-                  </span>
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
+    {/* Large screens: the rating counts up, then a filmstrip of reviews slides across as you scroll. */}
+    <section className="hidden lg:block" aria-labelledby={`${id}-heading`}>
+      <ReviewsFilmstrip
+        headingId={`${id}-heading`}
+        rating={rating}
+        reviews={deck}
+        links={<ReviewLinks links={links} analyticsPrefix={analyticsPrefix} />}
+      />
     </section>
     </>
   );
