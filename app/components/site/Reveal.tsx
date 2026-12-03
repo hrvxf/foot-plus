@@ -10,12 +10,15 @@ import { useEffect, useRef, useState } from "react";
 export default function Reveal({
   as: Tag = "div",
   delay = 0,
+  minWidth,
   className,
   children,
 }: {
   as?: "div" | "li";
   /** Milliseconds to wait once in view, to stagger neighbours. */
   delay?: number;
+  /** Only animate from this screen width up (px); below it the content is simply there. */
+  minWidth?: number;
   className?: string;
   children: React.ReactNode;
 }) {
@@ -25,6 +28,7 @@ export default function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (minWidth && !window.matchMedia(`(min-width: ${minWidth}px)`).matches) return;
     // Already on screen when the page loads: leave it alone rather than flashing it out and in.
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight * 0.9 && rect.bottom > 0) return;
@@ -39,7 +43,7 @@ export default function Reveal({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [minWidth]);
 
   return (
     <Tag

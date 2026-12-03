@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { locationFaqs } from "../../lib/locationFaqs";
+import Reveal from "../site/Reveal";
 import { focusRing, shell } from "../site/ui";
 
 /**
@@ -55,12 +56,14 @@ export default function FaqFlipDeck({ id }: { id: string }) {
         {locationFaqs.map((faq, index) => {
           const flipped = open.has(index);
           return (
+            // On phones the wrapper disappears (contents), so the swipe deck is untouched; from md up each
+            // card rises in once, in turn.
+            <Reveal key={faq.question} minWidth={768} delay={index * 120} className="contents md:block">
             <button
-              key={faq.question}
               type="button"
               aria-expanded={flipped}
               onClick={() => toggle(index)}
-              className={`h-[150px] w-[68%] flex-none snap-center rounded-[20px] [perspective:900px] md:h-[170px] md:w-auto ${focusRing}`}
+              className={`h-[150px] w-[68%] flex-none snap-center rounded-[20px] [perspective:900px] md:h-[170px] md:w-full ${focusRing}`}
             >
               <span
                 className={`relative block h-full w-full transition-transform duration-[550ms] ease-[cubic-bezier(.2,.7,.2,1)] [transform-style:preserve-3d] motion-reduce:transition-none ${
@@ -83,6 +86,7 @@ export default function FaqFlipDeck({ id }: { id: string }) {
                 </span>
               </span>
             </button>
+            </Reveal>
           );
         })}
       </div>

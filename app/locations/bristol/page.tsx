@@ -9,7 +9,7 @@ import { bristolContactActions } from "../../components/site/ContactIcons";
 import { serviceLocations } from "../../lib/locations";
 import { ADAM_ID, BRISTOL_BUSINESS_ID, SITE_URL, bristolWhatsAppHref, businessProfiles, coveragePlaces, facebookUrl, locationEmails, DEFAULT_SOCIAL_IMAGE, searchImages } from "../../lib/site";
 import PreferredImage from "../../components/site/PreferredImage";
-import { googleRatingLine } from "../../lib/reviews";
+import { getRating, googleRatingLine } from "../../lib/reviews";
 import ReviewsSection from "../../components/reviews/ReviewsSection";
 import TreatmentsMarquee from "../../components/location/TreatmentsMarquee";
 import CoverageWall from "../../components/location/CoverageWall";
@@ -77,6 +77,7 @@ export default function BristolLocationPage() {
           email: locationEmails.bristol,
         })}
         practitioner={practitioner}
+        rating={getRating("bristol")}
       />
 
       <ReviewsSection scope="bristol" id="bristol-reviews" analyticsPrefix="bristol" />

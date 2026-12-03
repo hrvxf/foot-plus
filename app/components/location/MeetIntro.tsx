@@ -19,6 +19,8 @@ type Props = {
   /** Id for links to the practitioner, e.g. "adam-james" (the author link on advice articles). */
   anchorId?: string;
   contactActions: ContactAction[];
+  /** Google rating shown under the buttons on large screens. Omit to leave it out. */
+  rating?: { average: number; count: number } | null;
 };
 
 const shortLabel: Record<ContactAction["kind"], string> = { phone: "Call", whatsapp: "WhatsApp", email: "Email" };
@@ -28,6 +30,10 @@ const textured =
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+const seg = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+/** Overshoots a little before settling: used for the contact buttons springing out. */
+const back = (t: number) => 1 + 2.9 * Math.pow(t - 1, 3) + 1.9 * Math.pow(t - 1, 2);
 const DOCKED = 76;
 /** Shared with PortraitWarmup so the pre-fetched file is the one this picks. */
 export const MEET_PORTRAIT_SIZES = "(min-width: 640px) 520px, 90vw";
@@ -41,10 +47,13 @@ const CARD_GAP = 16;
  * meeting them. Large screens pin for half a screen while the portrait settles and the introduction rises
  * into the card. Reduced motion gets the finished layout.
  */
-export default function MeetIntro({ title, status, practitioner, portraitSrc, primaryAction, contactActions, anchorId }: Props) {
+export default function MeetIntro({ title, status, practitioner, portraitSrc, primaryAction, contactActions, anchorId, rating }: Props) {
   const firstName = practitioner.name.split(" ")[0];
   const credentials = practitioner.credentials.join(" · ");
   const intro = practitioner.intro;
+  // "Home foot care in Bristol" -> two lines, the place in the lighter green.
+  const split = title.lastIndexOf(" in ");
+  const headline = split > 0 ? [title.slice(0, split), `${title.slice(split + 1)}.`] : [title, ""];
 
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -58,8 +67,9 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
   // Large screens: the settle-in as you scroll.
   const deskTrack = useRef<HTMLDivElement>(null);
   const deskStage = useRef<HTMLDivElement>(null);
+  const deskPhoto = useRef<HTMLDivElement>(null);
   const deskImage = useRef<HTMLDivElement>(null);
-  const deskQuote = useRef<HTMLDivElement>(null);
+  const deskQuote = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
     if (!intro) return;
@@ -67,23 +77,64 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
 
-    // Large screens stay pinned for about half a screen: the portrait settles and the introduction rises in.
-    // The layout never changes size, so nothing around it moves.
-    function renderDesktop() {
-      const t0 = deskTrack.current, s = deskStage.current;
-      if (!t0 || !s) return;
-      const header = document.querySelector("header");
-      const top = header ? header.getBoundingClientRect().height : 64;
-      const travel = t0.offsetHeight - s.offsetHeight;
-      let progress = travel > 0 ? clamp((top - t0.getBoundingClientRect().top) / travel) : 1;
-      if (reduce.matches) progress = 1;
-      const t = ease(clamp(progress / 0.8));
-      if (deskImage.current) deskImage.current.style.transform = `scale(${lerp(1.12, 1, t)})`;
-      if (deskQuote.current) {
-        const q = clamp((t - 0.15) / 0.6);
-        deskQuote.current.style.opacity = String(q);
-        deskQuote.current.style.transform = `translateY(${(1 - q) * 24}px)`;
+    // Large screens: the stage stays pinned for three screens while the portrait opens, the words of the
+    // introduction light one by one, and Call and Email spring out from behind WhatsApp. Progress is
+    // eased towards the scroll position so it feels weighted rather than tied to the wheel.
+    let shown = 0;
+    function drawDesktop(p: number) {
+      const s = deskStage.current;
+      if (!s) return;
+      const el = (key: string) => s.querySelector<HTMLElement>(`[data-d="${key}"]`);
+      const open = easeOut(seg(p, 0, 0.4));
+      const inset = (1 - open) * 20;
+      if (deskPhoto.current) deskPhoto.current.style.clipPath = `inset(0 ${inset}% 0 ${inset}% round 260px 260px 28px 28px)`;
+      if (deskImage.current) deskImage.current.style.transform = `scale(${lerp(1.28, 1, easeOut(seg(p, 0, 0.55)))}) translate3d(0,${lerp(5, 0, open)}%,0)`;
+      const words = deskQuote.current?.querySelectorAll<HTMLElement>("[data-w]");
+      words?.forEach((w, i) => {
+        const n = words.length;
+        const a = lerp(0.1, 0.62, i / n), b = lerp(0.1, 0.62, Math.min(1, (i + 2.2) / n));
+        w.style.opacity = String(lerp(0.18, 1, seg(p, a, b)));
+      });
+      const who = el("who");
+      if (who) {
+        const k = seg(p, 0.6, 0.74);
+        who.style.opacity = String(k);
+        who.style.transform = `translate3d(0,${(1 - k) * 10}px,0)`;
       }
+      const rate = el("rate");
+      if (rate) rate.style.opacity = String(seg(p, 0.8, 0.92));
+      // Contacts: WhatsApp leads on its own; Call and Email spring out from behind it.
+      const e = back(seg(p, 0.62, 0.84));
+      const op = seg(p, 0.62, 0.7);
+      const call = el("call"), mail = el("email"), wa = el("whatsapp");
+      for (const [node, dir] of [[call, 1], [mail, -1]] as const) {
+        if (!node) continue;
+        node.style.opacity = String(op);
+        node.style.transform = `translate3d(${(1 - e) * 72 * dir}px,0,0) scale(${lerp(0.5, 1, e)}) rotate(${(1 - e) * -140 * dir}deg)`;
+        node.style.pointerEvents = op < 0.6 ? "none" : "auto";
+        node.tabIndex = op < 0.6 ? -1 : 0;
+      }
+      if (wa) {
+        wa.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * seg(p, 0.6, 0.86))})`;
+        const halo = seg(p, 0.62, 0.95);
+        wa.style.boxShadow = `0 18px 34px -16px rgba(0,0,0,0.55), 0 0 0 ${halo * 30}px rgba(255,255,255,${0.22 * (1 - halo)})`;
+      }
+      const hintEl = el("hint");
+      if (hintEl) hintEl.style.opacity = String(1 - seg(p, 0, 0.04));
+      s.querySelectorAll<HTMLElement>("[data-par]").forEach((m) => {
+        m.style.transform = `translate3d(0,${p * parseFloat(m.dataset.par ?? "0")}px,0)`;
+      });
+    }
+
+    function renderDesktop() {
+      const t0 = deskTrack.current;
+      if (!t0) return;
+      const travel = t0.offsetHeight - window.innerHeight;
+      const target = reduce.matches || travel <= 0 ? 1 : clamp(-t0.getBoundingClientRect().top / travel);
+      shown = reduce.matches ? target : shown + (target - shown) * 0.14;
+      if (Math.abs(target - shown) < 0.0004) shown = target;
+      drawDesktop(shown);
+      if (shown !== target) schedule();
     }
 
     function render() {
@@ -271,34 +322,106 @@ export default function MeetIntro({ title, status, practitioner, portraitSrc, pr
         </div>
       </div>
 
-      {/* Large screens: the same content, laid out side by side. */}
-      <div ref={deskTrack} className={`hidden lg:block ${intro ? "lg:h-[135vh]" : ""}`}>
-        <div ref={deskStage} className={`${shell} grid gap-10 pb-16 pt-10 lg:grid-cols-12 lg:items-stretch ${intro ? "lg:sticky lg:top-16" : ""}`}>
-          <div className="lg:col-span-5">
-            <div className={`relative aspect-[4/5] overflow-hidden rounded-2xl bg-white ${intro ? "lg:max-h-[calc(100svh-11rem)]" : ""}`}>
-              <div ref={deskImage} className="absolute inset-0 will-change-transform">
-                <Image src={portraitSrc} alt="" fill sizes="480px" className="object-cover object-[center_18%]" />
+      {/* Large screens: a pinned green stage. The portrait opens, the introduction lights word by word,
+          and the contact buttons spring out from behind WhatsApp as you scroll. */}
+      {intro ? (
+        <div ref={deskTrack} className="hidden h-[300vh] lg:block">
+          <div ref={deskStage} className="sticky top-0 h-svh overflow-hidden bg-brand-sageDeep text-white">
+            <span data-par="-50" aria-hidden="true" className="absolute left-[5%] top-[20%] font-heading text-4xl font-semibold text-brand-sageLight/45 will-change-transform">+</span>
+            <span data-par="-90" aria-hidden="true" className="absolute right-[5%] top-[34%] font-heading text-6xl font-semibold text-brand-sageLight/30 will-change-transform">+</span>
+            <span data-par="-30" aria-hidden="true" className="absolute bottom-[12%] left-[9%] font-heading text-2xl font-semibold text-brand-sageLight/45 will-change-transform">+</span>
+            <div className={`${shell} relative grid h-full grid-cols-12 items-center gap-16 pt-20`}>
+              <div className="col-span-5">
+                <div
+                  ref={deskPhoto}
+                  data-d="photo"
+                  className="relative h-[min(640px,calc(100svh-11rem))] overflow-hidden bg-brand-wash will-change-[clip-path]"
+                  style={{ clipPath: "inset(0 20% 0 20% round 260px 260px 28px 28px)" }}
+                >
+                  <div ref={deskImage} className="absolute inset-0 will-change-transform" style={{ transform: "scale(1.28) translate3d(0,5%,0)" }}>
+                    <Image src={portraitSrc} alt="" fill sizes="480px" className="object-cover object-[center_18%]" />
+                  </div>
+                </div>
               </div>
+              <div className="col-span-7">
+                <p className="flex items-center gap-2.5 text-[0.8125rem] font-semibold uppercase tracking-[0.18em] text-brand-sageLight">
+                  <span className="relative flex h-2.5 w-2.5" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#A8E6B8] opacity-75 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#A8E6B8]" />
+                  </span>
+                  {status}
+                </p>
+                <p aria-hidden="true" className="mt-4 font-heading text-[clamp(3rem,5vw,4.5rem)] font-semibold leading-[1.05] tracking-[-0.02em]">
+                  <span className="block overflow-hidden pb-1"><span className="intro-line block">{headline[0]}</span></span>
+                  <span className="block overflow-hidden pb-1"><span className="intro-line block text-brand-sageLight" style={{ animationDelay: "120ms" }}>{headline[1]}</span></span>
+                </p>
+                <p ref={deskQuote} className="mt-7 max-w-[34ch] text-[1.5rem] leading-[1.45] text-white">
+                  {intro.split(" ").map((word, i) => (
+                    <span key={i} data-w style={{ opacity: 0.18 }}>{word}{" "}</span>
+                  ))}
+                </p>
+                <p data-d="who" className="mt-3 text-[0.9375rem] font-medium text-brand-sageLight" style={{ opacity: 0 }}>
+                  {practitioner.name}, {practitioner.role} · {practitioner.credentials.join(", ")}
+                </p>
+                <ul className="mt-9 flex items-center gap-3.5">
+                  {contactActions.map((action) => {
+                    const lead = action.kind === "whatsapp";
+                    return (
+                      <li key={action.kind} className={lead ? "relative z-[2]" : undefined}>
+                        <a
+                          href={action.href}
+                          aria-label={action.label}
+                          title={action.label}
+                          target={action.external ? "_blank" : undefined}
+                          rel={action.external ? "noopener noreferrer" : undefined}
+                          data-analytics-id={action.analyticsId}
+                          data-d={action.kind === "phone" ? "call" : action.kind}
+                          className={`relative flex items-center justify-center rounded-full transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white ${
+                            lead
+                              ? "h-[62px] w-[62px] bg-white text-brand-sageDeep shadow-[0_18px_34px_-16px_rgba(0,0,0,0.55)] hover:bg-brand-wash"
+                              : "h-[54px] w-[54px] border-[1.5px] border-white/70 bg-white/15 text-white hover:bg-white/25"
+                          }`}
+                          style={lead ? undefined : { opacity: 0, pointerEvents: "none" }}
+                          tabIndex={lead ? undefined : -1}
+                        >
+                          {lead ? <span aria-hidden="true" className="absolute inset-[-2px] animate-ping rounded-full border-2 border-white/70 motion-reduce:hidden" /> : null}
+                          <ContactGlyph kind={action.kind} className={lead ? "h-7 w-7" : "h-5 w-5"} />
+                        </a>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {rating ? (
+                  <p data-d="rate" className="mt-5 text-[0.9375rem] text-brand-sageLight" style={{ opacity: 0 }}>
+                    <span className="tracking-[0.12em] text-brand-gold" aria-hidden="true">★★★★★</span>
+                    <span className="ml-2">{rating.average.toFixed(1)} from {rating.count} Google reviews</span>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+            <div data-d="hint" aria-hidden="true" className="pointer-events-none absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-brand-sageLight">
+              Scroll
+              <i className="h-8 w-px origin-top bg-current motion-safe:animate-[intro-drop_1.6s_ease-in-out_infinite]" />
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className={`${shell} hidden gap-10 pb-16 pt-10 lg:grid lg:grid-cols-12 lg:items-stretch`}>
+          <div className="lg:col-span-5">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-white">
+              <Image src={portraitSrc} alt="" fill sizes="480px" className="object-cover object-[center_18%]" />
             </div>
           </div>
           <div className="flex flex-col justify-between gap-8 lg:col-span-7">
             <div>{pill}</div>
-            {intro ? (
-              <div className={`rounded-2xl p-8 ${textured}`}>
-                {/* The large portrait sits beside the card here, so no avatar. */}
-                {greeting}
-                <div ref={deskQuote} className="mt-6 max-w-[46ch]">{quote}</div>
-              </div>
-            ) : (
-              <div>
-                <p className="font-heading text-[2.5rem] font-semibold leading-tight text-brand-sageDeep">{practitioner.name}</p>
-                <p className="text-lg text-brand-muted">{practitioner.role}</p>
-              </div>
-            )}
+            <div>
+              <p className="font-heading text-[2.5rem] font-semibold leading-tight text-brand-sageDeep">{practitioner.name}</p>
+              <p className="text-lg text-brand-muted">{practitioner.role}</p>
+            </div>
             <div className="max-w-md">{actions}</div>
           </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
