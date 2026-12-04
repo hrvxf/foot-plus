@@ -85,8 +85,8 @@ export const reviewLocations: Record<ReviewLocation, LocationReviews> = {
     label: "Bristol",
     enabled: true,
     placeId: "ChIJocFh7_g3GqERyA37JOJh0VQ",
-    rating: { average: 5.0, count: 10 },
-    checked: "2026-12-01",
+    rating: { average: 5.0, count: 11 },
+    checked: "2026-12-04",
     readUrl: "https://maps.google.com/maps?cid=6111773793229409736",
     writeUrl: "https://search.google.com/local/writereview?placeid=ChIJocFh7_g3GqERyA37JOJh0VQ",
     // Sheena B. (Jul 2026) is shown on /supported-living-foot-care only (careSettingsReview);
