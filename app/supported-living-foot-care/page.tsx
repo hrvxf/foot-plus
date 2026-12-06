@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import Image from "next/image";
 import Link from "next/link";
 
+import CareBookActions from "../components/care/CareBookActions";
 import HowWeWork from "../components/care/HowWeWork";
 import SharedExperience from "../components/care/SharedExperience";
 import AudienceSwitch from "../components/services/AudienceSwitch";
-import { portraits } from "../components/site/blocks";
 import { focusRing } from "../components/site/ui";
 import { careSettingsReview, formatReviewMonth } from "../lib/reviews";
 import { BRISTOL_BUSINESS_ID, DEFAULT_SOCIAL_IMAGE, SITE_URL, SOUTHAMPTON_BUSINESS_ID, bristolReferralForms, searchImages } from "../lib/site";
@@ -35,7 +34,7 @@ const guideHref = "/advice/foot-care-visits-learning-disabilities-carers-guide";
 
 const contacts = [
   { slug: "bristol", area: "Bristol", action: "Send Adam an enquiry", href: "/supported-living-foot-care/enquire" },
-  { slug: "southampton", area: "Southampton", action: "Talk to Katie", href: "/book?location=southampton&for=client" },
+  { slug: "southampton", area: "Southampton", action: "Send Katie an enquiry", href: "/book?location=southampton&for=client" },
 ] as const;
 
 type Faq = { question: string; answer: string; list?: string[] };
@@ -183,50 +182,15 @@ export default function SupportedLivingFootCarePage() {
         className="mx-3 mt-14 scroll-mt-24 rounded-[32px] bg-care-deep px-5 py-10 text-center text-white md:mx-auto md:mt-20 md:max-w-3xl md:px-10 md:py-14 lg:mt-28 lg:grid lg:max-w-[1200px] lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-[72px] lg:text-left"
       >
         <div>
-          <p className={`${eyebrow} text-care-soft`}>Booking for a group?</p>
+          <p className={`${eyebrow} text-care-soft`}>Your first step</p>
           <h2 id="care-book-heading" className={`${h2} lg:text-[2.75rem]`}>
-            Visiting a <span className="text-care-soft">care home?</span>
+            Let&apos;s plan your <span className="text-care-soft">first visit.</span>
           </h2>
           <p className="mx-auto mt-3 max-w-[32ch] text-[0.9375rem] leading-[1.55] text-white/85 lg:mx-0 lg:mt-4 lg:max-w-[36ch] lg:text-lg">
-            The same calm visit for residents who find foot care hard to manage. One resident or several, in a single visit.
+            Send a short enquiry, and we&apos;ll get back to you within 24 to 48 hours.
           </p>
         </div>
-        <div className="mx-auto mt-6 max-w-md lg:mx-0 lg:mt-0 lg:w-full lg:max-w-none">
-        <ul className="flex flex-col gap-2 text-left lg:gap-3">
-          {contacts.map((contact) => (
-            <li key={contact.slug}>
-              <Link
-                href={contact.href}
-                data-analytics-id={`care-book-${contact.slug}`}
-                className={`flex min-h-[76px] items-center gap-3.5 rounded-[22px] bg-white py-3 pl-3 pr-4 text-care-ink transition-colors hover:bg-care-bg focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white`}
-              >
-                <span className="relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full bg-care-line">
-                  <Image src={portraits[contact.slug]} alt="" fill sizes="52px" className="object-cover object-[center_15%]" />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-heading text-lg font-semibold">{contact.area}</span>{" "}
-                  <span className="text-sm text-care-muted">{contact.action}</span>
-                </span>
-                <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-care-deep text-white">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 text-[0.9375rem] leading-[1.5] text-white/85">
-          Visit booked in Bristol?{" "}
-          <Link
-            href={bristolReferralForms.careHomeResident}
-            data-analytics-id="care-resident-document"
-            className={`font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white`}
-          >
-            Complete a resident&apos;s patient document <span aria-hidden="true">→</span>
-          </Link>
-        </p>
-        </div>
+        <CareBookActions contacts={contacts} residentHref={bristolReferralForms.careHomeResident} />
       </section>
 
       {/* Questions */}
