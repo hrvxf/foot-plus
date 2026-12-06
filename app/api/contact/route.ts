@@ -31,12 +31,14 @@ async function sendPatientConfirmation(
     to,
     name,
     location,
-  }: { from: string; to: string; name: string; location: EnquiryLocation }
+    careHome = false,
+  }: { from: string; to: string; name: string; location: EnquiryLocation; careHome?: boolean }
 ) {
   // Letters, hyphens and apostrophes only, so the greeting can't carry a link.
   const firstName = (name.split(" ")[0] || "").replace(/[^\p{L}'’-]/gu, "").slice(0, 40) || "there";
   const safeFirstName = escapeHtml(firstName);
-  const formUrl = patientFormUrls[location];
+  // A care home enquiry gets no individual patient form: residents each get their own document once visits are agreed.
+  const formUrl = careHome ? undefined : patientFormUrls[location];
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
 
   const formBlockHtml = formUrl
@@ -58,7 +60,12 @@ async function sendPatientConfirmation(
       <p style="margin:0 0 20px;font-size:17px;line-height:1.6;">
         No need to enquire again. A relative or carer can help.
       </p>`
-    : `
+    : careHome
+      ? `
+      <p style="margin:0 0 20px;font-size:17px;line-height:1.6;">
+        Once visits are agreed, we'll send a short patient document for each resident.
+      </p>`
+      : `
       <p style="margin:0 0 20px;font-size:17px;line-height:1.6;">
         No need to enquire again.
       </p>`;
@@ -92,7 +99,9 @@ async function sendPatientConfirmation(
           "",
           "No need to enquire again. A relative or carer can help.",
         ]
-      : ["No need to enquire again."]),
+      : careHome
+        ? ["Once visits are agreed, we'll send a short patient document for each resident."]
+        : ["No need to enquire again."]),
     "",
     `Questions? Call ${phoneDisplay} or reply to this email.`,
   ].join("\n");
@@ -134,7 +143,8 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const { name, email, message, location, postcode, promoCode, referral, website, startedAt } = await req.json();
+    const { name, email, message, location, postcode, promoCode, referral, careHome, website, startedAt } = await req.json();
+    const isCareHome = careHome === true && location === "Bristol";
     const promo = String(promoCode ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 30);
 
     // Bots: the hidden "website" field is filled, or the form was sent too fast.
@@ -179,7 +189,7 @@ export async function POST(req: Request) {
 
     const to = locationRecipients[location];
     const from = `Foot+ Contact <${emailDisplay}>`;
-    const enquiryType = referral === true ? "referral" : "appointment enquiry";
+    const enquiryType = isCareHome ? "care home enquiry" : referral === true ? "referral" : "appointment enquiry";
     const subject = `New Foot+ ${location} ${enquiryType}: ${String(name).replace(/[\r\n]+/g, " ").trim()}${promo ? ` [Promo: ${promo}]` : ""}`;
 
     const html = `
@@ -187,7 +197,7 @@ export async function POST(req: Request) {
         <div style="max-width:640px;margin:0 auto;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:18px;overflow:hidden;">
           <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.12);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#ffffff;">
             <div style="font-size:13px;letter-spacing:0.22em;text-transform:uppercase;opacity:0.75;">Foot+ ${safeLocation} Enquiry</div>
-            <div style="margin-top:6px;font-size:18px;font-weight:700;line-height:1.25;">New contact form submission</div>
+            <div style="margin-top:6px;font-size:18px;font-weight:700;line-height:1.25;">${isCareHome ? "New care home enquiry" : "New contact form submission"}</div>
           </div>
 
           <div style="padding:18px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#ffffff;">
@@ -259,6 +269,7 @@ export async function POST(req: Request) {
         to: replyTo,
         name: String(name).trim(),
         location,
+        careHome: isCareHome,
       });
     } catch {
       // ignore
