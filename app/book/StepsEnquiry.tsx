@@ -48,7 +48,7 @@ const LAST = STEP_NAMES.length - 1;
 const normalisePromoCode = (value: string) => value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 30);
 const firstName = (name: string) => name.trim().split(" ")[0];
 
-const field = `w-full rounded-2xl border-[1.5px] border-brand-line bg-white px-4 py-3.5 text-base text-brand-charcoal transition-colors duration-150 placeholder:text-brand-muted/70 focus:border-brand-sage ${focusRing}`;
+const field = `w-full rounded-2xl border-0 bg-brand-wash px-4 py-3.5 text-base text-brand-charcoal transition-colors duration-150 placeholder:text-brand-muted/80 ${focusRing}`;
 const softField = `w-full rounded-[1.125rem] border-0 bg-brand-wash px-4 py-3.5 text-base leading-[1.45] text-brand-charcoal placeholder:text-brand-muted/80 ${focusRing}`;
 const solid = `inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-brand-sageDark px-6 text-lg font-semibold text-white transition-[background-color,opacity] duration-200 hover:bg-brand-sageDeep disabled:cursor-default disabled:opacity-35 disabled:hover:bg-brand-sageDark ${focusRing}`;
 
@@ -546,7 +546,7 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
                   maxLength={200}
                 />
                 {referring ? (
-                  <label className="mt-1 flex cursor-pointer gap-3 rounded-[1.25rem] border-[1.5px] border-brand-line bg-white px-5 py-4">
+                  <label className="mt-1 flex cursor-pointer gap-3 rounded-[1.25rem] bg-brand-wash px-5 py-4">
                     <input
                       type="checkbox"
                       checked={clientAgreed}
@@ -763,22 +763,18 @@ function BigChoice({
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      className={`flex w-full items-center justify-between gap-4 rounded-[1.25rem] border-[1.5px] px-5 py-4 text-left transition-colors duration-200 ${focusRing} ${
-        selected ? "border-brand-sageDark bg-brand-wash" : "border-brand-line bg-white hover:border-brand-sageLight"
+      className={`flex w-full items-center rounded-[1.25rem] px-5 py-4 text-left transition-colors duration-200 ${focusRing} ${
+        selected ? "bg-brand-sageDark" : "bg-brand-wash"
       }`}
     >
       <span>
-        <span className="block font-heading text-lg font-semibold tracking-[-0.02em] text-brand-charcoal">{title}</span>
-        <span className="mt-0.5 block text-sm text-brand-muted">{detail}</span>
+        <span
+          className={`block font-heading text-lg font-semibold tracking-[-0.02em] ${selected ? "text-white" : "text-brand-charcoal"}`}
+        >
+          {title}
+        </span>
+        <span className={`mt-0.5 block text-sm ${selected ? "text-white/90" : "text-brand-muted"}`}>{detail}</span>
       </span>
-      <span
-        aria-hidden="true"
-        className={`h-6 w-6 shrink-0 rounded-full border-[1.5px] transition-all duration-200 ${
-          selected
-            ? "border-brand-sageDark bg-brand-sageDark shadow-[inset_0_0_0_5px_var(--color-brand-wash)]"
-            : "border-brand-line"
-        }`}
-      />
     </button>
   );
 }
