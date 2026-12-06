@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
       // noindexed /locations chooser, so its rankings (brand searches) carry over.
       { source: "/about", destination: "/", statusCode: 301 },
       { source: "/terms", destination: "/terms-and-conditions", statusCode: 301 },
+      // The care home enquiry is now one page per location (Dec 2026).
+      { source: "/supported-living-foot-care/enquire", destination: "/supported-living-foot-care/enquire/bristol", statusCode: 301 },
       // The care page now covers both locations (Nov 2026).
       {
         source: "/care-homes-bristol",

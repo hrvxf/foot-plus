@@ -33,8 +33,8 @@ export const metadata: Metadata = {
 const guideHref = "/advice/foot-care-visits-learning-disabilities-carers-guide";
 
 const contacts = [
-  { slug: "bristol", area: "Bristol", action: "Send Adam an enquiry", href: "/supported-living-foot-care/enquire" },
-  { slug: "southampton", area: "Southampton", action: "Send Katie an enquiry", href: "/book?location=southampton&for=client" },
+  { slug: "bristol", area: "Bristol", action: "Send Adam an enquiry", href: "/supported-living-foot-care/enquire/bristol" },
+  { slug: "southampton", area: "Southampton", action: "Send Katie an enquiry", href: "/supported-living-foot-care/enquire/southampton" },
 ] as const;
 
 type Faq = { question: string; answer: string; list?: string[] };
