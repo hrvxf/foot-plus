@@ -17,20 +17,20 @@ import VisitSummarySample, { sampleCounts } from "./VisitSummarySample";
 
 const yourPart = [
   { title: "Send a short enquiry", text: "Your home, roughly how many residents and a day that suits. You don't need names yet." },
-  {
-    title: "A patient document for each resident",
-    text: "Their health, GP and what helps them feel at ease. No reminder texts or emails go to residents.",
-  },
+  { title: "Patient documents and a list", text: "A patient document for each new resident, and a list of who we're seeing." },
   {
     title: "A room and a member of staff",
-    text: "Somewhere well lit with a sink and bathroom close by, parking for one car, and someone to bring residents to us.",
+    text: "A quiet, well-lit room with a sink and a chair for each resident, and someone to bring residents to us.",
   },
 ];
 
 const ourPart = [
-  { title: "Who we see is decided on the day", text: "We block out the whole day, so numbers can change." },
+  {
+    title: "A planned day, from your list",
+    text: "Each resident has their own set time. Anyone who needs longer is booked in for a longer visit next time.",
+  },
   { title: "A calm visit at their pace", text: "We explain first. If today isn't the day, we stop and offer again next time." },
-  { title: "Concerns flagged early", text: "Anything worrying goes to their GP, or we refer them on." },
+  { title: "Concerns flagged straight away", text: "Anything worrying, we tell your staff, so the resident can see their GP." },
   { title: "A summary for your records", text: "Every resident written up, with next steps noted." },
 ];
 
