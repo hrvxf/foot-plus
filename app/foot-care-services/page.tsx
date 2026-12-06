@@ -102,7 +102,7 @@ export default function ServicesPage() {
       <FirstVisit />
       <Treatments />
       <PriceRings />
-      <div className="lg:mx-auto lg:max-w-[1200px] lg:px-8 lg:pt-[88px]">
+      <div className="lg:mx-auto lg:max-w-[1200px] lg:px-8 lg:pt-28">
         <WhoFor />
       </div>
       <Scope />
@@ -118,7 +118,7 @@ function Hero() {
   return (
     <section
       aria-labelledby="services-heading"
-      className="mx-auto max-w-[1240px] px-[22px] pb-14 pt-9 lg:flex lg:items-center lg:gap-[72px] lg:px-10 lg:pb-28 lg:pt-24"
+      className="mx-auto max-w-[1200px] px-[22px] pb-14 pt-9 lg:flex lg:items-center lg:gap-[72px] lg:px-8 lg:pb-28 lg:pt-24"
     >
       <div className="lg:min-w-0 lg:flex-[5_1_420px]">
         <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-brand-sageDark lg:text-xs lg:tracking-[0.24em]">
@@ -157,7 +157,7 @@ function WhoFor() {
   const groups = [whoWeHelp[0], whoWeHelp[2]];
   return (
     <section className={`${greenCard} mt-12 lg:mt-0`} aria-labelledby="who-heading">
-      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageLight">Who it&rsquo;s for</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageLight lg:hidden">Who it&rsquo;s for</p>
       <h2 id="who-heading" className="mt-3 font-heading text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] md:text-5xl lg:text-[2.5rem]">
         Anyone who finds
         <br />
@@ -184,11 +184,11 @@ function WhoFor() {
 function Scope() {
   return (
     <section
-      className="mx-auto max-w-xl px-5 pb-5 pt-14 text-center md:pt-20 lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14 lg:px-8 lg:pb-0 lg:pt-24 lg:text-left"
+      className="mx-auto max-w-xl px-[22px] pb-5 pt-14 text-center md:pt-20 lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14 lg:px-8 lg:pb-0 lg:pt-28 lg:text-left"
       aria-labelledby="scope-heading"
     >
       <div>
-      <p className={eyebrow}>Good to know</p>
+      <p className={`${eyebrow} lg:hidden`}>Good to know</p>
       <h2 id="scope-heading" className={`${headline} mt-2.5 text-[2.125rem] leading-[1.06] md:text-5xl`}>
         When we&rsquo;ll point you <span className="text-brand-sage">elsewhere.</span>
       </h2>
