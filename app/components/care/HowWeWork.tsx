@@ -132,7 +132,7 @@ export default function HowWeWork({ id }: { id: string }) {
           >
             +
           </span>
-          <div className="relative min-h-[46rem] overflow-hidden rounded-t-[40px] bg-care-deep px-[22px] pb-0 pt-12 text-white lg:min-h-[46rem] lg:rounded-t-none lg:rounded-tl-[48px] lg:px-0 lg:pl-16 lg:pt-14">
+          <div className="relative overflow-hidden rounded-t-[40px] bg-care-deep px-[22px] pb-12 pt-12 text-white lg:min-h-[46rem] lg:rounded-t-none lg:rounded-tl-[48px] lg:px-0 lg:pb-0 lg:pl-16 lg:pt-14">
             <div className="mx-auto max-w-xl lg:mx-0 lg:max-w-[17rem]">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-care-soft">Our part</p>
               <ul className="mt-6 flex flex-col gap-4 lg:mt-7 lg:gap-[1.375rem]">
@@ -149,9 +149,9 @@ export default function HowWeWork({ id }: { id: string }) {
                 ))}
               </ul>
             </div>
-            {/* Runs off the right edge on purpose; the closing line is kept narrow so it stays in view. */}
-            <div className="how-sheet relative -mr-[30%] ml-auto mt-6 w-[22rem] max-w-none sm:-mr-16 lg:absolute lg:-right-24 lg:top-[5.5rem] lg:mr-0 lg:mt-0 lg:w-[25rem]">
-              <VisitSummarySample className="!mx-0 !max-w-none rotate-[4deg]" counts={counts} closeClassName="max-w-[13rem] lg:max-w-[14.5rem]" />
+            {/* Desktop: runs off the right edge on purpose, with the closing line kept narrow so it stays in view. Phones and tablets show it whole. */}
+            <div className="how-sheet relative mx-auto mt-6 w-full max-w-[20rem] lg:absolute lg:-right-24 lg:top-[5.5rem] lg:mx-0 lg:mt-0 lg:w-[25rem] lg:max-w-none">
+              <VisitSummarySample className="!mx-0 !max-w-none rotate-[2deg] lg:rotate-[4deg]" counts={counts} closeClassName="lg:max-w-[14.5rem]" />
             </div>
           </div>
         </div>
