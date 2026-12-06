@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { createContext, useContext, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
 
 import { trackAdviceEvent } from "../advice/AdviceTracker";
@@ -9,8 +9,6 @@ import { focusRing } from "../site/ui";
 import { serviceLocations } from "../../lib/locations";
 import { checkServiceArea } from "../../lib/postcodes";
 import {
-  FREE_UP_TO_MILES,
-  STANDARD_UP_TO_MILES,
   estimateTravel,
   lookupPostcode,
   travelBandFor,
@@ -79,49 +77,24 @@ function amount(price: string) {
   return Number(price.replace(/[^0-9.]/g, ""));
 }
 
-/** The receipt: visit switch, travel slider, total and postcode check. */
+/** The receipt: visit switch, total and postcode check. A travel fee shows only after a postcode is checked. */
 export function PriceBuilderReceipt() {
   const { tickets, visit, setVisit } = useBuilder();
-  const sliderId = useId();
-  const [miles, setMiles] = useState(1);
+  // Set once a postcode has been checked; until then the card shows the visit price alone.
+  const [miles, setMiles] = useState<number | null>(null);
   const [pop, setPop] = useState(0);
-  const lastReported = useRef<number | null>(null);
-  const glide = useRef(0);
 
-  useEffect(() => () => cancelAnimationFrame(glide.current), []);
-
-  /** A postcode was checked: glide the slider to its distance, then pop the fee and total. */
-  const glideTo = (target: number) => {
-    cancelAnimationFrame(glide.current);
-    const to = Math.min(MAX_MILES, Math.round(target * 10) / 10);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setMiles(to);
-      return;
-    }
-    const from = miles;
-    const start = performance.now();
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / 700);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setMiles(Math.round((from + (to - from) * eased) * 10) / 10);
-      if (t < 1) glide.current = requestAnimationFrame(step);
-      else setPop((n) => n + 1);
-    };
-    glide.current = requestAnimationFrame(step);
+  /** A postcode was checked: add its travel fee to the total, then pop the fee and total. */
+  const showDistance = (target: number) => {
+    setMiles(Math.min(MAX_MILES, Math.round(target * 10) / 10));
+    setPop((n) => n + 1);
   };
 
   const ticket = tickets[visit];
-  const bandKey = travelBandFor(miles);
+  const bandKey = miles === null ? "free" : travelBandFor(miles);
   const band = travelBands[bandKey];
   const travelFee = bandKey === "free" ? 0 : amount(band.fee);
   const total = `${bandKey === "extended" ? "from " : ""}£${amount(ticket.price) + travelFee}`;
-  const pct = (miles / MAX_MILES) * 100;
-
-  const report = () => {
-    if (lastReported.current === miles) return;
-    lastReported.current = miles;
-    trackAdviceEvent("travel_slider_used", { miles, travel_band: bandKey, placement: "price_builder" });
-  };
 
   return (
     <div className="relative hidden text-left lg:block">
@@ -157,40 +130,14 @@ export function PriceBuilderReceipt() {
             <p className="font-heading text-[1.875rem] font-semibold text-brand-charcoal">{ticket.price}</p>
           </div>
 
-          <div className="mt-[26px]">
-            <div className="flex items-baseline justify-between">
-              <label htmlFor={sliderId} className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sageDark">
-                Travel
-              </label>
+          {miles !== null && bandKey !== "free" ? (
+            <div className="mt-[26px] flex items-baseline justify-between">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sageDark">Travel</p>
               <p key={`fee-${pop}`} className={`font-heading text-[1.875rem] font-semibold text-brand-charcoal ${pop ? "price-pop" : ""}`} aria-live="polite">
                 {band.fee}
               </p>
             </div>
-            <input
-              id={sliderId}
-              type="range"
-              min={0}
-              max={MAX_MILES}
-              step={0.1}
-              value={miles}
-              onChange={(event) => setMiles(Number(event.target.value))}
-              onPointerUp={report}
-              onKeyUp={report}
-              aria-valuetext={`${miles} miles: ${band.label}`}
-              className="travel-range travel-range--light mt-3 w-full"
-              style={{ "--p": `${pct}%` } as CSSProperties}
-            />
-            <div className="relative mt-1 h-4 text-[11px] text-brand-muted" aria-hidden="true">
-              <span className="absolute left-0">0</span>{" "}
-              <span className="absolute -translate-x-1/2" style={{ left: `${(FREE_UP_TO_MILES / MAX_MILES) * 100}%` }}>
-                {FREE_UP_TO_MILES} mi
-              </span>{" "}
-              <span className="absolute -translate-x-1/2" style={{ left: `${(STANDARD_UP_TO_MILES / MAX_MILES) * 100}%` }}>
-                {STANDARD_UP_TO_MILES} mi
-              </span>{" "}
-              <span className="absolute right-0">{MAX_MILES}+</span>
-            </div>
-          </div>
+          ) : null}
         </div>
 
         {/* Tear line with punched notches */}
@@ -211,7 +158,7 @@ export function PriceBuilderReceipt() {
             </p>
           </div>
           <div className="mt-[22px] border-t border-brand-wash pt-5">
-            <ReceiptPostcode onDistance={glideTo} />
+            <ReceiptPostcode onDistance={showDistance} />
           </div>
         </div>
       </div>
@@ -227,7 +174,7 @@ type Check =
 
 /**
  * The receipt's postcode check. It never changes the card's size: the answer is one line in the
- * label's place, the slider moves to the distance, and the button becomes "Request a visit".
+ * label's place, the travel fee appears if there is one, and the button becomes "Request a visit".
  */
 function ReceiptPostcode({ onDistance }: { onDistance: (miles: number) => void }) {
   const inputId = useId();
