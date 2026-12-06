@@ -5,8 +5,7 @@ import MobileActions from "../components/site/MobileActions";
 import AppointmentCard from "../components/services/AppointmentCard";
 import AudienceSwitch from "../components/services/AudienceSwitch";
 import FirstVisit from "../components/services/FirstVisit";
-import ServiceDeck from "../components/services/ServiceDeck";
-import ServiceSpotlight from "../components/services/ServiceSpotlight";
+import ServiceIndex from "../components/services/ServiceIndex";
 import { portraits } from "../components/site/blocks";
 import { focusRing, texturedGreen } from "../components/site/ui";
 import { serviceLocations } from "../lib/locations";
@@ -79,9 +78,9 @@ const structuredData = {
 
 // Page type (Nov 2026 redesign, hero and first visit Dec 2026): two-tone Poppins headlines, green cards.
 // Hero: the appointment card (AppointmentCard). Then "Your first visit" (FirstVisit), pinned on desktop.
-// Desktop (lg+): the treatments become a spotlight list with a green summary card (ServiceSpotlight),
-// the two green cards sit side by side, and "When we'll point you elsewhere" and "Choose your area" split
-// into two columns. Phones are unchanged.
+// "What we help with" (Dec 2026): the index line of conditions (ServiceIndex), the same on all sizes.
+// Desktop (lg+): the two green cards sit side by side, and "When we'll point you elsewhere" and "Choose your area" split
+// into two columns.
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageDark";
 const headline = "font-heading font-bold tracking-[-0.025em] text-brand-charcoal";
 const greenCard = `${texturedGreen} mx-3.5 rounded-[28px] px-6 py-11 text-center md:mx-auto md:max-w-[1100px] md:py-16 lg:mx-0 lg:max-w-none lg:px-11 lg:py-12 lg:text-left`;
@@ -149,22 +148,7 @@ function Hero() {
 }
 
 function Treatments() {
-  return (
-    <section aria-label="Treatments">
-      <div className="px-[22px] pb-6 text-center lg:hidden">
-        <p className={eyebrow}>What we help with</p>
-        <h2 className={`${headline} mt-2.5 text-[2.125rem] leading-[1.06]`}>
-          Nails and skin,
-          <br />
-          <span className="text-brand-sage">done properly at home.</span>
-        </h2>
-      </div>
-      <div className="lg:hidden">
-        <ServiceDeck services={serviceDetails} />
-      </div>
-      <ServiceSpotlight services={serviceDetails} />
-    </section>
-  );
+  return <ServiceIndex services={serviceDetails.filter((service) => service.group !== "check")} />;
 }
 
 function WhoFor() {
