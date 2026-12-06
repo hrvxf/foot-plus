@@ -12,7 +12,8 @@ import VisitSummarySample, { sampleCounts } from "./VisitSummarySample";
  * view, then plays. The heading lands in two beats; each step's numeral lights up as it is reached; the slate
  * band glides in (from the right on desktop, from below on phones); the + on the seam pops; the sheet drops onto
  * the band, settles, and its counts tick up; our four lines tick off one by one. Without JavaScript, or with
- * reduced motion, everything is simply shown.
+ * reduced motion, everything is simply shown. Text plays in once; the decorative touches replay when the
+ * section comes back after leaving the screen.
  */
 
 const yourPart = [
@@ -49,42 +50,71 @@ export default function HowWeWork({ id }: { id: string }) {
 
     let tick = 0;
     let countStart = 0;
+    let firstBand = true;
     const arm = window.requestAnimationFrame(() => {
       setArmed(true);
       setCounts(ZERO);
     });
-    const seen = new IntersectionObserver(
+
+    const countUp = (delay: number) => {
+      window.clearTimeout(countStart);
+      window.clearInterval(tick);
+      countStart = window.setTimeout(() => {
+        let step = 0;
+        tick = window.setInterval(() => {
+          step += 1;
+          setCounts({
+            seen: Math.min(step, sampleCounts.seen),
+            declined: Math.min(step, sampleCounts.declined),
+            notSeen: Math.min(step, sampleCounts.notSeen),
+          });
+          if (step >= sampleCounts.seen) window.clearInterval(tick);
+        }, 90);
+      }, delay);
+    };
+
+    // Text and layout (data-in) appear once and then stay, so re-reading is never interrupted.
+    // The decorative touches (data-deco: numerals, the +, the ticks, the sheet's counts) replay each time a part
+    // comes back after leaving the screen completely.
+    const enter = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const part = entry.target as HTMLElement;
+          if (part.dataset.deco) continue;
           part.dataset.in = "true";
-          seen.unobserve(part);
+          part.dataset.deco = "true";
           if (part.dataset.how === "band") {
-            // The sheet lands about 1.1s after the band; count once it has.
-            countStart = window.setTimeout(() => {
-              let step = 0;
-              tick = window.setInterval(() => {
-                step += 1;
-                setCounts({
-                  seen: Math.min(step, sampleCounts.seen),
-                  declined: Math.min(step, sampleCounts.declined),
-                  notSeen: Math.min(step, sampleCounts.notSeen),
-                });
-                if (step >= sampleCounts.seen) window.clearInterval(tick);
-              }, 90);
-            }, 1100);
+            // First time, the sheet lands about 1.1s after the band; count once it has.
+            countUp(firstBand ? 1100 : 450);
+            firstBand = false;
           }
         }
       },
       { rootMargin: "0px 0px -22% 0px" },
     );
-    el.querySelectorAll("[data-how]").forEach((part) => seen.observe(part));
+    const leave = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        const part = entry.target as HTMLElement;
+        if (entry.isIntersecting || !part.dataset.deco) continue;
+        delete part.dataset.deco;
+        if (part.dataset.how === "band") {
+          window.clearTimeout(countStart);
+          window.clearInterval(tick);
+          setCounts(ZERO);
+        }
+      }
+    });
+    el.querySelectorAll("[data-how]").forEach((part) => {
+      enter.observe(part);
+      leave.observe(part);
+    });
     return () => {
       window.cancelAnimationFrame(arm);
       window.clearTimeout(countStart);
       window.clearInterval(tick);
-      seen.disconnect();
+      enter.disconnect();
+      leave.disconnect();
     };
   }, []);
 
@@ -94,7 +124,7 @@ export default function HowWeWork({ id }: { id: string }) {
       id={id}
       aria-labelledby={`${id}-heading`}
       data-armed={armed || undefined}
-      className="how scroll-mt-24 overflow-hidden pt-14 md:pt-20 lg:pt-28"
+      className="how scroll-mt-24 overflow-x-clip pt-14 md:pt-20 lg:pt-28"
     >
       <h2
         id={`${id}-heading`}

@@ -851,7 +851,7 @@ html:has([data-care-page]) body {
 
   .how[data-armed] .how-step .how-num { color: color-mix(in srgb, var(--color-care-soft) 45%, transparent); }
   .how[data-armed] .how-step .how-rise { opacity: 0; transform: translateY(14px); transition: opacity 600ms ease 120ms, transform 600ms cubic-bezier(.2,.8,.2,1) 120ms; }
-  .how[data-armed] .how-step[data-in] .how-num { color: var(--color-care-accent); }
+  .how[data-armed] .how-step[data-deco] .how-num { color: var(--color-care-accent); }
   .how[data-armed] .how-step[data-in] .how-rise { opacity: 1; transform: none; }
 
   .how[data-armed] .how-band > div { opacity: 0; transform: translateY(48px); transition: opacity 800ms ease, transform 900ms cubic-bezier(.2,.8,.2,1); }
@@ -861,13 +861,13 @@ html:has([data-care-page]) body {
   .how[data-armed] .how-band[data-in] > div { opacity: 1; transform: none; }
 
   .how[data-armed] .how-plus { scale: 0; rotate: -90deg; transition: scale 600ms cubic-bezier(.2,.9,.3,1.4) 650ms, rotate 600ms cubic-bezier(.2,.9,.3,1.4) 650ms; }
-  .how[data-armed] .how-band[data-in] .how-plus { scale: 1; rotate: 0deg; }
+  .how[data-armed] .how-band[data-deco] .how-plus { scale: 1; rotate: 0deg; }
 
   .how[data-armed] .how-sheet { opacity: 0; transform: translateY(-60px) rotate(8deg); transition: opacity 600ms ease 750ms, transform 900ms cubic-bezier(.2,.8,.2,1) 750ms; }
   .how[data-armed] .how-band[data-in] .how-sheet { opacity: 1; transform: none; }
 
   .how[data-armed] .how-tick path { stroke-dashoffset: 1; transition: stroke-dashoffset 500ms ease calc(1500ms + var(--i, 0) * 220ms); }
-  .how[data-armed] .how-band[data-in] .how-tick path { stroke-dashoffset: 0; }
+  .how[data-armed] .how-band[data-deco] .how-tick path { stroke-dashoffset: 0; }
 
   /* Where the browser supports scroll-linked animation, the sheet drifts a little slower than the page. */
   @supports (animation-timeline: view()) {
@@ -877,4 +877,13 @@ html:has([data-care-page]) body {
 @keyframes how-drift {
   from { translate: 0 40px; }
   to { translate: 0 -40px; }
+}
+
+/* Care settings page: a gentle snap so, when scrolling stops near it, the page settles with the bottom of
+   "Our part" at the bottom of the screen. Proximity only: scrolling straight past is never held back. */
+html:has([data-care-page]) {
+  scroll-snap-type: y proximity;
+}
+.how-band {
+  scroll-snap-align: end;
 }
