@@ -6,6 +6,7 @@ import AppointmentCard from "../components/services/AppointmentCard";
 import AudienceSwitch from "../components/services/AudienceSwitch";
 import FirstVisit from "../components/services/FirstVisit";
 import ServiceIndex from "../components/services/ServiceIndex";
+import PriceRings from "../components/services/PriceRings";
 import { portraits } from "../components/site/blocks";
 import { focusRing, texturedGreen } from "../components/site/ui";
 import { serviceLocations } from "../lib/locations";
@@ -79,6 +80,7 @@ const structuredData = {
 // Page type (Nov 2026 redesign, hero and first visit Dec 2026): two-tone Poppins headlines, green cards.
 // Hero: the appointment card (AppointmentCard). Then "Your first visit" (FirstVisit), pinned on desktop.
 // "What we help with" (Dec 2026): the index line of conditions (ServiceIndex), the same on all sizes.
+// Then "Time to do it properly." (PriceRings): visit length and price as two clock rings.
 // Desktop (lg+): the two green cards sit side by side, and "When we'll point you elsewhere" and "Choose your area" split
 // into two columns.
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageDark";
@@ -100,6 +102,7 @@ export default function ServicesPage() {
       <Hero />
       <FirstVisit />
       <Treatments />
+      <PriceRings />
       <div className="lg:mx-auto lg:max-w-[1200px] lg:px-8 lg:pt-[88px]">
         <WhoFor />
       </div>
