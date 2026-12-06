@@ -16,7 +16,7 @@ export const locationFaqs = [
   {
     short: "Diabetic feet?",
     question: "Do you help with diabetic feet?",
-    answer: "Yes, routine care with foot checks every visit. Urgent problems need your GP.",
+    answer: "Yes. Circulation and sensation are checked at your first visit and reviews. Urgent problems need your GP.",
   },
   {
     short: "At my own pace?",
