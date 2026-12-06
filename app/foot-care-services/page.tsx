@@ -139,7 +139,6 @@ function Hero() {
               {rating.average.toFixed(1)} on Google
             </span>
           )}
-          <span className="hidden text-brand-muted lg:inline">Qualified &middot; Insured &middot; DBS-checked</span>
         </p>
       </div>
       <div className="mt-10 lg:mt-0 lg:min-w-0 lg:flex-[6_1_480px]">
