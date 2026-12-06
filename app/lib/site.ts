@@ -72,7 +72,6 @@ export const emailHref = `mailto:${emailDisplay}`;
 /** Each location has its own inbox. Its location pages and town-specific service pages use it instead of the general one. */
 /** Foot+ Bristol referral forms in Splose (Adam's account). Referrals land in his waitlist; Southampton keeps /book. */
 export const bristolReferralForms = {
-  professional: "https://foot-plus.splose.com/public-form/bad9fd9f-76fd-463a-92e7-73089ebe4433",
   // Patient document for one care home resident. Has no phone or email question, so Splose has nowhere to send reminders.
   careHomeResident: "https://foot-plus.splose.com/public-form/6573a955-2750-43e4-bd13-25bf032bda5f",
 } as const;

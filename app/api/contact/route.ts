@@ -31,14 +31,14 @@ async function sendPatientConfirmation(
     to,
     name,
     location,
-    careHome = false,
-  }: { from: string; to: string; name: string; location: EnquiryLocation; careHome?: boolean }
+    kind,
+  }: { from: string; to: string; name: string; location: EnquiryLocation; kind?: "careHome" | "referral" }
 ) {
   // Letters, hyphens and apostrophes only, so the greeting can't carry a link.
   const firstName = (name.split(" ")[0] || "").replace(/[^\p{L}'’-]/gu, "").slice(0, 40) || "there";
   const safeFirstName = escapeHtml(firstName);
-  // A care home enquiry gets no individual patient form: residents each get their own document once visits are agreed.
-  const formUrl = careHome ? undefined : patientFormUrls[location];
+  // Care home enquiries and referrals get no individual patient form: the person concerned is onboarded later, after a conversation.
+  const formUrl = kind ? undefined : patientFormUrls[location];
   const font = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif";
 
   const formBlockHtml = formUrl
@@ -60,10 +60,15 @@ async function sendPatientConfirmation(
       <p style="margin:0 0 20px;font-size:17px;line-height:1.6;">
         No need to enquire again. A relative or carer can help.
       </p>`
-    : careHome
+    : kind === "careHome"
       ? `
       <p style="margin:0 0 20px;font-size:17px;line-height:1.6;">
         Once visits are agreed, we'll send a short patient document for each resident.
+      </p>`
+      : kind === "referral"
+      ? `
+      <p style="margin:0 0 20px;font-size:17px;line-height:1.6;">
+        We'll talk it through with you before we contact the person you've told us about.
       </p>`
       : `
       <p style="margin:0 0 20px;font-size:17px;line-height:1.6;">
@@ -99,9 +104,11 @@ async function sendPatientConfirmation(
           "",
           "No need to enquire again. A relative or carer can help.",
         ]
-      : careHome
+      : kind === "careHome"
         ? ["Once visits are agreed, we'll send a short patient document for each resident."]
-        : ["No need to enquire again."]),
+        : kind === "referral"
+          ? ["We'll talk it through with you before we contact the person you've told us about."]
+          : ["No need to enquire again."]),
     "",
     `Questions? Call ${phoneDisplay} or reply to this email.`,
   ].join("\n");
@@ -143,8 +150,9 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const { name, email, message, location, postcode, promoCode, referral, careHome, website, startedAt } = await req.json();
+    const { name, email, message, location, postcode, promoCode, referral, careHome, bristolReferral, website, startedAt } = await req.json();
     const isCareHome = careHome === true && location === "Bristol";
+    const isBristolReferral = bristolReferral === true && location === "Bristol";
     const promo = String(promoCode ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 30);
 
     // Bots: the hidden "website" field is filled, or the form was sent too fast.
@@ -189,7 +197,7 @@ export async function POST(req: Request) {
 
     const to = locationRecipients[location];
     const from = `Foot+ Contact <${emailDisplay}>`;
-    const enquiryType = isCareHome ? "care home enquiry" : referral === true ? "referral" : "appointment enquiry";
+    const enquiryType = isCareHome ? "care home enquiry" : isBristolReferral || referral === true ? "referral" : "appointment enquiry";
     const subject = `New Foot+ ${location} ${enquiryType}: ${String(name).replace(/[\r\n]+/g, " ").trim()}${promo ? ` [Promo: ${promo}]` : ""}`;
 
     const html = `
@@ -197,7 +205,7 @@ export async function POST(req: Request) {
         <div style="max-width:640px;margin:0 auto;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.14);border-radius:18px;overflow:hidden;">
           <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,0.12);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#ffffff;">
             <div style="font-size:13px;letter-spacing:0.22em;text-transform:uppercase;opacity:0.75;">Foot+ ${safeLocation} Enquiry</div>
-            <div style="margin-top:6px;font-size:18px;font-weight:700;line-height:1.25;">${isCareHome ? "New care home enquiry" : "New contact form submission"}</div>
+            <div style="margin-top:6px;font-size:18px;font-weight:700;line-height:1.25;">${isCareHome ? "New care home enquiry" : isBristolReferral ? "New referral" : "New contact form submission"}</div>
           </div>
 
           <div style="padding:18px 20px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#ffffff;">
@@ -269,7 +277,7 @@ export async function POST(req: Request) {
         to: replyTo,
         name: String(name).trim(),
         location,
-        careHome: isCareHome,
+        kind: isCareHome ? "careHome" : isBristolReferral ? "referral" : undefined,
       });
     } catch {
       // ignore
