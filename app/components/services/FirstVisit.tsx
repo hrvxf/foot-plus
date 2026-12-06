@@ -20,6 +20,8 @@ export default function FirstVisit() {
   const [progress, setProgress] = useState(0);
   const [lit, setLit] = useState(-1);
   const [fill, setFill] = useState(0);
+  // Phones: length of the line from the first dot to the last.
+  const [span, setSpan] = useState(0);
   const [still, setStill] = useState(false);
 
   useEffect(() => {
@@ -37,7 +39,10 @@ export default function FirstVisit() {
       if (!desktop.matches && list.current) {
         const rect = list.current.getBoundingClientRect();
         const line = viewport * 0.6;
-        setFill(Math.max(0, Math.min(rect.height - 44, line - rect.top - 14)));
+        const last = items.current[items.current.length - 1];
+        const length = last ? last.offsetTop + 16 - 14 : rect.height - 44;
+        setSpan(length);
+        setFill(Math.max(0, Math.min(length, line - rect.top - 14)));
         let index = -1;
         items.current.forEach((item, i) => {
           if (item && item.getBoundingClientRect().top + 14 < line) index = i;
@@ -67,7 +72,8 @@ export default function FirstVisit() {
   }, []);
 
   const lineP = still ? 1 : Math.min(1, progress / 0.82);
-  const current = still ? -1 : Math.min(4, Math.floor(lineP * 4 + 0.5));
+  // A step lights only once the line has reached its dot.
+  const current = still ? -1 : Math.min(4, Math.floor(lineP * 4 + 0.001));
   const deskNote = still || progress > 0.86;
   const phoneNote = still || lit >= firstVisitSteps.length - 1;
 
@@ -88,11 +94,12 @@ export default function FirstVisit() {
               <span
                 aria-hidden="true"
                 className="absolute left-1.5 top-[14.5px] h-0.5 rounded-sm bg-brand-sageDark transition-[width] duration-150 ease-linear"
-                style={{ width: `calc((100% - 6px) * ${(lineP * 0.8).toFixed(4)})` }}
+                // Dots sit at the start of each of 5 columns with 32px gaps: the 5th dot is 80% + 25.6px along.
+                style={{ width: `calc((80% + 25.6px) * ${lineP.toFixed(4)})` }}
               />
               <ol className="relative grid grid-cols-5 gap-8">
                 {firstVisitSteps.map((step, index) => {
-                  const reached = still || lineP >= index / 4 - 0.02;
+                  const reached = still || lineP >= index / 4 - 0.001;
                   const opacity = still || index === current ? 1 : index < current ? 0.5 : 0.32;
                   return (
                     <li key={step.title} className="relative min-w-0 pt-[34px] transition-opacity duration-500" style={{ opacity }}>
@@ -135,11 +142,11 @@ export default function FirstVisit() {
           <span className="text-brand-sage">Here&rsquo;s how it goes.</span>
         </h2>
         <div ref={list} className="relative mt-[30px]">
-          <span aria-hidden="true" className="absolute bottom-[30px] left-[12.5px] top-3.5 w-px bg-[#C9D6CD]" />
+          <span aria-hidden="true" className="absolute left-[12.5px] top-3.5 w-px bg-[#C9D6CD]" style={{ height: span || "calc(100% - 44px)" }} />
           <span
             aria-hidden="true"
             className="absolute left-3 top-3.5 w-0.5 rounded-sm bg-brand-sageDark"
-            style={{ height: still ? "calc(100% - 44px)" : fill }}
+            style={{ height: still ? span || "calc(100% - 44px)" : fill }}
           />
           <ol className="relative">
             {firstVisitSteps.map((step, index) => {
