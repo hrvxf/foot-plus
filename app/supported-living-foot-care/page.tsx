@@ -184,9 +184,6 @@ export default function SupportedLivingFootCarePage() {
           <h2 id="care-book-heading" className={h2}>
             Tell us who <span className="text-care-soft">needs a visit.</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-[32ch] text-[0.9375rem] leading-[1.55] text-white/85">
-            We&apos;ll agree the day and numbers with you. Pay per person, or one invoice for everyone.
-          </p>
         </div>
         {/* Desktop: care homes and booking as one band, with fewer words. */}
         <div className="hidden lg:block">
@@ -195,7 +192,6 @@ export default function SupportedLivingFootCarePage() {
           </h2>
           <p className="mt-4 max-w-[36ch] text-lg leading-[1.55] text-white/85">
             The same calm visit for residents who find foot care hard to manage. One resident or several, in a single visit.
-            Pay per person, or one invoice for everyone.
           </p>
         </div>
         <div className="mx-auto mt-6 max-w-md lg:mx-0 lg:mt-0 lg:w-full lg:max-w-none">
