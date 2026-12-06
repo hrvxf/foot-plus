@@ -38,7 +38,10 @@ type Area =
   | { status: Slug; postcode: string };
 
 const NOT_SURE = "Not sure";
-const needOptions = [...homeServices.map((service) => service.title), NOT_SURE];
+// The three most common requests are one tap each; anything else is typed in the box.
+const COMMON_NEEDS = ["Toenail cutting", "Hard skin and callus", "Thickened nails"].filter((title) =>
+  homeServices.some((service) => service.title === title)
+);
 const STEP_NAMES = ["who", "postcode", "needs", "visit", "contact"] as const;
 const LAST = STEP_NAMES.length - 1;
 
@@ -46,6 +49,7 @@ const normalisePromoCode = (value: string) => value.toUpperCase().replace(/[^A-Z
 const firstName = (name: string) => name.trim().split(" ")[0];
 
 const field = `w-full rounded-2xl border-[1.5px] border-brand-line bg-white px-4 py-3.5 text-base text-brand-charcoal transition-colors duration-150 placeholder:text-brand-muted/70 focus:border-brand-sage ${focusRing}`;
+const softField = `w-full rounded-[1.125rem] border-0 bg-brand-wash px-4 py-3.5 text-base leading-[1.45] text-brand-charcoal placeholder:text-brand-muted/80 ${focusRing}`;
 const solid = `inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-brand-sageDark px-6 text-lg font-semibold text-white transition-[background-color,opacity] duration-200 hover:bg-brand-sageDeep disabled:cursor-default disabled:opacity-35 disabled:hover:bg-brand-sageDark ${focusRing}`;
 
 export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void }) {
@@ -168,10 +172,10 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
   }
 
   const referring = who === "client";
+  const emailOk = /.+@.+\..+/.test(email.trim());
   const contactOk =
     name.trim() !== "" &&
-    phone.trim() !== "" &&
-    /.+@.+\..+/.test(email.trim()) &&
+    (email.trim() === "" ? phone.trim() !== "" : emailOk) &&
     (!referring || (organisation.trim() !== "" && clientName.trim() !== "" && clientAgreed));
   const canContinue = [
     who !== null,
@@ -192,7 +196,6 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
     const messageLines = [
       `Service location: ${location.name}`,
       `Postcode: ${postcode}${area.status === "outside" ? " (outside our usual area)" : ""}`,
-      `Phone: ${phone}`,
       `For: ${
         who === "me" ? "Themselves" : referring ? "A client (professional referral)" : "Someone else (a relative, friend or neighbour)"
       }`,
@@ -217,6 +220,7 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
+          phone: phone.trim(),
           location: location.name as EnquiryLocation,
           postcode,
           promoCode: code,
@@ -411,8 +415,8 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
           {step === 2 ? (
             <>
               <Question headingRef={heading} first="What can we" second="help with?" />
-              <div className="flex flex-wrap gap-2" role="group" aria-label="What can we help with? Pick any that apply.">
-                {needOptions.map((option) => {
+              <div className="grid gap-2.5" role="group" aria-label="What can we help with? Pick any that apply.">
+                {COMMON_NEEDS.map((option) => {
                   const on = needs.includes(option);
                   return (
                     <button
@@ -422,10 +426,8 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
                       onClick={() =>
                         setNeeds((previous) => (on ? previous.filter((item) => item !== option) : [...previous, option]))
                       }
-                      className={`rounded-full border-[1.5px] px-4 py-2.5 text-[15px] font-medium transition-colors duration-200 ${focusRing} ${
-                        on
-                          ? "border-brand-sageDark bg-brand-sageDark text-white"
-                          : "border-brand-line bg-white text-brand-charcoal hover:border-brand-sageLight"
+                      className={`min-h-14 w-full rounded-[1.125rem] px-5 text-left text-[17px] font-semibold transition-colors duration-200 ${focusRing} ${
+                        on ? "bg-brand-sageDark text-white" : "bg-brand-wash text-brand-charcoal"
                       }`}
                     >
                       {option}
@@ -433,18 +435,32 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
                   );
                 })}
               </div>
-              <label htmlFor="book-note" className="sr-only">
-                Anything else we should know (optional)
+              <label htmlFor="book-note" className="mb-2 mt-5 block text-[15px] font-medium text-brand-charcoal">
+                Or tell us what you’d like help with
               </label>
               <textarea
                 id="book-note"
-                rows={2}
+                rows={4}
                 maxLength={1500}
-                className={`${field} mt-3 resize-none`}
-                placeholder="Anything else? (optional)"
+                className={`${softField} resize-none`}
+                placeholder="For example, a corn that’s sore, or hard skin on the heels"
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
               />
+              <button
+                type="button"
+                aria-pressed={needs.includes(NOT_SURE)}
+                onClick={() =>
+                  setNeeds((previous) =>
+                    previous.includes(NOT_SURE) ? previous.filter((item) => item !== NOT_SURE) : [...previous, NOT_SURE]
+                  )
+                }
+                className={`mt-2 inline-flex min-h-11 items-center rounded-md px-1 text-[15px] font-semibold text-brand-sageDark ${focusRing} ${
+                  needs.includes(NOT_SURE) ? "underline underline-offset-4" : ""
+                }`}
+              >
+                Not sure yet
+              </button>
             </>
           ) : null}
 
@@ -503,6 +519,7 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
                   </>
                 ) : null}
                 <TextField id="book-name" label="Your name" autoComplete="name" value={name} onChange={setName} maxLength={120} />
+                <p className="px-1 text-sm text-brand-muted">A phone number or an email is fine.</p>
                 <TextField
                   id="book-phone"
                   label="Phone"

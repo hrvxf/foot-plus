@@ -151,9 +151,9 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const { name, email, phone, message, location, postcode, promoCode, referral, careHome, bristolReferral, website, startedAt } = await req.json();
-    // Care home enquiries are taken for both locations. They may give a phone number instead of an email.
+    // Care home enquiries are taken for both locations. Anyone may give a phone number instead of an email.
     const isCareHome = careHome === true;
-    const phoneNumber = isCareHome && typeof phone === "string" ? phone.trim().slice(0, 40) : "";
+    const phoneNumber = typeof phone === "string" ? phone.trim().slice(0, 40) : "";
     const isBristolReferral = bristolReferral === true && location === "Bristol";
     const promo = String(promoCode ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 30);
 
@@ -171,7 +171,7 @@ export async function POST(req: Request) {
       name.length > LIMITS.name ||
       email.length > LIMITS.email ||
       message.length > LIMITS.message ||
-      (email.trim() === "" ? !(isCareHome && phoneNumber !== "") : !EMAIL_PATTERN.test(email.trim()))
+      (email.trim() === "" ? phoneNumber === "" : !EMAIL_PATTERN.test(email.trim()))
     ) {
       return json({ error: "Missing or invalid fields" }, 400);
     }
