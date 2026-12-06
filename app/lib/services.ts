@@ -18,8 +18,6 @@ export type ServiceDetail = {
   title: string;
   /** The name in the "What we help with" index line. */
   short: string;
-  /** "What it is", in plain words. `summary` is "What we do". */
-  is: string;
   summary: string;
   /** Only a page about this condition. Without one, the index offers "Request a visit". */
   link?: { label: string; href: string };
@@ -32,8 +30,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "nail",
     title: "Toenail cutting and routine nail care",
     short: "Toenails",
-    is: "Nails that are hard to reach or cut yourself.",
-    summary: "Nails trimmed and filed to a comfortable length, for anyone who finds reaching or cutting them difficult.",
+    summary: "Trimmed and filed to a comfortable length, when reaching or cutting them yourself is hard.",
     link: { label: "Toenail cutting", href: "/toenail-cutting" },
   },
   {
@@ -42,8 +39,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "thick",
     title: "Thickened or difficult nails",
     short: "Thick nails",
-    is: "Thick or ridged nails that are hard to cut.",
-    summary: "Thick or ridged nails carefully reduced so they are easier to manage and more comfortable in shoes.",
+    summary: "Thick or ridged nails carefully reduced, so they’re easier to manage and more comfortable in shoes.",
     link: { label: "Thick nails guide", href: "/advice/thickened-toenails-causes-treatment-and-when-to-worry" },
   },
   {
@@ -52,8 +48,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "ingrown",
     title: "Ingrown toenails",
     short: "Ingrown nails",
-    is: "A nail edge pressing into the skin.",
-    summary: "Nail edges pressing into the skin carefully cut back to ease the pain, without surgery. If a toe looks infected, we will point you to your GP.",
+    summary: "The edge pressing into the skin is cut back gently to ease the pain, without surgery. If the toe looks infected, we’ll point you to your GP.",
   },
   {
     id: "fungal-nails",
@@ -61,8 +56,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "fungal",
     title: "Fungal nails",
     short: "Fungal nails",
-    is: "Thick, discoloured nails.",
-    summary: "Thick, discoloured nails reduced and kept comfortable, with advice on treatments to use between visits.",
+    summary: "Thick, discoloured nails kept short and comfortable, with advice on treatments to use between visits.",
   },
   {
     id: "corns",
@@ -70,8 +64,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "corn",
     title: "Corns",
     short: "Corns",
-    is: "A small, sharp, tender spot of hard skin.",
-    summary: "Sharp, tender spots of hard skin assessed and reduced, with advice on easing the pressure behind them.",
+    summary: "Small, sharp, tender spots reduced, with advice on easing the pressure behind them.",
     link: { label: "Corn treatment", href: "/corn-treatment" },
   },
   {
@@ -80,8 +73,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "skin",
     title: "Hard skin and callus",
     short: "Hard skin",
-    is: "Rough, thick skin on heels and pressure points.",
-    summary: "Rough skin and callus on heels and pressure points safely reduced, with simple tips to slow it coming back.",
+    summary: "Rough, thick skin on heels and pressure points safely smoothed, with simple tips to slow it coming back.",
     link: { label: "Hard skin and callus removal", href: "/hard-skin-and-callus" },
   },
   {
@@ -90,8 +82,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "heel",
     title: "Cracked heels",
     short: "Cracked heels",
-    is: "Dry heel skin that splits.",
-    summary: "Dry, split heel skin treated, plus an easy moisturising routine to keep heels comfortable.",
+    summary: "Dry, split skin treated, plus an easy moisturising routine to keep heels comfortable.",
     link: { label: "Cracked heel care", href: "/cracked-heels" },
   },
   {
@@ -100,8 +91,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "verruca",
     title: "Verrucas",
     short: "Verrucas",
-    is: "A small growth on the sole, easy to mix up with a corn.",
-    summary: "Verrucas on the foot looked at and treated, with advice on stopping them spreading.",
+    summary: "Easy to mix up with a corn, so we take a proper look, treat it and give advice on stopping it spreading.",
     link: { label: "Corn or verruca?", href: "/advice/corn-callus-or-verruca" },
   },
   {
@@ -110,8 +100,7 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "athlete",
     title: "Athlete’s foot",
     short: "Athlete’s foot",
-    is: "Itchy, peeling skin between the toes.",
-    summary: "Itchy, peeling skin between the toes checked, with advice on treating it and keeping it from coming back.",
+    summary: "Itchy, peeling skin between the toes checked, with advice on treating it and keeping it away.",
   },
   {
     id: "fingernails",
@@ -119,7 +108,6 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "nail",
     title: "Fingernail cutting",
     short: "Fingernails",
-    is: "Hard to manage your hands too?",
     summary: "Cut and filed in the same visit, at no extra cost. Just ask.",
   },
   {
@@ -128,7 +116,6 @@ export const serviceDetails: ServiceDetail[] = [
     icon: "check",
     title: "Foot-health checks",
     short: "Foot checks",
-    is: "A look at your skin and nails, and your circulation and sensation.",
     summary: "Skin and nails looked at every visit. Circulation and sensation checked at your first visit and at routine reviews.",
     link: { label: "Keeping feet healthy", href: "/advice/maintain-good-foot-health" },
   },
