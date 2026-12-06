@@ -93,13 +93,14 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
             className="svc-index-panel scroll-mt-28 grid gap-2.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)_minmax(0,3fr)] lg:gap-10"
           >
             <div>
-              <div className="flex items-baseline gap-3 lg:block">
+              <div className="flex items-center gap-3 lg:block">
                 <p aria-hidden="true" className="svc-index-num font-heading text-[1.75rem] font-bold leading-none tracking-[-0.04em] lg:text-[3.5rem]">
                   {String(index + 1).padStart(2, "0")}
                 </p>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:mt-3.5">
                   {service.group === "skin" ? "Skin" : "Nails"}
                 </p>
+                <StripNav className="ml-auto flex lg:hidden" index={index} count={count} services={services} select={select} />
               </div>
               <h3 className="mt-1 font-heading text-[1.375rem] leading-tight lg:text-2xl lg:leading-normal font-semibold tracking-[-0.02em] text-brand-charcoal">{service.title}</h3>
             </div>
@@ -111,36 +112,14 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
               <p className="sr-only text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:not-sr-only">What we do</p>
               <p className="text-base leading-[1.45] text-brand-charcoal lg:mt-2.5 lg:text-lg lg:leading-[1.5]">{service.summary}</p>
             </div>
-            <div className="mt-2 flex flex-wrap items-center gap-3 lg:mt-0 lg:flex-col lg:items-start lg:gap-[18px]">
+            <div className="mt-2 flex lg:mt-0 lg:flex-col lg:items-start lg:gap-[18px]">
               <Link
                 href={service.link?.href ?? "/book"}
                 className={`inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-sageDark px-[22px] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep ${focusRing}`}
               >
                 {service.link?.label ?? "Request a visit"} <span aria-hidden="true">→</span>
               </Link>
-              <span className="flex items-center gap-2">
-                <button
-                  type="button"
-                  aria-label="Previous"
-                  aria-controls={services[(index - 1 + count) % count].id}
-                  onClick={() => select(index - 1)}
-                  className={`h-11 w-11 rounded-full border border-[#C9D6CC] text-[1.0625rem] text-brand-charcoal transition-colors hover:bg-brand-wash ${focusRing}`}
-                >
-                  <span aria-hidden="true">←</span>
-                </button>
-                <button
-                  type="button"
-                  aria-label="Next"
-                  aria-controls={services[(index + 1) % count].id}
-                  onClick={() => select(index + 1)}
-                  className={`h-11 w-11 rounded-full border border-[#C9D6CC] text-[1.0625rem] text-brand-charcoal transition-colors hover:bg-brand-wash ${focusRing}`}
-                >
-                  <span aria-hidden="true">→</span>
-                </button>
-                <span className="ml-1.5 text-sm text-brand-muted">
-                  {index + 1} of {count}
-                </span>
-              </span>
+              <StripNav className="hidden lg:flex" index={index} count={count} services={services} select={select} />
             </div>
           </div>
         ))}
@@ -150,5 +129,47 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
         Not on here? Tell us in your request. We&rsquo;ll say honestly if it&rsquo;s one for us, or who to see instead.
       </p>
     </section>
+  );
+}
+
+/** Previous / next and "n of 10". On phones it sits on the strip's top line, so it never moves with the
+ * width of the link button; from lg it sits under the link. */
+function StripNav({
+  className,
+  index,
+  count,
+  services,
+  select,
+}: {
+  className: string;
+  index: number;
+  count: number;
+  services: ServiceDetail[];
+  select: (index: number) => void;
+}) {
+  return (
+    <span className={`items-center gap-2 ${className}`}>
+      <button
+        type="button"
+        aria-label="Previous"
+        aria-controls={services[(index - 1 + count) % count].id}
+        onClick={() => select(index - 1)}
+        className={`h-11 w-11 rounded-full border border-[#C9D6CC] text-[1.0625rem] text-brand-charcoal transition-colors hover:bg-brand-wash ${focusRing}`}
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        type="button"
+        aria-label="Next"
+        aria-controls={services[(index + 1) % count].id}
+        onClick={() => select(index + 1)}
+        className={`h-11 w-11 rounded-full border border-[#C9D6CC] text-[1.0625rem] text-brand-charcoal transition-colors hover:bg-brand-wash ${focusRing}`}
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+      <span className="order-first mr-1 text-sm tabular-nums text-brand-muted lg:order-last lg:ml-1 lg:mr-0">
+        {index + 1} of {count}
+      </span>
+    </span>
   );
 }
