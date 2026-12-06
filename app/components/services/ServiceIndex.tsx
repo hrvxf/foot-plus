@@ -122,7 +122,7 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
       </div>
 
       <p className="mt-7 border-t border-brand-line pt-4 lg:mt-10 lg:pt-[22px] text-[0.9375rem] leading-[1.55] text-brand-muted">
-        Not on here? Tell us in your request. We&rsquo;ll say honestly if it&rsquo;s one for us, or who to see instead.
+        Not on here? Tell us in your request. We&rsquo;ll say honestly if it&rsquo;s one for us.
       </p>
     </section>
   );

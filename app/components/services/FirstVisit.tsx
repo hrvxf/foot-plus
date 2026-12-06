@@ -81,10 +81,11 @@ export default function FirstVisit() {
     <section id="foot-health-checks" aria-label="Your first visit" className="scroll-mt-24">
       {/* Desktop: pinned while the steps light in turn. */}
       <div ref={pin} className={`relative hidden lg:block ${still ? "" : "h-[260vh]"}`}>
-        <div className={`${still ? "py-24" : "sticky top-0 h-screen"} flex items-center`}>
-          <div className="mx-auto w-full max-w-[1240px] px-10">
-            <p className={eyebrow}>Your first visit</p>
-            <h2 className={`${heading} mt-3.5 text-[3.5rem] leading-[1.02]`}>
+        {/* Pin the content block itself, near the middle of the screen, rather than a full-height box: a box
+            leaves empty screen above and below the steps when the pin starts and ends. */}
+        <div className={still ? "" : "sticky top-[max(7.5rem,calc(50vh_-_17.5rem))]"}>
+          <div className="mx-auto w-full max-w-[1200px] px-8">
+            <h2 className={`${heading} text-[3.5rem] leading-[1.02]`}>
               No surprises.
               <br />
               <span className="text-brand-sage">Here&rsquo;s how it goes.</span>
@@ -134,7 +135,7 @@ export default function FirstVisit() {
       </div>
 
       {/* Phones and tablets: scroll-lit timeline. */}
-      <div className="mx-auto max-w-xl px-[22px] pb-14 pt-6 lg:hidden">
+      <div className="mx-auto max-w-xl px-[22px] pb-10 pt-6 lg:hidden">
         <p className={eyebrow}>Your first visit</p>
         <h2 className={`${heading} mt-3 text-[2.25rem] leading-[1.04]`}>
           No surprises.
