@@ -20,11 +20,11 @@ export default function AudienceSwitch() {
   const care = current === 1;
 
   return (
-    <nav aria-label="Who the services are for" className="mx-auto w-full max-w-md px-4 pt-5 md:pt-8">
-      <div className={`relative grid grid-cols-2 rounded-full p-[5px] ${care ? "bg-care-mist" : "bg-brand-wash"}`}>
+    <nav aria-label="Who the services are for" className="mx-auto w-full max-w-[20rem] px-4 pt-4 md:pt-5">
+      <div className={`relative grid grid-cols-2 rounded-full p-1 ${care ? "bg-care-mist" : "bg-brand-wash"}`}>
         <span
           aria-hidden="true"
-          className={`absolute bottom-[5px] left-[5px] top-[5px] w-[calc(50%-5px)] rounded-full shadow-[0_2px_8px_rgba(31,44,53,0.16)] transition-transform duration-300 ease-[cubic-bezier(.4,0,.2,1)] motion-reduce:transition-none ${
+          className={`absolute bottom-1 left-1 top-1 w-[calc(50%-4px)] rounded-full shadow-[0_2px_8px_rgba(31,44,53,0.16)] transition-transform duration-300 ease-[cubic-bezier(.4,0,.2,1)] motion-reduce:transition-none ${
             care ? "bg-care-deep" : "bg-brand-sageDeep"
           } ${selected === 1 ? "translate-x-full" : "translate-x-0"}`}
         />
@@ -39,7 +39,7 @@ export default function AudienceSwitch() {
               aria-current={index === current ? "page" : undefined}
               onClick={() => setSelected(index as 0 | 1)}
               data-analytics-id={`audience-switch-${index === 1 ? "care" : "individuals"}`}
-              className={`relative flex min-h-11 items-center justify-center rounded-full text-[0.9375rem] font-semibold transition-colors duration-300 focus-visible:outline-[3px] focus-visible:outline-offset-2 ${ring} ${
+              className={`relative flex min-h-11 items-center justify-center rounded-full text-[0.8125rem] font-semibold transition-colors duration-300 focus-visible:outline-[3px] focus-visible:outline-offset-2 ${ring} ${
                 active ? "text-white" : idle
               }`}
             >
