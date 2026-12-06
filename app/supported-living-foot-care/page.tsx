@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -115,10 +116,15 @@ const schema = {
 const eyebrow = "text-[0.6875rem] font-semibold uppercase tracking-[0.24em]";
 const h2 = "mt-2.5 font-heading text-[1.875rem] font-semibold leading-[1.08] tracking-[-0.02em] md:text-[2.5rem]";
 
+// The hero's + marks. Each pops in, staggered by its delay, then drifts slowly (globals.css: .care-plus).
 const marks = [
-  "left-[5%] top-24 text-[1.75rem] opacity-50",
-  "right-[6%] top-40 text-[3rem] opacity-30 lg:hidden xl:inline",
-  "bottom-10 left-[9%] text-xl opacity-50",
+  { className: "left-[5%] top-24 text-[1.75rem] opacity-50", delay: 0 },
+  { className: "right-[6%] top-40 text-[3rem] opacity-30 lg:hidden xl:inline", delay: 120 },
+  { className: "bottom-10 left-[9%] text-xl opacity-50", delay: 240 },
+  { className: "right-[12%] top-8 text-lg opacity-40", delay: 360 },
+  { className: "left-[38%] top-10 hidden text-base opacity-30 lg:inline", delay: 480 },
+  { className: "bottom-24 right-[4%] text-[1.375rem] opacity-40", delay: 600 },
+  { className: "bottom-8 left-[46%] hidden text-[2rem] opacity-25 md:inline", delay: 720 },
 ];
 
 export default function SupportedLivingFootCarePage() {
@@ -134,8 +140,13 @@ export default function SupportedLivingFootCarePage() {
         aria-labelledby="care-heading"
         className="relative mx-3 mt-5 overflow-hidden rounded-[32px] bg-care-deep px-6 pb-12 pt-12 text-center text-white md:mx-auto md:mt-8 md:max-w-5xl md:pb-20 md:pt-20 lg:mx-0 lg:max-w-none lg:rounded-none lg:px-0 lg:pb-24 lg:pt-[88px] lg:text-left"
       >
-        {marks.map((className) => (
-          <span key={className} aria-hidden="true" className={`pointer-events-none absolute font-heading font-semibold text-care-soft ${className}`}>
+        {marks.map((mark) => (
+          <span
+            key={mark.className}
+            aria-hidden="true"
+            className={`care-plus pointer-events-none absolute font-heading font-semibold text-care-soft ${mark.className}`}
+            style={{ "--d": `${mark.delay}ms` } as CSSProperties}
+          >
             +
           </span>
         ))}
