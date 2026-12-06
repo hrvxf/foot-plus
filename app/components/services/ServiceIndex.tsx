@@ -41,7 +41,7 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
   };
 
   return (
-    <section aria-labelledby="help-heading" className="mx-auto max-w-[1200px] px-[22px] pb-4 pt-16 lg:px-8 lg:pb-0 lg:pt-28">
+    <section aria-labelledby="help-heading" className="mx-auto max-w-[1200px] px-[22px] pb-4 pt-10 lg:px-8 lg:pb-0 lg:pt-28">
       <h2 id="help-heading" className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-sageDark">
         What we help with
       </h2>
@@ -50,7 +50,7 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
         role="tablist"
         aria-labelledby="help-heading"
         onKeyDown={onKeyDown}
-        className="svc-index-wall mt-5 font-heading text-[2rem] font-bold leading-[1.18] tracking-[-0.035em] lg:mt-7 lg:text-[4.75rem] lg:leading-[1.08]"
+        className="svc-index-wall mt-4 font-heading text-[1.75rem] font-bold leading-[1.16] tracking-[-0.035em] lg:mt-7 lg:text-[4.75rem] lg:leading-[1.08]"
       >
         {services.map((service, index) => (
           <Fragment key={service.id}>
@@ -82,7 +82,7 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
         ))}
       </div>
 
-      <div className="mt-10 border-t-[1.5px] border-brand-charcoal pt-7 lg:mt-14 lg:pt-8">
+      <div className="mt-7 border-t-[1.5px] border-brand-charcoal pt-5 lg:mt-14 lg:pt-8">
         {services.map((service, index) => (
           <div
             key={service.id}
@@ -90,26 +90,28 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
             role="tabpanel"
             aria-labelledby={`${service.id}-tab`}
             hidden={index !== active}
-            className="svc-index-panel scroll-mt-28 grid gap-[18px] lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)_minmax(0,3fr)] lg:gap-10"
+            className="svc-index-panel scroll-mt-28 grid gap-2.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)_minmax(0,3fr)] lg:gap-10"
           >
             <div>
-              <p aria-hidden="true" className="svc-index-num font-heading text-[2.5rem] font-bold leading-none tracking-[-0.04em] lg:text-[3.5rem]">
-                {String(index + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage">
-                {service.group === "skin" ? "Skin" : "Nails"}
-              </p>
-              <h3 className="mt-1.5 font-heading text-2xl font-semibold tracking-[-0.02em] text-brand-charcoal">{service.title}</h3>
+              <div className="flex items-baseline gap-3 lg:block">
+                <p aria-hidden="true" className="svc-index-num font-heading text-[1.75rem] font-bold leading-none tracking-[-0.04em] lg:text-[3.5rem]">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:mt-3.5">
+                  {service.group === "skin" ? "Skin" : "Nails"}
+                </p>
+              </div>
+              <h3 className="mt-1 font-heading text-[1.375rem] leading-tight lg:text-2xl lg:leading-normal font-semibold tracking-[-0.02em] text-brand-charcoal">{service.title}</h3>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage">What it is</p>
-              <p className="mt-2.5 text-[1.0625rem] leading-[1.5] text-brand-charcoal lg:text-lg">{service.is}</p>
+              <p className="sr-only text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:not-sr-only">What it is</p>
+              <p className="text-base leading-[1.45] text-brand-muted lg:mt-2.5 lg:text-lg lg:leading-[1.5] lg:text-brand-charcoal">{service.is}</p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage">What we do</p>
-              <p className="mt-2.5 text-[1.0625rem] leading-[1.5] text-brand-charcoal lg:text-lg">{service.summary}</p>
+              <p className="sr-only text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:not-sr-only">What we do</p>
+              <p className="text-base leading-[1.45] text-brand-charcoal lg:mt-2.5 lg:text-lg lg:leading-[1.5]">{service.summary}</p>
             </div>
-            <div className="flex flex-col items-start gap-[18px]">
+            <div className="mt-2 flex flex-wrap items-center gap-3 lg:mt-0 lg:flex-col lg:items-start lg:gap-[18px]">
               <Link
                 href={service.link?.href ?? "/book"}
                 className={`inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-sageDark px-[22px] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep ${focusRing}`}
@@ -144,7 +146,7 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
         ))}
       </div>
 
-      <p className="mt-10 border-t border-brand-line pt-[22px] text-[0.9375rem] leading-[1.55] text-brand-muted">
+      <p className="mt-7 border-t border-brand-line pt-4 lg:mt-10 lg:pt-[22px] text-[0.9375rem] leading-[1.55] text-brand-muted">
         Not on here? Tell us in your request. We&rsquo;ll say honestly if it&rsquo;s one for us, or who to see instead.
       </p>
     </section>
