@@ -878,3 +878,12 @@ html:has([data-care-page]) body {
   from { translate: 0 40px; }
   to { translate: 0 -40px; }
 }
+
+/* Care settings page: a gentle snap so, when scrolling stops near it, the page settles with the bottom of
+   "Our part" at the bottom of the screen. Proximity only: scrolling straight past is never held back. */
+html:has([data-care-page]) {
+  scroll-snap-type: y proximity;
+}
+.how-band {
+  scroll-snap-align: end;
+}

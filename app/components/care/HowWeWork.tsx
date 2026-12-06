@@ -94,7 +94,7 @@ export default function HowWeWork({ id }: { id: string }) {
       id={id}
       aria-labelledby={`${id}-heading`}
       data-armed={armed || undefined}
-      className="how scroll-mt-24 overflow-hidden pt-14 md:pt-20 lg:pt-28"
+      className="how scroll-mt-24 overflow-x-clip pt-14 md:pt-20 lg:pt-28"
     >
       <h2
         id={`${id}-heading`}
