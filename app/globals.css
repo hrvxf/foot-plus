@@ -1005,3 +1005,43 @@ html:has([data-care-page]) {
   .svc-card-line { animation: none; transform: none; }
   .svc-card-hand { animation: none; clip-path: none; }
 }
+
+/* /foot-care-services "What we help with": the index line (ServiceIndex). */
+.svc-index-word {
+  background-image: linear-gradient(var(--color-brand-sageDark), var(--color-brand-sageDark));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 0 4px;
+  cursor: pointer;
+  text-align: left;
+  transition: opacity 0.3s, background-size 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.svc-index-word.is-active { background-size: 100% 4px; }
+.svc-index-plus {
+  display: inline-block;
+  margin: 0 0.16em;
+  font-weight: 500;
+  color: var(--color-brand-sageLight);
+  transform: translateY(-0.06em);
+}
+@media (hover: hover) and (min-width: 1024px) {
+  .svc-index-plus { margin: 0 0.22em; }
+  .svc-index-word:hover { background-size: 100% 2px; }
+  .svc-index-word.is-active:hover { background-size: 100% 4px; }
+  .svc-index-wall:hover .svc-index-word { opacity: 0.35; }
+  .svc-index-wall .svc-index-word:hover,
+  .svc-index-wall .svc-index-word:focus-visible { opacity: 1; }
+}
+.svc-index-num {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-brand-sageLight);
+}
+@keyframes svc-index-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.svc-index-panel:not([hidden]) { animation: svc-index-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .svc-index-word { transition: none; }
+  .svc-index-panel:not([hidden]) { animation: none; }
+}
