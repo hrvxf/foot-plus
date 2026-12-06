@@ -4,6 +4,7 @@ import Link from "next/link";
 
 import ComfortStage from "../components/care/ComfortStage";
 import SharedExperience from "../components/care/SharedExperience";
+import VisitSummarySample from "../components/care/VisitSummarySample";
 import AudienceSwitch from "../components/services/AudienceSwitch";
 import { portraits } from "../components/site/blocks";
 import { focusRing } from "../components/site/ui";
@@ -237,19 +238,12 @@ export default function SupportedLivingFootCarePage() {
       <section aria-labelledby="care-after-heading" className="mx-auto max-w-xl px-[22px] pt-14 text-center md:pt-20 lg:mx-0 lg:max-w-none lg:px-0 lg:pt-0 lg:text-left">
         <p className={`${eyebrow} text-care-deep lg:hidden`}>After the visit</p>
         <h2 id="care-after-heading" className={`${h2} lg:mt-0 lg:text-[2.75rem]`}>
-          We don&apos;t just <span className="text-care-accent">leave it there.</span>
+          You get this, <span className="text-care-accent">after every visit.</span>
         </h2>
-        <div className="mt-6 grid grid-cols-2 gap-2.5 text-left lg:grid-cols-1 lg:gap-3">
-          {[
-            { title: "Aftercare", text: "Simple advice for them and their staff, if they need it." },
-            { title: "Flagged early", text: "Anything worrying goes to their GP, or we refer them on." },
-          ].map((item) => (
-            <div key={item.title} className="min-w-0 rounded-[22px] bg-white px-4 py-[18px] shadow-[0_0_0_1px_var(--color-care-line)] lg:px-6 lg:py-[22px]">
-              <h3 className="font-heading text-[0.9375rem] font-semibold lg:text-lg">{item.title}</h3>
-              <p className="mt-1.5 text-[0.8125rem] leading-[1.5] text-care-muted lg:text-[0.9375rem]">{item.text}</p>
-            </div>
-          ))}
-        </div>
+        <p className="mx-auto mt-3 max-w-[34ch] text-[0.9375rem] leading-[1.55] text-care-muted lg:mx-0 lg:mt-5 lg:max-w-[40ch] lg:text-lg">
+          A note for every resident, to add to your own records. Anything worrying goes to their GP, or we refer them on.
+        </p>
+        <VisitSummarySample className="mt-5 lg:mx-0 lg:mt-10" />
       </section>
 
       {/* Questions */}
