@@ -9,7 +9,7 @@ import { Check } from "lucide-react";
 import { homeServices } from "../lib/home";
 import { serviceLocations } from "../lib/locations";
 import { checkServiceArea, normalisePostcode, type EnquiryLocation } from "../lib/postcodes";
-import { bristolReferralForms, prices } from "../lib/site";
+import { prices } from "../lib/site";
 import { estimateTravel, lookupPostcode, type TravelEstimate } from "../lib/travel";
 import { trackAdviceEvent } from "../components/advice/AdviceTracker";
 import RatingBadge from "../components/reviews/RatingBadge";
@@ -394,15 +394,15 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
               {referring && area.status === "bristol" ? (
                 <div className="steps-enter mt-3 rounded-[1.25rem] bg-brand-wash p-4 text-center">
                   <p className="text-[15px] leading-6 text-brand-charcoal">
-                    <strong className="font-semibold">Bristol referrals have their own form.</strong> It goes straight to Adam.
+                    <strong className="font-semibold">Bristol referrals have their own short form.</strong> It goes straight to Adam.
                   </p>
-                  <a
-                    href={bristolReferralForms.professional}
+                  <Link
+                    href={`/book/refer?postcode=${encodeURIComponent(postcode)}`}
                     data-analytics-id="book-bristol-referral-form"
                     className={`${solid} mt-3 w-full`}
                   >
-                    Open the referral form
-                  </a>
+                    Let Adam know
+                  </Link>
                 </div>
               ) : null}
             </>
