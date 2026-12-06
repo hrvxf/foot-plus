@@ -8,7 +8,7 @@ import { focusRing } from "../site/ui";
 /**
  * /foot-care-services "What we help with" (Dec 2026, canvas option B "The index").
  * Every condition is one word in a large line of type, joined by "+": nails in charcoal, skin in sage.
- * The words are tabs; the strip below is the selected one's tabpanel (what it is, what we do, a link).
+ * The words are tabs; the strip below is the selected one's tabpanel (one line on what we do, a link).
  * Every panel is in the server HTML (the others carry `hidden`), so all ten are readable without JS
  * tools and by search engines. Panel ids are the service ids, so /foot-care-services#corns still works.
  */
@@ -90,7 +90,7 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
             role="tabpanel"
             aria-labelledby={`${service.id}-tab`}
             hidden={index !== active}
-            className="svc-index-panel scroll-mt-28 grid gap-2.5 lg:grid-cols-[minmax(0,3fr)_minmax(0,4fr)_minmax(0,4fr)_minmax(0,3fr)] lg:gap-10"
+            className="svc-index-panel scroll-mt-28 grid gap-2.5 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto] lg:gap-10"
           >
             <div>
               <div className="flex items-center gap-3 lg:block">
@@ -105,17 +105,13 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
               <h3 className="mt-1 font-heading text-[1.375rem] leading-tight lg:text-2xl lg:leading-normal font-semibold tracking-[-0.02em] text-brand-charcoal">{service.title}</h3>
             </div>
             <div>
-              <p className="sr-only text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:not-sr-only">What it is</p>
-              <p className="text-base leading-[1.45] text-brand-muted lg:mt-2.5 lg:text-lg lg:leading-[1.5] lg:text-brand-charcoal">{service.is}</p>
-            </div>
-            <div>
               <p className="sr-only text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:not-sr-only">What we do</p>
               <p className="text-base leading-[1.45] text-brand-charcoal lg:mt-2.5 lg:text-lg lg:leading-[1.5]">{service.summary}</p>
             </div>
             <div className="mt-2 flex lg:mt-0 lg:flex-col lg:items-start lg:gap-[18px]">
               <Link
                 href={service.link?.href ?? "/book"}
-                className={`inline-flex min-h-12 items-center gap-2 rounded-full bg-brand-sageDark px-[22px] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep ${focusRing}`}
+                className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-brand-sageDark px-[22px] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep ${focusRing}`}
               >
                 {service.link?.label ?? "Request a visit"} <span aria-hidden="true">→</span>
               </Link>
