@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-import { emailDisplay, phoneDisplay, SITE_URL } from "../../lib/site";
+import { emailDisplay, locationPhones, SITE_URL } from "../../lib/site";
 import { validateServicePostcode, type EnquiryLocation } from "../../lib/postcodes";
 import { allow, clientIp } from "../../lib/rateLimit";
 
@@ -84,7 +84,7 @@ async function sendPatientConfirmation(
         </p>
         ${formBlockHtml}
         <p style="margin:0;font-size:15px;line-height:1.6;color:#555555;">
-          Questions? Call ${phoneDisplay} or reply to this email.
+          Questions? Call ${locationPhones[location === "Southampton" ? "southampton" : "bristol"].display} or reply to this email.
         </p>
       </div>
     </div>
@@ -110,7 +110,7 @@ async function sendPatientConfirmation(
           ? ["We'll talk it through with you before we contact the person you've told us about."]
           : ["No need to enquire again."]),
     "",
-    `Questions? Call ${phoneDisplay} or reply to this email.`,
+    `Questions? Call ${locationPhones[location === "Southampton" ? "southampton" : "bristol"].display} or reply to this email.`,
   ].join("\n");
 
   await resend.emails.send({
@@ -150,8 +150,10 @@ export async function POST(req: Request) {
     }
 
     const resend = new Resend(apiKey);
-    const { name, email, message, location, postcode, promoCode, referral, careHome, bristolReferral, website, startedAt } = await req.json();
-    const isCareHome = careHome === true && location === "Bristol";
+    const { name, email, phone, message, location, postcode, promoCode, referral, careHome, bristolReferral, website, startedAt } = await req.json();
+    // Care home enquiries are taken for both locations. They may give a phone number instead of an email.
+    const isCareHome = careHome === true;
+    const phoneNumber = isCareHome && typeof phone === "string" ? phone.trim().slice(0, 40) : "";
     const isBristolReferral = bristolReferral === true && location === "Bristol";
     const promo = String(promoCode ?? "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 30);
 
@@ -169,12 +171,12 @@ export async function POST(req: Request) {
       name.length > LIMITS.name ||
       email.length > LIMITS.email ||
       message.length > LIMITS.message ||
-      !EMAIL_PATTERN.test(email.trim())
+      (email.trim() === "" ? !(isCareHome && phoneNumber !== "") : !EMAIL_PATTERN.test(email.trim()))
     ) {
       return json({ error: "Missing or invalid fields" }, 400);
     }
 
-    if (!name.trim() || !email || !message || !postcode || !isEnquiryLocation(location)) {
+    if (!name.trim() || (!email.trim() && !phoneNumber) || !message || !postcode || !isEnquiryLocation(location)) {
       return new Response(JSON.stringify({ error: "Missing or invalid fields" }), {
         status: 400,
         headers: { "Content-Type": "application/json" },
@@ -192,6 +194,7 @@ export async function POST(req: Request) {
     const replyTo = String(email).trim();
     const safeName = escapeHtml(String(name));
     const safeEmail = escapeHtml(replyTo);
+    const safePhone = escapeHtml(phoneNumber);
     const safeMessage = escapeHtml(String(message)).replace(/\n/g, "<br/>");
     const safeLocation = escapeHtml(location);
 
@@ -221,8 +224,9 @@ export async function POST(req: Request) {
               <div style="flex:1;min-width:240px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:12px 14px;">
                 <div style="font-size:12px;opacity:0.75;margin-bottom:4px;">Email</div>
                 <div style="font-size:15px;font-weight:600;">
-                  <a href="mailto:${safeEmail}" style="color:#ffffff;text-decoration:underline;">${safeEmail}</a>
+                  ${replyTo ? `<a href="mailto:${safeEmail}" style="color:#ffffff;text-decoration:underline;">${safeEmail}</a>` : "Not given"}
                 </div>
+                ${safePhone ? `<div style="font-size:12px;opacity:0.75;margin:10px 0 4px;">Phone</div><div style="font-size:15px;font-weight:600;">${safePhone}</div>` : ""}
               </div>
             </div>
 
@@ -241,7 +245,7 @@ export async function POST(req: Request) {
             </div>
 
             <div style="margin-top:16px;font-size:12px;opacity:0.7;">
-              Reply directly to this email to respond (Reply-To is set to the customer).
+              ${replyTo ? "Reply directly to this email to respond (Reply-To is set to the customer)." : "No email address given: ring the number above."}
             </div>
           </div>
 
@@ -255,10 +259,10 @@ export async function POST(req: Request) {
     const { error } = await resend.emails.send({
       from,
       to,
-      replyTo,
+      ...(replyTo ? { replyTo } : {}),
       subject,
       html,
-      text: `Location: ${location}\n${promo ? `Promo code: ${promo}\n` : ""}Postcode: ${postcodeValidation.postcode}\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n`,
+      text: `Location: ${location}\n${promo ? `Promo code: ${promo}\n` : ""}Postcode: ${postcodeValidation.postcode}\nName: ${name}\nEmail: ${email || "Not given"}\n${phoneNumber ? `Phone: ${phoneNumber}\n` : ""}\nMessage:\n${message}\n`,
     });
 
     if (error) {
@@ -271,7 +275,7 @@ export async function POST(req: Request) {
     // Confirmation to the patient, with the patient-form link where one exists.
     // At most one per address per day, so the form can't be used to flood someone's inbox.
     // Best effort: a failure here must not fail the enquiry, which has already been sent.
-    if (allow(`to:${replyTo.toLowerCase()}`, 1, 24 * 60 * 60 * 1000)) try {
+    if (replyTo && allow(`to:${replyTo.toLowerCase()}`, 1, 24 * 60 * 60 * 1000)) try {
       await sendPatientConfirmation(resend, {
         from,
         to: replyTo,

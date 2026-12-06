@@ -1,10 +1,15 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 
 import { portraits } from "../site/blocks";
+import type { CareLocation } from "./CareEnquiryForm";
+
+// Only fetched when a card is opened.
+const CareEnquiryForm = dynamic(() => import("./CareEnquiryForm"));
 
 type Contact = { slug: "bristol" | "southampton"; area: string; action: string; href: string };
 
@@ -14,10 +19,31 @@ type Contact = { slug: "bristol" | "southampton"; area: string; action: string; 
  * - The cards slide up one after the other, then the link fades in, the first time the band scrolls into view.
  * - Hover lifts a card, rings the photo and nudges the arrow; a tap presses it in.
  * - Arriving from an "Arrange visits" link (#care-book), the cards give one soft glow so it's clear where to go.
+ * Each card is a link to that location's enquiry page, so it works without JavaScript. With JavaScript, a tap opens
+ * the same enquiry in a sheet over this page instead (a native <dialog>: Escape closes it, focus stays inside).
  */
 export default function CareBookActions({ contacts, residentHref }: { contacts: readonly Contact[]; residentHref: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);
+  const [open, setOpen] = useState<CareLocation | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const el = dialog.current;
+    if (!open || !el) return;
+    if (!el.open) el.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  const openSheet = (event: ReactMouseEvent, slug: CareLocation) => {
+    // Let new-tab and modified clicks go to the page.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    setOpen(slug);
+  };
 
   useEffect(() => {
     const el = box.current;
@@ -76,6 +102,7 @@ export default function CareBookActions({ contacts, residentHref }: { contacts: 
           <li key={contact.slug} className="care-book-item" style={{ "--i": index } as CSSProperties}>
             <Link
               href={contact.href}
+              onClick={(event) => openSheet(event, contact.slug)}
               data-analytics-id={`care-book-${contact.slug}`}
               className="care-book-card group flex min-h-[76px] items-center gap-3.5 rounded-[22px] bg-white py-3 pl-3 pr-4 text-care-ink focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
             >
@@ -105,6 +132,31 @@ export default function CareBookActions({ contacts, residentHref }: { contacts: 
           Add a resident&apos;s patient document <span aria-hidden="true">→</span>
         </Link>
       </p>
+
+      {open ? (
+        <dialog
+          ref={dialog}
+          aria-label="Care home enquiry"
+          onClose={() => setOpen(null)}
+          onClick={(event) => {
+            if (event.target === dialog.current) dialog.current?.close();
+          }}
+          className="care-sheet m-0 mt-auto max-h-[94dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-3xl bg-care-bg p-0 text-left text-care-ink backdrop:bg-care-ink/55 md:m-auto md:max-w-[30rem] md:rounded-3xl"
+        >
+          <div className="px-5 pb-6 pt-3 md:px-7 md:pb-7 md:pt-5">
+            <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-care-line md:hidden" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => dialog.current?.close()}
+              aria-label="Close"
+              className="float-right flex h-11 w-11 items-center justify-center rounded-xl bg-white text-xl leading-none text-care-ink focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-care-accent"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+            <CareEnquiryForm key={open} location={open} layout="sheet" onClose={() => dialog.current?.close()} />
+          </div>
+        </dialog>
+      ) : null}
     </div>
   );
 }

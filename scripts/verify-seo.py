@@ -60,8 +60,9 @@ for link in all_links:
     target=urlsplit(link).path or '/'
     if target in ['/about','/bristol','/southampton','/areas-we-cover','/areas','/advice/why-toenails-become-thick','/services','/terms','/advice/hard-skin-on-feet','/advice/foot-care-learning-disabilities-bristol',*area_redirects]: raise AssertionError(('Redirected internal link',link))
     # Deliberate noindex pages, kept out of the sitemap: the /toenail-cutting and /locations
-    # choosers (Bristol or Southampton) and /forms, the patient document link sent after an enquiry.
-    assert target in paths or target in ['/toenail-cutting','/locations','/forms'] or target.startswith('/api/') or target.startswith('/images/'), ('Unknown internal page',link)
+    # choosers (Bristol or Southampton), /forms (the patient document link sent after an enquiry) and the
+    # care home enquiry pages, which are forms behind the care page's cards.
+    assert target in paths or target in ['/toenail-cutting','/locations','/forms','/supported-living-foot-care/enquire/bristol','/supported-living-foot-care/enquire/southampton'] or target.startswith('/api/') or target.startswith('/images/'), ('Unknown internal page',link)
 for alias,destination in {**area_redirects,'/areas':'/locations/bristol/areas-we-cover','/areas-we-cover':'/locations/bristol/areas-we-cover','/foot-health-practitioner-bristol':'/locations/bristol','/about':'/locations','/bristol':'/locations/bristol','/southampton':'/locations/southampton','/advice/why-toenails-become-thick':'/advice/thickened-toenails-causes-treatment-and-when-to-worry','/services':'/foot-care-services','/terms':'/terms-and-conditions','/advice/hard-skin-on-feet':'/hard-skin-and-callus','/advice/foot-care-learning-disabilities-bristol':'/advice/foot-care-visits-learning-disabilities-carers-guide'}.items():
     status,headers,_=fetch(alias)
     assert status in [301,308], (alias,status)

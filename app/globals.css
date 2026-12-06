@@ -842,6 +842,9 @@ html:has([data-care-page]) body {
 
 /* Care settings booking band (CareBookActions.tsx). Cards stagger in once, respond to the pointer, and glow once
    on arrival from an "Arrange visits" link. Hidden states only once JavaScript arms them. */
+.care-sheet[open] { animation: care-sheet-up 320ms cubic-bezier(.2, .8, .2, 1); }
+@keyframes care-sheet-up { from { transform: translateY(32px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .care-sheet[open] { animation: none; } }
 .care-book-card { transition: transform 250ms ease, box-shadow 250ms ease; }
 .care-book-photo { transition: box-shadow 250ms ease; }
 .care-book-arrow { transition: transform 250ms ease; }
