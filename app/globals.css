@@ -1045,3 +1045,36 @@ html:has([data-care-page]) {
   .svc-index-word { transition: none; }
   .svc-index-panel:not([hidden]) { animation: none; }
 }
+
+/* /foot-care-services "Time to do it properly." (PriceRings). Finished and still by default; JS arms the
+   rings (empty) and starts them when the section scrolls into view. */
+.svc-ring-arc {
+  stroke: var(--ring-colour);
+  stroke-dasharray: var(--ring-len) 1000;
+}
+.svc-ring-hand { transform-origin: 100px 100px; transform: rotate(var(--ring-deg)); }
+.svc-ring-hand circle { stroke: var(--ring-colour); }
+.svc-ring-tick { stroke: #d5ded7; }
+.svc-ring-tick.is-lit { stroke: var(--ring-colour); }
+.svc-rings.is-armed .svc-ring-arc { stroke-dasharray: 0 1000; opacity: 0; }
+.svc-rings.is-armed .svc-ring-hand { transform: rotate(0deg); opacity: 0; }
+.svc-rings.is-armed .svc-ring-tick.is-lit { stroke: #d5ded7; }
+.svc-rings.is-armed .svc-ring-number { opacity: 0; }
+@keyframes svc-ring-sweep { from { stroke-dasharray: 0 1000; } to { stroke-dasharray: var(--ring-len) 1000; } }
+@keyframes svc-ring-turn { from { transform: rotate(0deg); } to { transform: rotate(var(--ring-deg)); } }
+@keyframes svc-ring-light { from { stroke: #d5ded7; } to { stroke: var(--ring-colour); } }
+@keyframes svc-ring-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes svc-ring-in { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+.svc-rings.is-go .svc-ring-arc {
+  animation: svc-ring-sweep 1.6s cubic-bezier(0.45, 0.05, 0.25, 1) var(--ring-delay) both, svc-ring-show 0.01s linear var(--ring-delay) both;
+}
+.svc-rings.is-go .svc-ring-hand {
+  animation: svc-ring-turn 1.6s cubic-bezier(0.45, 0.05, 0.25, 1) var(--ring-delay) both, svc-ring-show 0.01s linear var(--ring-delay) both;
+}
+.svc-rings.is-go .svc-ring-tick.is-lit { animation: svc-ring-light 0.25s ease var(--tick-delay) both; }
+.svc-rings.is-go .svc-ring-number { animation: svc-ring-in 0.6s ease var(--ring-number-delay) both; }
+.svc-ring-figure { transition: opacity 0.35s; }
+@media (hover: hover) and (min-width: 1024px) {
+  .svc-rings-pair:hover .svc-ring-figure { opacity: 0.4; }
+  .svc-rings-pair .svc-ring-figure:hover { opacity: 1; }
+}

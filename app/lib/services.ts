@@ -127,6 +127,7 @@ export const appointmentTypes = [
     title: "New patient appointment",
     price: prices[0].price,
     duration: "About 60 minutes",
+    minutes: 60,
     points: [
       "Medical and foot-health history",
       "Neurovascular assessment",
@@ -141,6 +142,7 @@ export const appointmentTypes = [
     title: "Routine appointment",
     price: prices[1].price,
     duration: "About 45 minutes",
+    minutes: 45,
     points: ["Routine nail and skin care", "Ongoing foot-health review", "Advice between appointments"],
     href: "/book",
     featured: false,
