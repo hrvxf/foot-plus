@@ -807,3 +807,29 @@ html[data-intro] [data-header-logo] [data-logo="plus"] {
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
+
+/* Care settings hero: + marks pop in one after another, then drift. Avatars slide together and settle with a soft ring. */
+@keyframes care-plus-in {
+  from { transform: scale(0) rotate(-90deg); opacity: 0; }
+}
+@keyframes care-plus-drift {
+  50% { translate: 0 -8px; }
+}
+@keyframes care-avatar-left {
+  from { transform: translateX(-70px) scale(0.85); opacity: 0; }
+}
+@keyframes care-avatar-right {
+  from { transform: translateX(70px) scale(0.85); opacity: 0; }
+}
+@keyframes care-avatar-ring {
+  0% { box-shadow: 0 0 0 0 rgb(169 203 224 / 0.55); }
+  100% { box-shadow: 0 0 0 14px rgb(169 203 224 / 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .care-plus {
+    animation: care-plus-in 700ms cubic-bezier(.2, .9, .3, 1.4) var(--d, 0ms) both,
+      care-plus-drift 6s ease-in-out calc(var(--d, 0ms) + 700ms) infinite;
+  }
+  .care-avatar-left { animation: care-avatar-left 1s cubic-bezier(.2, .8, .2, 1) 150ms both, care-avatar-ring 1.4s ease-out 1.1s 1; }
+  .care-avatar-right { animation: care-avatar-right 1s cubic-bezier(.2, .8, .2, 1) 300ms both, care-avatar-ring 1.4s ease-out 1.25s 1; }
+}
