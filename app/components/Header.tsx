@@ -105,13 +105,18 @@ export default function Header() {
   // Patients reach /forms after they have already enquired (usually from a WhatsApp
   // follow-up). Hide "Request a visit" there so they don't submit a second enquiry.
   const isPatientFormPage = pathname.startsWith("/forms");
+  // The care settings page has its own slate palette: the menu follows it there (the logo stays green), and its
+  // button goes to that page's booking band instead of the individual booking form.
+  const isCarePage = pathname === "/supported-living-foot-care";
 
   const close = () => setIsMenuOpen(false);
   const isGlass = isScrolled && !isMenuOpen;
   const isSmall = isPastHero;
 
   const round = `inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${focusRing}`;
-  const pillButton = `inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-sageDark px-5 text-base font-semibold text-white transition-colors duration-150 hover:bg-brand-sageDeep ${focusRing}`;
+  const pillButton = `inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-base font-semibold text-white transition-colors duration-150 ${
+    isCarePage ? "bg-care-deep hover:bg-care-ink" : "bg-brand-sageDark hover:bg-brand-sageDeep"
+  } ${focusRing}`;
 
   return (
     <header data-site-header className="pointer-events-none sticky top-0 z-30 px-3 pb-3 pt-[calc(env(safe-area-inset-top)+12px)] md:px-6">
@@ -145,7 +150,13 @@ export default function Header() {
                   href={link.href}
                   aria-current={link.active ? "page" : undefined}
                   className={`rounded-full px-3 py-2 text-base font-medium transition-colors lg:px-4 ${focusRing} ${
-                    link.active ? "text-brand-sage" : "text-brand-charcoal/80 hover:text-brand-sageDark"
+                    link.active
+                      ? isCarePage
+                        ? "text-care-accent"
+                        : "text-brand-sage"
+                      : isCarePage
+                        ? "text-care-ink/80 hover:text-care-deep"
+                        : "text-brand-charcoal/80 hover:text-brand-sageDark"
                   }`}
                 >
                   {link.label}
@@ -153,7 +164,7 @@ export default function Header() {
               </Fragment>
             ))}
             <CallButton
-              className={`hidden items-center gap-2 rounded-full px-3 py-2 text-base font-semibold text-brand-sageDark hover:text-brand-sageDeep lg:inline-flex ${focusRing}`}
+              className={`hidden items-center gap-2 rounded-full px-3 py-2 text-base font-semibold lg:inline-flex ${isCarePage ? "text-care-deep hover:text-care-ink" : "text-brand-sageDark hover:text-brand-sageDeep"} ${focusRing}`}
               analyticsId="header-phone"
             >
               {(number) => (
@@ -169,8 +180,12 @@ export default function Header() {
                 Call for help
               </a>
             ) : (
-              <Link className={pillButton} href="/book">
-                Request a visit
+              <Link
+                className={pillButton}
+                href={isCarePage ? "/supported-living-foot-care#care-book" : "/book"}
+                data-analytics-id={isCarePage ? "header-care-arrange" : undefined}
+              >
+                {isCarePage ? "Arrange visits" : "Request a visit"}
               </Link>
             )}
           </div>
@@ -178,7 +193,7 @@ export default function Header() {
           {/* Phones */}
           <div className="flex items-center gap-1.5 md:hidden" data-intro-fade>
             <CallButton
-              className={`site-pill-call ${round} bg-brand-wash text-brand-sageDeep hover:bg-brand-line`}
+              className={`site-pill-call ${round} ${isCarePage ? "bg-care-mist text-care-deep hover:bg-care-line" : "bg-brand-wash text-brand-sageDeep hover:bg-brand-line"}`}
               label="Call Foot+"
               analyticsId="header-mobile-phone"
             >
@@ -186,7 +201,7 @@ export default function Header() {
             </CallButton>
             <button
               type="button"
-              className={`${round} bg-brand-sageDark text-white`}
+              className={`${round} ${isCarePage ? "bg-care-deep" : "bg-brand-sageDark"} text-white`}
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               aria-expanded={isMenuOpen}
               aria-controls="site-menu"

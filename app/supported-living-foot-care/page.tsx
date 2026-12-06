@@ -130,7 +130,7 @@ const marks = [
 export default function SupportedLivingFootCarePage() {
   const review = careSettingsReview;
   return (
-    <div className="bg-care-bg pb-16 text-care-ink md:pb-24">
+    <div data-care-page className="bg-care-bg pb-16 text-care-ink md:pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       <AudienceSwitch />
@@ -138,7 +138,7 @@ export default function SupportedLivingFootCarePage() {
       {/* Who it's for */}
       <section
         aria-labelledby="care-heading"
-        className="relative mx-3 mt-5 overflow-hidden rounded-[32px] bg-care-deep px-6 pb-12 pt-12 text-center text-white md:mx-auto md:mt-8 md:max-w-5xl md:pb-20 md:pt-20 lg:mx-0 lg:max-w-none lg:rounded-none lg:px-0 lg:pb-24 lg:pt-[88px] lg:text-left"
+        className="relative mx-3 mt-4 overflow-hidden rounded-[32px] bg-care-deep px-6 pb-12 pt-12 text-center text-white md:mx-auto md:mt-5 md:max-w-5xl md:pb-20 md:pt-20 lg:mx-0 lg:max-w-none lg:rounded-none lg:px-0 lg:pb-24 lg:pt-[88px] lg:text-left"
       >
         {marks.map((mark) => (
           <span
