@@ -1,0 +1,110 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+
+import { portraits } from "../site/blocks";
+
+type Contact = { slug: "bristol" | "southampton"; area: string; action: string; href: string };
+
+/*
+ * The care settings booking band's two practitioner cards and the resident document link.
+ * Motion (globals.css, .care-book-*), all off with reduced motion:
+ * - The cards slide up one after the other, then the link fades in, the first time the band scrolls into view.
+ * - Hover lifts a card, rings the photo and nudges the arrow; a tap presses it in.
+ * - Arriving from an "Arrange visits" link (#care-book), the cards give one soft glow so it's clear where to go.
+ */
+export default function CareBookActions({ contacts, residentHref }: { contacts: readonly Contact[]; residentHref: string }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [armed, setArmed] = useState(false);
+
+  useEffect(() => {
+    const el = box.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let glowTimer = 0;
+    let clearTimer = 0;
+    const glow = (delay: number) => {
+      window.clearTimeout(glowTimer);
+      window.clearTimeout(clearTimer);
+      glowTimer = window.setTimeout(() => {
+        delete el.dataset.glow;
+        void el.offsetWidth; // restart the animation if it's already run once
+        el.dataset.glow = "true";
+        clearTimer = window.setTimeout(() => delete el.dataset.glow, 1800);
+      }, delay);
+    };
+
+    // Arrived with #care-book in the address, or by an "Arrange visits" link on this page.
+    if (window.location.hash === "#care-book") glow(700);
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as Element | null)?.closest?.("a[href]");
+      if (link && link.getAttribute("href")?.endsWith("#care-book")) glow(750);
+    };
+    document.addEventListener("click", onClick);
+
+    // Only stagger in what starts below the fold.
+    let seen: IntersectionObserver | null = null;
+    let arm = 0;
+    if ("IntersectionObserver" in window && el.getBoundingClientRect().top > window.innerHeight * 0.85) {
+      arm = window.requestAnimationFrame(() => setArmed(true));
+      seen = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          el.dataset.in = "true";
+          seen?.disconnect();
+        },
+        { rootMargin: "0px 0px -15% 0px" },
+      );
+      seen.observe(el);
+    }
+
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.clearTimeout(glowTimer);
+      window.clearTimeout(clearTimer);
+      window.cancelAnimationFrame(arm);
+      seen?.disconnect();
+    };
+  }, []);
+
+  return (
+    <div ref={box} data-armed={armed || undefined} className="care-book mx-auto mt-6 max-w-md lg:mx-0 lg:mt-0 lg:w-full lg:max-w-none">
+      <ul className="flex flex-col gap-2 text-left lg:gap-3">
+        {contacts.map((contact, index) => (
+          <li key={contact.slug} className="care-book-item" style={{ "--i": index } as CSSProperties}>
+            <Link
+              href={contact.href}
+              data-analytics-id={`care-book-${contact.slug}`}
+              className="care-book-card group flex min-h-[76px] items-center gap-3.5 rounded-[22px] bg-white py-3 pl-3 pr-4 text-care-ink focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <span className="care-book-photo relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full bg-care-line">
+                <Image src={portraits[contact.slug]} alt="" fill sizes="52px" className="object-cover object-[center_15%]" />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block font-heading text-lg font-semibold">{contact.area}</span>{" "}
+                <span className="text-sm text-care-muted">{contact.action}</span>
+              </span>
+              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-care-deep text-white">
+                <svg className="care-book-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p className="care-book-item mt-4 text-[0.9375rem] leading-[1.5] text-white/85" style={{ "--i": contacts.length } as CSSProperties}>
+        Already booked in Bristol?{" "}
+        <Link
+          href={residentHref}
+          data-analytics-id="care-resident-document"
+          className="font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          Add a resident&apos;s patient document <span aria-hidden="true">→</span>
+        </Link>
+      </p>
+    </div>
+  );
+}

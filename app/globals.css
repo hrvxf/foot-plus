@@ -840,6 +840,31 @@ html:has([data-care-page]) body {
   background-color: var(--color-care-bg);
 }
 
+/* Care settings booking band (CareBookActions.tsx). Cards stagger in once, respond to the pointer, and glow once
+   on arrival from an "Arrange visits" link. Hidden states only once JavaScript arms them. */
+.care-book-card { transition: transform 250ms ease, box-shadow 250ms ease; }
+.care-book-photo { transition: box-shadow 250ms ease; }
+.care-book-arrow { transition: transform 250ms ease; }
+@media (hover: hover) {
+  .care-book-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.45); }
+  .care-book-card:hover .care-book-photo { box-shadow: 0 0 0 3px var(--color-care-soft); }
+  .care-book-card:hover .care-book-arrow { transform: translateX(3px); }
+}
+.care-book-card:active { transform: scale(0.98); }
+@keyframes care-book-glow {
+  0% { box-shadow: 0 0 0 0 rgb(169 203 224 / 0.7); }
+  100% { box-shadow: 0 0 0 16px rgb(169 203 224 / 0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .care-book[data-armed] .care-book-item { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease calc(var(--i, 0) * 130ms), transform 600ms cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 130ms); }
+  .care-book[data-armed][data-in] .care-book-item { opacity: 1; transform: none; }
+  .care-book[data-glow] .care-book-card { animation: care-book-glow 1.2s ease-out calc(var(--i, 0) * 150ms) 2; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .care-book-card, .care-book-photo, .care-book-arrow { transition: none; }
+  .care-book-card:hover, .care-book-card:active { transform: none; }
+}
+
 /* Care settings "How a visit works" (HowWeWork.tsx). Hidden states apply only once JavaScript arms the
    section (data-armed) and only without reduced motion, so the section is never left blank. */
 .how-num { color: var(--color-care-soft); transition: color 600ms ease; }
