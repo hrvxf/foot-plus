@@ -20,7 +20,7 @@ import { BRISTOL_BUSINESS_ID, DEFAULT_SOCIAL_IMAGE, SITE_URL, SOUTHAMPTON_BUSINE
 const canonical = `${SITE_URL}/supported-living-foot-care`;
 const title = "Foot Care for Supported Living and Care Homes | Foot+";
 const description =
-  "Calm foot care visits for adults with learning disabilities, autism or extra support needs, in supported living and care homes across Bristol and Southampton.";
+  "Calm foot care visits for care home residents, and for adults with learning disabilities, autism or extra support needs in supported living. Across Bristol and Southampton.";
 const socialImage = DEFAULT_SOCIAL_IMAGE;
 
 export const metadata: Metadata = {
@@ -38,7 +38,9 @@ const contacts = [
   { slug: "southampton", area: "Southampton", action: "Talk to Katie", href: "/book?location=southampton&for=client" },
 ] as const;
 
-const faqs = [
+type Faq = { question: string; answer: string; list?: string[] };
+
+const faqs: Faq[] = [
   {
     question: "What if they can't give consent?",
     answer:
@@ -49,6 +51,24 @@ const faqs = [
     answer:
       "Tell us what helps before we come, like a time of day or a familiar face, and we'll plan the visit around it.",
   },
+  {
+    question: "What do you need from a care home?",
+    answer: "A few things make the day run smoothly:",
+    list: [
+      "A patient document for each resident",
+      "Somewhere to park a car",
+      "A well-lit room where we can set up, so residents can come to us",
+      "A member of staff to bring residents to us, one after another",
+      "A sink and a bathroom close by",
+    ],
+  },
+];
+
+// Beside the sample visit summary on desktop.
+const afterPoints = [
+  { title: "Every resident written up", text: "What we did, what we found and the advice we gave, ready for their care plan." },
+  { title: "Flagged early", text: "Anything worrying goes to their GP, or we refer them on." },
+  { title: "Next steps clear", text: "Staff know what to keep an eye on until we're back." },
 ];
 
 const schema = {
@@ -77,7 +97,7 @@ const schema = {
       mainEntity: faqs.map((faq) => ({
         "@type": "Question",
         name: faq.question,
-        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+        acceptedAnswer: { "@type": "Answer", text: faq.list ? `${faq.answer} ${faq.list.join("; ")}.` : faq.answer },
       })),
     },
     {
@@ -129,7 +149,7 @@ export default function SupportedLivingFootCarePage() {
           Foot care at a pace <span className="text-care-soft">that suits them.</span>
         </h1>
         <p className="mx-auto mt-4 max-w-[32ch] text-base leading-[1.55] text-white/85 md:text-lg lg:mx-0 lg:mt-5 lg:max-w-[38ch] lg:text-[1.1875rem]">
-          Visits for adults with learning disabilities, autism or extra support needs, across Bristol and Southampton.
+          Calm visits for care home residents, and for adults with learning disabilities, autism or extra support needs. Across Bristol and Southampton.
         </p>
         <a
           href="#care-book"
@@ -146,9 +166,31 @@ export default function SupportedLivingFootCarePage() {
       <ComfortStage id="care-visit" />
 
       <SharedExperience id="care-experience" className="lg:hidden" />
+      {/* After the visit: what the home gets, before they're asked to book. */}
+      <section
+        aria-labelledby="care-after-heading"
+        className="mx-auto max-w-xl px-[22px] pt-14 text-center md:pt-20 lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16 lg:px-8 lg:pt-28 lg:text-left"
+      >
+        <div>
+          <p className={`${eyebrow} text-care-deep`}>After the visit</p>
+          <h2 id="care-after-heading" className={`${h2} lg:text-[2.75rem]`}>
+            A summary for you, <span className="text-care-accent">after every visit.</span>
+          </h2>
+          {/* Desktop only: phones show the heading and the sheet, so the section fits one screen. */}
+          <ul className="mt-8 hidden border-t border-care-line lg:block">
+            {afterPoints.map((point) => (
+              <li key={point.title} className="border-b border-care-line py-[18px]">
+                <h3 className="font-heading text-lg font-semibold">{point.title}</h3>
+                <p className="mt-1 text-[0.9375rem] leading-[1.55] text-care-muted">{point.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <VisitSummarySample className="mt-6 lg:mt-0" />
+      </section>
 
       {review ? (
-        <figure className="mx-auto mt-3 max-w-xl px-3 md:px-0 lg:mt-28 lg:max-w-[1000px]">
+        <figure className="mx-auto mt-14 max-w-xl px-3 md:mt-20 md:px-0 lg:mt-28 lg:max-w-[1000px]">
           <div className="rounded-[30px] bg-white px-[22px] py-7 text-center shadow-[0_0_0_1px_var(--color-care-line)] lg:bg-transparent lg:p-0 lg:shadow-none">
             <p aria-label={`Rated ${review.rating} out of 5`} className="text-lg tracking-[0.15em] text-brand-gold">
               <span aria-hidden="true">{"★".repeat(review.rating)}</span>
@@ -163,35 +205,18 @@ export default function SupportedLivingFootCarePage() {
         </figure>
       ) : null}
 
-      {/* Care homes */}
-      <section aria-labelledby="care-homes-heading" className="mx-auto max-w-xl px-[22px] pt-14 text-center md:pt-20 lg:hidden">
-        <p className={`${eyebrow} text-care-deep`}>Care homes</p>
-        <h2 id="care-homes-heading" className={h2}>
-          Visiting a <span className="text-care-accent">care home?</span>
-        </h2>
-        <p className="mx-auto mt-3 max-w-[32ch] text-[0.9375rem] leading-[1.55] text-care-muted">
-          The same calm visit for residents who find foot care hard to manage. One resident or several, in a single visit.
-        </p>
-      </section>
-
-      {/* Booking for a group */}
+      {/* Booking */}
       <section
         id="care-book"
         aria-labelledby="care-book-heading"
         className="mx-3 mt-14 scroll-mt-24 rounded-[32px] bg-care-deep px-5 py-10 text-center text-white md:mx-auto md:mt-20 md:max-w-3xl md:px-10 md:py-14 lg:mt-28 lg:grid lg:max-w-[1200px] lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-[72px] lg:text-left"
       >
-        <div className="lg:hidden">
+        <div>
           <p className={`${eyebrow} text-care-soft`}>Booking for a group?</p>
-          <h2 id="care-book-heading" className={h2}>
-            Tell us who <span className="text-care-soft">needs a visit.</span>
-          </h2>
-        </div>
-        {/* Desktop: care homes and booking as one band, with fewer words. */}
-        <div className="hidden lg:block">
-          <h2 className="font-heading text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.02em]">
+          <h2 id="care-book-heading" className={`${h2} lg:text-[2.75rem]`}>
             Visiting a <span className="text-care-soft">care home?</span>
           </h2>
-          <p className="mt-4 max-w-[36ch] text-lg leading-[1.55] text-white/85">
+          <p className="mx-auto mt-3 max-w-[32ch] text-[0.9375rem] leading-[1.55] text-white/85 lg:mx-0 lg:mt-4 lg:max-w-[36ch] lg:text-lg">
             The same calm visit for residents who find foot care hard to manage. One resident or several, in a single visit.
           </p>
         </div>
@@ -233,23 +258,10 @@ export default function SupportedLivingFootCarePage() {
         </div>
       </section>
 
-      <div className="lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-[72px] lg:px-8 lg:pt-[104px]">
-      {/* After the visit */}
-      <section aria-labelledby="care-after-heading" className="mx-auto max-w-xl px-[22px] pt-14 text-center md:pt-20 lg:mx-0 lg:max-w-none lg:px-0 lg:pt-0 lg:text-left">
-        <p className={`${eyebrow} text-care-deep lg:hidden`}>After the visit</p>
-        <h2 id="care-after-heading" className={`${h2} lg:mt-0 lg:text-[2.75rem]`}>
-          You get this, <span className="text-care-accent">after every visit.</span>
-        </h2>
-        <p className="mx-auto mt-3 max-w-[34ch] text-[0.9375rem] leading-[1.55] text-care-muted lg:mx-0 lg:mt-5 lg:max-w-[40ch] lg:text-lg">
-          A note for every resident, to add to your own records. Anything worrying goes to their GP, or we refer them on.
-        </p>
-        <VisitSummarySample className="mt-5 lg:mx-0 lg:mt-10" />
-      </section>
-
       {/* Questions */}
-      <section aria-labelledby="care-faq-heading" className="mx-auto max-w-xl px-[22px] pt-14 md:pt-20 lg:mx-0 lg:max-w-none lg:px-0 lg:pt-0">
-        <p className={`${eyebrow} text-center text-care-deep lg:hidden`}>Good to know</p>
-        <h2 id="care-faq-heading" className={`${h2} mb-2 text-center lg:mb-3 lg:mt-0 lg:text-left lg:text-[2.75rem]`}>
+      <section aria-labelledby="care-faq-heading" className="mx-auto max-w-xl px-[22px] pt-14 md:pt-20 lg:max-w-3xl lg:pt-28">
+        <p className={`${eyebrow} text-center text-care-deep`}>Good to know</p>
+        <h2 id="care-faq-heading" className={`${h2} mb-2 text-center lg:mb-4 lg:text-[2.75rem]`}>
           Before you <span className="text-care-accent">book.</span>
         </h2>
         {faqs.map((faq) => (
@@ -262,16 +274,24 @@ export default function SupportedLivingFootCarePage() {
                 +
               </span>
             </summary>
-            <p className="pb-[18px] text-[0.9375rem] leading-[1.6] text-care-muted lg:text-base">{faq.answer}</p>
+            <div className="pb-[18px] text-[0.9375rem] leading-[1.6] text-care-muted lg:text-base">
+              <p>{faq.answer}</p>
+              {faq.list ? (
+                <ul className="mt-2 list-disc pl-5">
+                  {faq.list.map((item) => (
+                    <li key={item} className="py-0.5">{item}</li>
+                  ))}
+                </ul>
+              ) : null}
+            </div>
           </details>
         ))}
-        <p className="mt-6 text-center lg:text-left">
+        <p className="mt-6 text-center">
           <Link href={guideHref} className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg font-semibold text-care-deep ${focusRing}`}>
             Our accessible foot care guide <span aria-hidden="true">→</span>
           </Link>
         </p>
       </section>
-      </div>
     </div>
   );
 }

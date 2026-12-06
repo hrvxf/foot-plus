@@ -72,7 +72,8 @@ export default function SharedExperience({
                 index === 0 ? "z-[1]" : "-ml-[26px]"
               } ${met ? "translate-x-0 opacity-100" : `opacity-0 ${index === 0 ? "-translate-x-[70px]" : "translate-x-[70px]"}`}`}
             >
-              <Image src={portraits[slug]} alt="" fill sizes="150px" className="object-cover object-[center_15%]" />
+              {/* Zoomed a little so the photo fills the circle with no hard edge at the bottom. */}
+              <Image src={portraits[slug]} alt="" fill sizes="180px" className="origin-[50%_20%] scale-[1.2] object-cover object-[center_15%]" />
             </span>
           ))}
         </div>
