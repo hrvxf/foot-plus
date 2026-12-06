@@ -81,12 +81,11 @@ const structuredData = {
 // Hero: the appointment card (AppointmentCard). Then "Your first visit" (FirstVisit), pinned on desktop.
 // "What we help with" (Dec 2026): the index line of conditions (ServiceIndex), the same on all sizes.
 // Then "Time to do it properly." (PriceRings): visit length and price as two clock rings.
-// Desktop (lg+): the two green cards sit side by side, and "When we'll point you elsewhere" and "Choose your area" split
-// into two columns.
+// Desktop (lg+): the two green cards sit side by side, and "When we'll point you elsewhere" splits into two
+// columns. "The same face, every visit." (WhoVisits) closes the page with Adam and Katie.
 const eyebrow = "text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageDark";
 const headline = "font-heading font-bold tracking-[-0.025em] text-brand-charcoal";
 const greenCard = `${texturedGreen} mx-3.5 rounded-[28px] px-6 py-11 text-center md:mx-auto md:max-w-[1100px] md:py-16 lg:mx-0 lg:max-w-none lg:px-11 lg:py-12 lg:text-left`;
-const arrowLink = `inline-flex min-h-11 items-center gap-1.5 rounded-lg font-semibold text-brand-sageDeep ${focusRing}`;
 
 const areas = [
   { location: serviceLocations.bristol, href: "/locations/bristol" },
@@ -107,7 +106,7 @@ export default function ServicesPage() {
         <WhoFor />
       </div>
       <Scope />
-      <ChooseArea />
+      <WhoVisits />
       <MobileActions analyticsId="services" />
     </div>
   );
@@ -217,50 +216,76 @@ function Scope() {
   );
 }
 
-function ChooseArea() {
+function WhoVisits() {
+  // Canvas page "Who visits", option A (Dec 2026): one practitioner per area, as two equal cards linking to
+  // their location page. Credentials appear here once. Phones show photo, area, name and availability only.
   return (
     <section
-      className="mx-auto max-w-xl px-[18px] pb-14 pt-12 text-center md:pb-[4.5rem] lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:items-center lg:gap-x-14 lg:px-8 lg:pb-24 lg:pt-24 lg:text-left"
-      aria-labelledby="area-heading"
+      className="mx-auto max-w-[1200px] px-[22px] pb-14 pt-16 md:pb-[4.5rem] lg:px-8 lg:pb-24 lg:pt-28"
+      aria-labelledby="who-visits-heading"
     >
-      <div className="lg:self-end">
-      <p className={eyebrow}>Who&rsquo;s visiting?</p>
-      <h2 id="area-heading" className={`${headline} mt-2.5 text-[2.125rem] leading-[1.06] md:text-5xl`}>
-        Choose your <span className="text-brand-sage">area.</span>
-      </h2>
+      <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+        <h2
+          id="who-visits-heading"
+          className="font-heading text-[2.125rem] font-bold leading-[1.02] tracking-[-0.035em] text-brand-charcoal lg:text-[3.75rem]"
+        >
+          The same face,
+          <br />
+          <span className="text-brand-sage">every visit.</span>
+        </h2>
+        <p className="text-[0.9375rem] text-brand-muted">Qualified &middot; Insured &middot; DBS-checked</p>
       </div>
-      <div className="mt-6 flex gap-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:gap-4">
-        {areas.map(({ location, href }) => (
-          <Link
-            key={location.slug}
-            href={href}
-            className={`group flex-1 rounded-3xl bg-white px-2.5 py-[18px] shadow-[0_0_0_1px_var(--color-brand-line)] transition-shadow hover:shadow-[0_0_0_1.5px_var(--color-brand-sage)] lg:flex lg:items-center lg:gap-5 lg:rounded-[26px] lg:p-[18px] ${focusRing}`}
-          >
-            <Image
-              src={portraits[location.slug]}
-              alt=""
-              width={176}
-              height={176}
-              className="hidden h-[72px] w-[72px] shrink-0 rounded-full object-cover object-[center_15%] lg:block"
-            />
-            <span className="lg:min-w-0 lg:flex-1">
-              <span className="block font-heading text-xl font-semibold text-brand-charcoal lg:text-2xl">{location.name}</span>{" "}
-              <span className="text-[0.8125rem] text-brand-muted lg:text-base">with {location.practitioner?.name.split(" ")[0]}</span>
-            </span>
-            <span
-              aria-hidden="true"
-              className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-wash text-xl text-brand-sageDeep transition-colors group-hover:bg-brand-line lg:flex"
+      <div className="mt-6 grid gap-3 lg:mt-11 lg:grid-cols-2 lg:gap-5">
+        {areas.map(({ location, href }) => {
+          const practitioner = location.practitioner;
+          if (!practitioner) return null;
+          return (
+            <Link
+              key={location.slug}
+              href={href}
+              aria-label={`${practitioner.name}, ${location.displayName}. ${location.availability}.`}
+              className={`svc-who-card group grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_var(--color-brand-line)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1.5px_var(--color-brand-sage)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:rounded-[28px] ${focusRing}`}
             >
-              →
-            </span>
-          </Link>
-        ))}
+              <span className="relative block min-h-[132px] bg-brand-wash lg:min-h-[340px]">
+                <Image
+                  src={portraits[location.slug]}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 240px, 112px"
+                  className="object-cover object-[center_15%] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
+                />
+              </span>
+              <span className="flex flex-col p-4 lg:px-7 lg:pb-6 lg:pt-7">
+                <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-sageDark">{location.name}</span>
+                <span className="mt-1.5 font-heading text-[1.375rem] font-semibold leading-[1.1] tracking-[-0.02em] text-brand-charcoal lg:mt-2 lg:text-[1.875rem]">
+                  {practitioner.name}
+                </span>
+                <span className="mt-2 hidden text-[0.9375rem] leading-[1.5] text-brand-muted lg:block">{location.coverage}</span>
+                <span className="mt-4 hidden flex-wrap gap-1.5 lg:flex">
+                  {practitioner.credentials.map((credential) => (
+                    <span
+                      key={credential}
+                      className="inline-flex min-h-[30px] items-center rounded-full bg-white px-3 text-[0.8125rem] font-medium text-brand-charcoal shadow-[0_0_0_1px_var(--color-brand-line)]"
+                    >
+                      {credential}
+                    </span>
+                  ))}
+                </span>
+                <span className="min-h-3.5 flex-1" />
+                <span className="flex items-center justify-between gap-2.5 text-sm text-brand-muted">
+                  <span>{location.availability}</span>
+                  <span
+                    aria-hidden="true"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-wash text-brand-sageDeep transition-colors group-hover:bg-brand-sageDark group-hover:text-white"
+                  >
+                    →
+                  </span>
+                </span>
+              </span>
+            </Link>
+          );
+        })}
       </div>
-      <p className="mt-6 lg:col-start-1 lg:row-start-2 lg:mt-2 lg:self-start">
-        <Link href="/prices" className={arrowLink}>
-          See prices <span aria-hidden="true">→</span>
-        </Link>
-      </p>
     </section>
   );
 }
