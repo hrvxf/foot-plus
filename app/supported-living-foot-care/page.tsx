@@ -198,7 +198,8 @@ export default function SupportedLivingFootCarePage() {
             Pay per person, or one invoice for everyone.
           </p>
         </div>
-        <ul className="mx-auto mt-6 flex max-w-md flex-col gap-2 text-left lg:mx-0 lg:mt-0 lg:w-full lg:max-w-none lg:gap-3">
+        <div className="mx-auto mt-6 max-w-md lg:mx-0 lg:mt-0 lg:w-full lg:max-w-none">
+        <ul className="flex flex-col gap-2 text-left lg:gap-3">
           {contacts.map((contact) => (
             <li key={contact.slug}>
               <Link
@@ -222,6 +223,17 @@ export default function SupportedLivingFootCarePage() {
             </li>
           ))}
         </ul>
+        <p className="mt-4 text-[0.9375rem] leading-[1.5] text-white/85">
+          Visit booked in Bristol?{" "}
+          <Link
+            href={bristolReferralForms.careHomeResident}
+            data-analytics-id="care-resident-document"
+            className={`font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white`}
+          >
+            Complete a resident&apos;s patient document <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+        </div>
       </section>
 
       <div className="lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-[72px] lg:px-8 lg:pt-[104px]">
