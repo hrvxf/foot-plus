@@ -26,7 +26,19 @@ const residents = [
   },
 ];
 
-export default function VisitSummarySample({ className = "" }: { className?: string }) {
+export const sampleCounts = { seen: 8, declined: 2, notSeen: 1 };
+
+export default function VisitSummarySample({
+  className = "",
+  counts = sampleCounts,
+  closeClassName = "",
+}: {
+  className?: string;
+  /** Shown numbers; a parent can pass in-between values while it counts them up. */
+  counts?: typeof sampleCounts;
+  /** Extra classes for the closing line, e.g. a narrower measure when the sheet runs off the page edge. */
+  closeClassName?: string;
+}) {
   return (
     <figure className={`relative mx-auto w-full max-w-[19rem] py-3 sm:max-w-[22rem] lg:max-w-[25rem] ${className}`}>
       <figcaption className="sr-only">
@@ -45,9 +57,9 @@ export default function VisitSummarySample({ className = "" }: { className?: str
           </p>
 
           <div className="mt-3 flex gap-4 border-y border-[#e2e6e2] py-2 text-[0.625rem] text-[#6a746d] lg:text-[0.6875rem]">
-            <span><b className="text-[0.8125rem] font-semibold text-brand-sageDeep lg:text-[0.9375rem]">8</b> seen</span>
-            <span><b className="text-[0.8125rem] font-semibold text-brand-sageDeep lg:text-[0.9375rem]">2</b> declined</span>
-            <span><b className="text-[0.8125rem] font-semibold text-brand-sageDeep lg:text-[0.9375rem]">1</b> not seen</span>
+            <span><b className="text-[0.8125rem] font-semibold text-brand-sageDeep lg:text-[0.9375rem] tabular-nums">{counts.seen}</b> seen</span>
+            <span><b className="text-[0.8125rem] font-semibold text-brand-sageDeep lg:text-[0.9375rem] tabular-nums">{counts.declined}</b> declined</span>
+            <span><b className="text-[0.8125rem] font-semibold text-brand-sageDeep lg:text-[0.9375rem] tabular-nums">{counts.notSeen}</b> not seen</span>
           </div>
 
           <p className="mt-3 text-[0.6875rem] font-semibold text-[#1f2a25] lg:text-[0.75rem]">Residents</p>
@@ -62,7 +74,7 @@ export default function VisitSummarySample({ className = "" }: { className?: str
           </ul>
 
           <div className="mt-3 border-t-[2px] border-brand-sage pt-3">
-            <p className="font-heading text-[0.9375rem] font-semibold leading-[1.25] text-brand-sageDeep lg:text-[1.0625rem]">
+            <p className={`font-heading text-[0.9375rem] font-semibold leading-[1.25] text-brand-sageDeep lg:text-[1.0625rem] ${closeClassName}`}>
               Nothing to chase. Every resident written up and left with you.
             </p>
           </div>

@@ -3,9 +3,8 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-import ComfortStage from "../components/care/ComfortStage";
+import HowWeWork from "../components/care/HowWeWork";
 import SharedExperience from "../components/care/SharedExperience";
-import VisitSummarySample from "../components/care/VisitSummarySample";
 import AudienceSwitch from "../components/services/AudienceSwitch";
 import { portraits } from "../components/site/blocks";
 import { focusRing } from "../components/site/ui";
@@ -52,25 +51,8 @@ const faqs: Faq[] = [
     answer:
       "Tell us what helps before we come, like a time of day or a familiar face, and we'll plan the visit around it.",
   },
-  {
-    question: "What do you need from a care home?",
-    answer: "A few things make the day run smoothly:",
-    list: [
-      "A patient document for each resident",
-      "Somewhere to park a car",
-      "A well-lit room where we can set up, so residents can come to us",
-      "A member of staff to bring residents to us, one after another",
-      "A sink and a bathroom close by",
-    ],
-  },
 ];
 
-// Beside the sample visit summary on desktop.
-const afterPoints = [
-  { title: "Every resident written up", text: "What we did, what we found and the advice we gave, ready for their care plan." },
-  { title: "Flagged early", text: "Anything worrying goes to their GP, or we refer them on." },
-  { title: "Next steps clear", text: "Staff know what to keep an eye on until we're back." },
-];
 
 const schema = {
   "@context": "https://schema.org",
@@ -174,31 +156,9 @@ export default function SupportedLivingFootCarePage() {
         </div>
       </section>
 
-      <ComfortStage id="care-visit" />
+      <HowWeWork id="care-visit" />
 
       <SharedExperience id="care-experience" className="lg:hidden" />
-      {/* After the visit: what the home gets, before they're asked to book. */}
-      <section
-        aria-labelledby="care-after-heading"
-        className="mx-auto max-w-xl px-[22px] pt-14 text-center md:pt-20 lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-16 lg:px-8 lg:pt-28 lg:text-left"
-      >
-        <div>
-          <p className={`${eyebrow} text-care-deep`}>After the visit</p>
-          <h2 id="care-after-heading" className={`${h2} lg:text-[2.75rem]`}>
-            A summary for you, <span className="text-care-accent">after every visit.</span>
-          </h2>
-          {/* Desktop only: phones show the heading and the sheet, so the section fits one screen. */}
-          <ul className="mt-8 hidden border-t border-care-line lg:block">
-            {afterPoints.map((point) => (
-              <li key={point.title} className="border-b border-care-line py-[18px]">
-                <h3 className="font-heading text-lg font-semibold">{point.title}</h3>
-                <p className="mt-1 text-[0.9375rem] leading-[1.55] text-care-muted">{point.text}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <VisitSummarySample className="mt-6 lg:mt-0" />
-      </section>
 
       {review ? (
         <figure className="mx-auto mt-14 max-w-xl px-3 md:mt-20 md:px-0 lg:mt-28 lg:max-w-[1000px]">

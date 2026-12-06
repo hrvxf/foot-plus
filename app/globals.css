@@ -839,3 +839,42 @@ html:has([data-care-page]),
 html:has([data-care-page]) body {
   background-color: var(--color-care-bg);
 }
+
+/* Care settings "How a visit works" (HowWeWork.tsx). Hidden states apply only once JavaScript arms the
+   section (data-armed) and only without reduced motion, so the section is never left blank. */
+.how-num { color: var(--color-care-soft); transition: color 600ms ease; }
+.how-tick path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .how[data-armed] .how-beat { opacity: 0; transform: translateY(18px); transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.8,.2,1); }
+  .how[data-armed] .how-beat-2 { transition-delay: 450ms; }
+  .how[data-armed] [data-how="heading"][data-in] .how-beat { opacity: 1; transform: none; }
+
+  .how[data-armed] .how-step .how-num { color: color-mix(in srgb, var(--color-care-soft) 45%, transparent); }
+  .how[data-armed] .how-step .how-rise { opacity: 0; transform: translateY(14px); transition: opacity 600ms ease 120ms, transform 600ms cubic-bezier(.2,.8,.2,1) 120ms; }
+  .how[data-armed] .how-step[data-in] .how-num { color: var(--color-care-accent); }
+  .how[data-armed] .how-step[data-in] .how-rise { opacity: 1; transform: none; }
+
+  .how[data-armed] .how-band > div { opacity: 0; transform: translateY(48px); transition: opacity 800ms ease, transform 900ms cubic-bezier(.2,.8,.2,1); }
+  @media (min-width: 1024px) {
+    .how[data-armed] .how-band > div { transform: translateX(14%); }
+  }
+  .how[data-armed] .how-band[data-in] > div { opacity: 1; transform: none; }
+
+  .how[data-armed] .how-plus { scale: 0; rotate: -90deg; transition: scale 600ms cubic-bezier(.2,.9,.3,1.4) 650ms, rotate 600ms cubic-bezier(.2,.9,.3,1.4) 650ms; }
+  .how[data-armed] .how-band[data-in] .how-plus { scale: 1; rotate: 0deg; }
+
+  .how[data-armed] .how-sheet { opacity: 0; transform: translateY(-60px) rotate(8deg); transition: opacity 600ms ease 750ms, transform 900ms cubic-bezier(.2,.8,.2,1) 750ms; }
+  .how[data-armed] .how-band[data-in] .how-sheet { opacity: 1; transform: none; }
+
+  .how[data-armed] .how-tick path { stroke-dashoffset: 1; transition: stroke-dashoffset 500ms ease calc(1500ms + var(--i, 0) * 220ms); }
+  .how[data-armed] .how-band[data-in] .how-tick path { stroke-dashoffset: 0; }
+
+  /* Where the browser supports scroll-linked animation, the sheet drifts a little slower than the page. */
+  @supports (animation-timeline: view()) {
+    .how-sheet > figure { animation: how-drift linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  }
+}
+@keyframes how-drift {
+  from { translate: 0 40px; }
+  to { translate: 0 -40px; }
+}
