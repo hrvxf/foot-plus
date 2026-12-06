@@ -74,6 +74,8 @@ export const emailHref = `mailto:${emailDisplay}`;
 export const bristolReferralForms = {
   professional: "https://foot-plus.splose.com/public-form/bad9fd9f-76fd-463a-92e7-73089ebe4433",
   careHome: "https://foot-plus.splose.com/public-form/74e52abb-30b7-4853-8e5a-b058b2a85e2b",
+  // Patient document for one care home resident. Has no phone or email question, so Splose has nowhere to send reminders.
+  careHomeResident: "https://foot-plus.splose.com/public-form/6573a955-2750-43e4-bd13-25bf032bda5f",
 } as const;
 
 export const locationEmails = {
