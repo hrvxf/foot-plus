@@ -98,7 +98,7 @@ export const serviceDetails: ServiceDetail[] = [
     group: "check",
     icon: "check",
     title: "Foot-health checks",
-    summary: "Skin, nails, circulation and sensation checked at every visit, including diabetic foot observations.",
+    summary: "Skin and nails looked at every visit. Circulation and sensation checked at your first visit and at routine reviews.",
     link: { label: "Keeping feet healthy", href: "/advice/maintain-good-foot-health" },
   },
 ];

@@ -2,12 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import MobileActions from "../components/site/MobileActions";
+import AppointmentCard from "../components/services/AppointmentCard";
 import AudienceSwitch from "../components/services/AudienceSwitch";
+import FirstVisit from "../components/services/FirstVisit";
 import ServiceDeck from "../components/services/ServiceDeck";
 import ServiceSpotlight from "../components/services/ServiceSpotlight";
 import { portraits } from "../components/site/blocks";
 import { focusRing, texturedGreen } from "../components/site/ui";
 import { serviceLocations } from "../lib/locations";
+import { getRating } from "../lib/reviews";
 import { referOnSigns, serviceDetails, whoWeHelp } from "../lib/services";
 import { BUSINESS_ID, prices, SITE_URL, DEFAULT_SOCIAL_IMAGE, searchImages } from "../lib/site";
 import PreferredImage from "../components/site/PreferredImage";
@@ -74,7 +77,8 @@ const structuredData = {
   ],
 };
 
-// Page type (Nov 2026 redesign): centred, two-tone Poppins headlines, green cards.
+// Page type (Nov 2026 redesign, hero and first visit Dec 2026): two-tone Poppins headlines, green cards.
+// Hero: the appointment card (AppointmentCard). Then "Your first visit" (FirstVisit), pinned on desktop.
 // Desktop (lg+): the treatments become a spotlight list with a green summary card (ServiceSpotlight),
 // the two green cards sit side by side, and "When we'll point you elsewhere" and "Choose your area" split
 // into two columns. Phones are unchanged.
@@ -82,8 +86,6 @@ const eyebrow = "text-xs font-semibold uppercase tracking-[0.24em] text-brand-sa
 const headline = "font-heading font-bold tracking-[-0.025em] text-brand-charcoal";
 const greenCard = `${texturedGreen} mx-3.5 rounded-[28px] px-6 py-11 text-center md:mx-auto md:max-w-[1100px] md:py-16 lg:mx-0 lg:max-w-none lg:px-11 lg:py-12 lg:text-left`;
 const arrowLink = `inline-flex min-h-11 items-center gap-1.5 rounded-lg font-semibold text-brand-sageDeep ${focusRing}`;
-
-const healthCheck = serviceDetails.find((service) => service.group === "check");
 
 const areas = [
   { location: serviceLocations.bristol, href: "/locations/bristol" },
@@ -97,8 +99,9 @@ export default function ServicesPage() {
       <PreferredImage path="/foot-care-services" image={searchImages.both} />
       <AudienceSwitch />
       <Hero />
-      <div className="lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-2 lg:gap-4 lg:px-8 lg:pt-[88px]">
-        <EveryVisit />
+      <FirstVisit />
+      <Treatments />
+      <div className="lg:mx-auto lg:max-w-[1200px] lg:px-8 lg:pt-[88px]">
         <WhoFor />
       </div>
       <Scope />
@@ -108,64 +111,58 @@ export default function ServicesPage() {
   );
 }
 
-const heroMarks = [
-  "left-[7%] top-12 text-[1.625rem] opacity-50",
-  "right-[6%] top-36 text-[2.875rem] opacity-30 lg:hidden xl:inline",
-  "bottom-7 left-[10%] text-xl opacity-50",
-];
-
 function Hero() {
+  const rating = getRating("all");
+  const showRating = rating && rating.average >= 4.5;
   return (
-    <section aria-labelledby="services-heading">
-      {/* Deep green panel on phones, full-width band on desktop: the same shape as the care settings page. */}
-      <div className="relative mx-3.5 mt-5 overflow-hidden rounded-[32px] bg-brand-sageDeep px-6 pb-11 pt-12 text-center text-white md:mx-auto md:mt-8 md:max-w-5xl md:pb-16 md:pt-16 lg:mx-0 lg:mt-10 lg:max-w-none lg:rounded-none lg:pb-20 lg:pt-[88px]">
-        {heroMarks.map((className) => (
-          <span key={className} aria-hidden="true" className={`pointer-events-none absolute font-heading font-semibold text-brand-sageLight ${className}`}>
-            +
-          </span>
-        ))}
-        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-brand-sageLight">Home visits</p>
+    <section
+      aria-labelledby="services-heading"
+      className="mx-auto max-w-[1240px] px-[22px] pb-14 pt-9 lg:flex lg:items-center lg:gap-[72px] lg:px-10 lg:pb-28 lg:pt-24"
+    >
+      <div className="lg:min-w-0 lg:flex-[5_1_420px]">
+        <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.22em] text-brand-sageDark lg:text-xs lg:tracking-[0.24em]">
+          Home visits<span className="hidden lg:inline"> &middot; Bristol and Southampton</span>
+        </p>
         <h1
           id="services-heading"
-          className="mt-3.5 font-heading text-[2.375rem] font-bold leading-[1.05] tracking-[-0.025em] md:text-6xl lg:text-[4.5rem] lg:leading-none xl:text-[5rem]"
+          className="mt-3.5 font-heading text-[2.875rem] font-bold leading-[0.98] tracking-[-0.035em] text-brand-charcoal lg:mt-[18px] lg:text-[5.5rem] lg:leading-[0.97] lg:tracking-[-0.04em]"
         >
-          Foot care,{" "}
-          {/* One line on desktop. */}
-          <br className="lg:hidden" />
-          <span className="text-brand-sageLight">in your own chair.</span>
+          Foot care,
+          <br />
+          <span className="text-brand-sage">in your own chair.</span>
         </h1>
-        <p className="mx-auto mt-4 max-w-[30ch] text-base leading-[1.55] text-white/85 md:text-lg lg:mt-5 lg:max-w-none lg:text-[1.1875rem]">
-          Toenails, corns, hard skin and diabetic foot care, at home.
+        <p className="mt-[18px] flex flex-wrap items-center gap-x-7 gap-y-3 text-[0.84375rem] text-brand-charcoal lg:mt-[34px] lg:text-sm">
+          {showRating && (
+            <span className="inline-flex items-center gap-2 font-medium">
+              <span aria-hidden="true" className="tracking-[2px] text-brand-gold">★★★★★</span>
+              {rating.average.toFixed(1)} on Google
+            </span>
+          )}
+          <span className="hidden text-brand-muted lg:inline">Qualified &middot; Insured &middot; DBS-checked</span>
         </p>
-        {/* Phones scroll to the swipeable deck; desktop to the spotlight list. */}
-        <a href="#treatments" className={`mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-white px-7 font-heading text-[0.9375rem] font-semibold text-brand-sageDeep transition-colors hover:bg-brand-wash ${focusRing} lg:hidden`} data-analytics-id="services-hero-treatments">
-          See treatments
-        </a>
-        <a href="#treatments-desktop" className={`mt-6 hidden min-h-12 items-center justify-center rounded-full bg-white px-7 font-heading text-[0.9375rem] font-semibold text-brand-sageDeep transition-colors hover:bg-brand-wash ${focusRing} lg:inline-flex`} data-analytics-id="services-hero-treatments">
-          See treatments
-        </a>
       </div>
-      <div className="mt-6 lg:hidden">
-        <ServiceDeck services={serviceDetails} />
+      <div className="mt-10 lg:mt-0 lg:min-w-0 lg:flex-[6_1_480px]">
+        <AppointmentCard />
       </div>
-      <ServiceSpotlight services={serviceDetails} />
     </section>
   );
 }
 
-function EveryVisit() {
-  if (!healthCheck) return null;
+function Treatments() {
   return (
-    <section id={healthCheck.id} className={`${greenCard} scroll-mt-24`} aria-labelledby={`${healthCheck.id}-title`}>
-      <span className="pointer-events-none absolute left-4 top-3.5 font-heading text-3xl font-semibold text-brand-sageLight/50" aria-hidden="true">+</span>
-      <span className="pointer-events-none absolute bottom-4 right-[18px] font-heading text-[2.75rem] font-semibold leading-none text-brand-sageLight/60" aria-hidden="true">+</span>
-      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageLight">Every visit</p>
-      <h2 id={`${healthCheck.id}-title`} className="mt-3 font-heading text-[1.875rem] font-bold leading-[1.08] tracking-[-0.02em] md:text-5xl lg:text-[2.5rem]">
-        A foot-health check,
-        <br />
-        <span className="text-brand-sageLight">every time.</span>
-      </h2>
-      <p className="mx-auto mt-3 max-w-[40ch] leading-[1.55] text-white/85 lg:mx-0 lg:mt-4 lg:text-[1.0625rem]">{healthCheck.summary}</p>
+    <section aria-label="Treatments">
+      <div className="px-[22px] pb-6 text-center lg:hidden">
+        <p className={eyebrow}>What we help with</p>
+        <h2 className={`${headline} mt-2.5 text-[2.125rem] leading-[1.06]`}>
+          Nails and skin,
+          <br />
+          <span className="text-brand-sage">done properly at home.</span>
+        </h2>
+      </div>
+      <div className="lg:hidden">
+        <ServiceDeck services={serviceDetails} />
+      </div>
+      <ServiceSpotlight services={serviceDetails} />
     </section>
   );
 }
@@ -174,7 +171,7 @@ function WhoFor() {
   // whoWeHelp[1] ("Anyone who finds reaching their feet difficult") is the headline.
   const groups = [whoWeHelp[0], whoWeHelp[2]];
   return (
-    <section className={`${greenCard} mt-3 lg:mt-0`} aria-labelledby="who-heading">
+    <section className={`${greenCard} mt-12 lg:mt-0`} aria-labelledby="who-heading">
       <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageLight">Who it&rsquo;s for</p>
       <h2 id="who-heading" className="mt-3 font-heading text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] md:text-5xl lg:text-[2.5rem]">
         Anyone who finds
