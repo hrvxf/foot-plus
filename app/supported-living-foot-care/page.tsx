@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 const guideHref = "/advice/foot-care-visits-learning-disabilities-carers-guide";
 
 const contacts = [
-  { slug: "bristol", area: "Bristol", action: "Send Adam a referral", href: bristolReferralForms.careHome },
+  { slug: "bristol", area: "Bristol", action: "Send Adam an enquiry", href: "/supported-living-foot-care/enquire" },
   { slug: "southampton", area: "Southampton", action: "Talk to Katie", href: "/book?location=southampton&for=client" },
 ] as const;
 
