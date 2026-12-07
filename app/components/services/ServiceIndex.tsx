@@ -8,7 +8,7 @@ import { focusRing } from "../site/ui";
 /**
  * /foot-care-services "What we help with" (Dec 2026, canvas option B "The index").
  * Every condition is one word in a large line of type, joined by "+": nails in charcoal, skin in sage.
- * The words are tabs; the strip below is the selected one's tabpanel (one line on what we do, a link).
+ * The words are tabs; the strip below is the selected one's tabpanel: its name, one line, a link.
  * Every panel is in the server HTML (the others carry `hidden`), so all ten are readable without JS
  * tools and by search engines. Panel ids are the service ids, so /foot-care-services#corns still works.
  */
@@ -92,22 +92,11 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
             hidden={index !== active}
             className="svc-index-panel scroll-mt-28 grid gap-2.5 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto] lg:gap-10"
           >
-            <div>
-              <div className="flex items-center gap-3 lg:block">
-                <p aria-hidden="true" className="svc-index-num font-heading text-[1.75rem] font-bold leading-none tracking-[-0.04em] lg:text-[3.5rem]">
-                  {String(index + 1).padStart(2, "0")}
-                </p>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:mt-3.5">
-                  {service.group === "skin" ? "Skin" : "Nails"}
-                </p>
-                <StripNav className="ml-auto flex lg:hidden" index={index} count={count} services={services} select={select} />
-              </div>
-              <h3 className="mt-1 font-heading text-[1.375rem] leading-tight lg:text-2xl lg:leading-normal font-semibold tracking-[-0.02em] text-brand-charcoal">{service.title}</h3>
+            <div className="flex items-start gap-3 lg:block">
+              <h3 className="font-heading text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-brand-charcoal lg:text-2xl lg:leading-snug">{service.title}</h3>
+              <StripNav className="ml-auto flex shrink-0 lg:hidden" index={index} count={count} services={services} select={select} />
             </div>
-            <div>
-              <p className="sr-only text-xs font-semibold uppercase tracking-[0.2em] text-brand-sage lg:not-sr-only">What we do</p>
-              <p className="text-base leading-[1.45] text-brand-charcoal lg:mt-2.5 lg:text-lg lg:leading-[1.5]">{service.summary}</p>
-            </div>
+            <p className="text-base leading-[1.45] text-brand-charcoal lg:text-lg lg:leading-[1.5]">{service.summary}</p>
             <div className="mt-2 flex lg:mt-0 lg:flex-col lg:items-start lg:gap-[18px]">
               <Link
                 href={service.link?.href ?? "/book"}
@@ -121,15 +110,12 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
         ))}
       </div>
 
-      <p className="mt-7 border-t border-brand-line pt-4 lg:mt-10 lg:pt-[22px] text-[0.9375rem] leading-[1.55] text-brand-muted">
-        Not on here? Tell us in your request. We&rsquo;ll say honestly if it&rsquo;s one for us.
-      </p>
     </section>
   );
 }
 
-/** Previous / next and "n of 10". On phones it sits on the strip's top line, so it never moves with the
- * width of the link button; from lg it sits under the link. */
+/** Previous / next. On phones they sit beside the title, so they never move with the width of the link
+ * button; from lg they sit under the link. */
 function StripNav({
   className,
   index,
@@ -163,9 +149,6 @@ function StripNav({
       >
         <span aria-hidden="true">→</span>
       </button>
-      <span className="order-first mr-1 text-sm tabular-nums text-brand-muted lg:order-last lg:ml-1 lg:mr-0">
-        {index + 1} of {count}
-      </span>
     </span>
   );
 }
