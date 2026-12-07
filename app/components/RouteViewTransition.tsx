@@ -84,19 +84,32 @@ export function viewTransitionsSupported() {
  * cross-fade. `navigate` (usually router.push) is called once the browser has taken its picture of the
  * old screen; starting it earlier can commit the new page before that picture, and then nothing is
  * left waiting for it. `variant` is set on <html data-vt> for the length of the transition so
- * globals.css can style it (the services / care settings switch uses "care-in" and "care-out").
+ * globals.css can style it (the services / care settings switch uses "care-in" / "care-out" on wide
+ * screens and "ink-in" / "ink-out" on phones). `origin` is for transitions that grow from a point.
  * Where view transitions aren't available it just navigates.
  */
-export function beginRouteTransition(variant: string, navigate: () => void) {
+export function beginRouteTransition(variant: string, navigate: () => void, origin?: { x: number; y: number }) {
   if (!viewTransitionsSupported()) {
     navigate();
     return false;
   }
   settle();
   leavingFullscreen = isFullscreenPage();
-  document.documentElement.dataset.vt = variant;
+  const root = document.documentElement;
+  root.dataset.vt = variant;
+  // A point for the transition to grow from (viewport px), and the radius that reaches the farthest
+  // corner: --vt-x, --vt-y, --vt-r.
+  if (origin) {
+    const radius = Math.hypot(Math.max(origin.x, innerWidth - origin.x), Math.max(origin.y, innerHeight - origin.y));
+    root.style.setProperty("--vt-x", `${Math.round(origin.x)}px`);
+    root.style.setProperty("--vt-y", `${Math.round(origin.y)}px`);
+    root.style.setProperty("--vt-r", `${Math.ceil(radius) + 8}px`);
+  }
   const clear = () => {
-    delete document.documentElement.dataset.vt;
+    delete root.dataset.vt;
+    root.style.removeProperty("--vt-x");
+    root.style.removeProperty("--vt-y");
+    root.style.removeProperty("--vt-r");
   };
   (document as ViewTransitionDocument)
     .startViewTransition!(

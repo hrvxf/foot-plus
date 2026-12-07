@@ -38,6 +38,9 @@ export default function AppointmentCard() {
   const [width, setWidth] = useState(346);
   const [flipped, setFlipped] = useState(false);
   const [turns, setTurns] = useState(0);
+  // Turned by the "For care settings" switch: the back's checklist shows at once instead of writing
+  // itself in, because the card is about to drop off the page with it.
+  const [quick, setQuick] = useState(false);
   const [hover, setHover] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState<number | null>(null);
@@ -52,6 +55,7 @@ export default function AppointmentCard() {
   useEffect(() => {
     const turnOver = () => {
       if (flippedNow.current) return;
+      setQuick(true);
       setFlipped(true);
       setTurns((value) => value + 1);
       setTilt({ x: 0, y: 0 });
@@ -88,6 +92,7 @@ export default function AppointmentCard() {
   const pad = big ? 30 : 20;
 
   const turn = () => {
+    setQuick(false);
     setFlipped((value) => !value);
     setTurns((value) => value + 1);
     setTilt({ x: 0, y: 0 });
@@ -127,6 +132,7 @@ export default function AppointmentCard() {
     if (!start) return;
     if (drag !== null) {
       if (Math.abs(drag) > 70) {
+        setQuick(false);
         setFlipped((value) => !value);
         setTurns((value) => value + 1);
       }
@@ -299,12 +305,12 @@ export default function AppointmentCard() {
                   {everyVisitIncludes.map((item, index) => (
                     <li
                       key={item}
-                      className="svc-card-row flex items-start gap-3 border-t border-[#E3EAE5] leading-[1.4] text-brand-charcoal"
+                      className={`${quick ? "" : "svc-card-row "}flex items-start gap-3 border-t border-[#E3EAE5] leading-[1.4] text-brand-charcoal`}
                       style={{ animationDelay: `${500 + index * 220}ms`, padding: `${big ? 11 : 8}px 0`, fontSize: big ? 16 : 14.5 }}
                     >
                       <span
                         aria-hidden="true"
-                        className="svc-card-tick mt-px flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-brand-sageDark"
+                        className={`${quick ? "" : "svc-card-tick "}mt-px flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-brand-sageDark`}
                         style={{ animationDelay: `${650 + index * 220}ms` }}
                       >
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
