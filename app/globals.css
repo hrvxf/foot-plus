@@ -1030,6 +1030,12 @@ html:has([data-care-page]) {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
+/* During a page transition, hide the face that's turned away outright. Safari (and every browser on
+   iPhone) flattens the card when it takes its picture of the screen, which loses backface-visibility:
+   both faces get drawn and the back lands on top, mirrored. */
+html[data-vt] .svc-card-face[aria-hidden="true"] {
+  visibility: hidden;
+}
 .svc-card-front {
   background-color: var(--color-brand-sageDeep);
   background-image: linear-gradient(rgb(62 90 76 / 0.86), rgb(62 90 76 / 0.86)), url("/images/footplus-texture.png");
