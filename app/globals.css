@@ -182,8 +182,8 @@ html[data-vt="green"]::view-transition-new(fullscreen-content) {
 
 /* Services <-> care settings (AudienceSwitch.tsx). Going to care settings the appointment card has
    already turned over; it drops off the bottom while the care page slides up over the services page
-   like a sheet. Coming back, the sheet slides down off the services page, whose card swings in on its
-   own entrance. The header pill is lifted out so it stays put instead of riding the sheet.
+   like a sheet. Coming back, the sheet slides down off the services page, whose card is
+   already sitting face up. The header pill is lifted out so it stays put instead of riding the sheet.
    The UA's cross-fade blends (plus-lighter) are switched off: here the old and new screens overlap. */
 html[data-vt="care-in"] [data-svc-card] {
   view-transition-name: svc-card;
@@ -1092,6 +1092,10 @@ html:has([data-care-page]) {
   animation: svc-pen 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95) forwards;
 }
 .svc-card-in { animation: svc-card-in 1.2s cubic-bezier(0.16, 0.84, 0.24, 1) 0.25s both; }
+/* Back from care settings by the switch (AppointmentCard "ready"): no entrance, already written. */
+.svc-card-ready .svc-card-in, .svc-card-ready .svc-card-hint { animation: none; }
+.svc-card-ready .svc-card-line { animation: none; transform: none; }
+.svc-card-ready .svc-card-hand { animation: none; clip-path: none; }
 .svc-card-hint { animation: svc-fade 0.8s ease 1.4s both; }
 .svc-card-row { animation: svc-row 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .svc-card-tick { animation: svc-tick 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
