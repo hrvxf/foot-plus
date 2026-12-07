@@ -15,7 +15,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 const SWEEP_SECONDS = 1.6;
 
 const rings = [
-  { type: appointmentTypes[0], label: "First visit", note: "About an hour", colour: "var(--color-brand-sageDark)", delay: 0.2 },
+  { type: appointmentTypes[0], label: "First visit", note: "", colour: "var(--color-brand-sageDark)", delay: 0.2 },
   { type: appointmentTypes[1], label: "Every visit after", note: "Suggested every 6 to 8 weeks", colour: "var(--color-brand-sageLight)", delay: 1 },
 ];
 
@@ -56,19 +56,19 @@ export default function PriceRings() {
             <br />
             <span className="text-brand-sage">properly.</span>
           </h2>
-          <p className="mt-4 text-[1.0625rem] leading-[1.55] text-brand-muted lg:mt-5 lg:text-lg">
+          <p className="mt-4 text-pretty text-[1.0625rem] leading-[1.55] text-brand-muted lg:mt-5 lg:text-lg">
             One price covers your nails and any suitable skin care.
           </p>
+          <Link href="/prices" className="mt-4 hidden min-h-11 items-center gap-1.5 rounded-lg font-semibold text-brand-sageDeep lg:inline-flex">
+            See prices <span aria-hidden="true">→</span>
+          </Link>
         </div>
         <div className="svc-rings-pair grid grid-cols-2 gap-[18px] lg:gap-10">
           {rings.map((ring) => (
             <Ring key={ring.label} {...ring} />
           ))}
         </div>
-      </div>
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-2.5 border-t border-brand-line pt-5 text-[0.9375rem] leading-[1.55] text-brand-muted lg:mt-11">
-        <p>Travel is free under 2 miles, and any fee is confirmed before you book. Two of you? No travel charge.</p>
-        <Link href="/prices" className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-lg font-semibold text-brand-sageDeep">
+        <Link href="/prices" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg font-semibold text-brand-sageDeep lg:hidden">
           See prices <span aria-hidden="true">→</span>
         </Link>
       </div>
@@ -116,9 +116,7 @@ function Ring({ type, label, note, colour, delay }: (typeof rings)[number]) {
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
           <span className="svc-ring-number font-heading text-[2.125rem] font-bold leading-none tracking-[-0.04em] text-brand-charcoal lg:text-[3.5rem]">
             {type.minutes}
-          </span>
-          <span className="mt-1 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-brand-muted lg:text-[0.8125rem]">
-            minutes
+            <span className="ml-1 text-[0.45em] font-semibold tracking-normal">min</span>
           </span>
         </div>
       </div>
@@ -126,7 +124,7 @@ function Ring({ type, label, note, colour, delay }: (typeof rings)[number]) {
         <span className="block font-heading text-[1.0625rem] font-semibold text-brand-charcoal lg:text-xl">
           {label} <span className="block text-brand-sageDark lg:inline">{type.price}</span>
         </span>
-        <span className="mt-0.5 block text-[0.8125rem] leading-snug text-brand-muted lg:text-sm">{note}</span>
+        {note && <span className="mt-0.5 block text-[0.8125rem] leading-snug text-brand-muted lg:text-sm">{note}</span>}
       </figcaption>
     </figure>
   );

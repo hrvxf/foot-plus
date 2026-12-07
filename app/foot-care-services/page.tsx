@@ -157,7 +157,7 @@ function Treatments() {
 
 function WhoVisits() {
   // Canvas page "Who visits", option A (Dec 2026): one practitioner per area, as two equal cards linking to
-  // their location page. Credentials appear here once. Phones show photo, area, name and availability only.
+  // their location page. Credentials appear here once, as one plain line.
   return (
     <section
       className="mx-auto max-w-[1200px] px-[22px] pt-20 lg:px-8 lg:pt-28"
@@ -185,7 +185,7 @@ function WhoVisits() {
               aria-label={`${practitioner.name}, ${location.displayName}. ${location.availability}.`}
               className={`svc-who-card group grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_var(--color-brand-line)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1.5px_var(--color-brand-sage)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:rounded-[28px] ${focusRing}`}
             >
-              <span className="relative block min-h-[132px] bg-brand-wash lg:min-h-[340px]">
+              <span className="relative block min-h-[132px] bg-brand-wash lg:min-h-[260px]">
                 <Image
                   src={portraits[location.slug]}
                   alt=""
@@ -200,19 +200,8 @@ function WhoVisits() {
                   {practitioner.name}
                 </span>
                 <span className="mt-2 hidden text-[0.9375rem] leading-[1.5] text-brand-muted lg:block">{location.coverage}</span>
-                <span className="mt-4 hidden flex-wrap gap-1.5 lg:flex">
-                  {practitioner.credentials.map((credential) => (
-                    <span
-                      key={credential}
-                      className="inline-flex min-h-[30px] items-center rounded-full bg-white px-3 text-[0.8125rem] font-medium text-brand-charcoal shadow-[0_0_0_1px_var(--color-brand-line)]"
-                    >
-                      {credential}
-                    </span>
-                  ))}
-                </span>
                 <span className="min-h-3.5 flex-1" />
-                <span className="flex items-center justify-between gap-2.5 text-sm text-brand-muted">
-                  <span>{location.availability}</span>
+                <span className="flex justify-end">
                   <span
                     aria-hidden="true"
                     className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-wash text-brand-sageDeep transition-colors group-hover:bg-brand-sageDark group-hover:text-white"
@@ -290,9 +279,6 @@ function GoodToKnow() {
               ))}
             </ul>
           </aside>
-          <p className="mt-4 px-1 text-sm leading-[1.55] text-brand-muted">
-            We provide routine foot care at home. We don&rsquo;t diagnose conditions or give emergency care.
-          </p>
         </div>
       </div>
     </section>

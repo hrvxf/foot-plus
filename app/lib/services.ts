@@ -174,6 +174,10 @@ export const servicesFaqs: { question: string; answer: string; link?: { label: s
     answer: "Yes. Nail cutting on its own is a perfectly good reason for a visit.",
   },
   {
+    question: "What if my problem isn’t listed?",
+    answer: "Tell us in your request. We’ll say honestly if it’s one for us.",
+  },
+  {
     question: "Can someone book for me?",
     answer: "Yes. A relative, carer or support worker can send the request, with the agreement of the person having care.",
   },
@@ -185,6 +189,10 @@ export const servicesFaqs: { question: string; answer: string; link?: { label: s
   {
     question: "Can two of us be seen together?",
     answer: "Yes. Couples visits have no travel charge.",
+  },
+  {
+    question: "Do you charge for travel?",
+    answer: "Travel is free under 2 miles. Further away there’s a small fee, which we confirm before you book.",
   },
   {
     question: "Do you help with diabetic feet?",
