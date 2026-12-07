@@ -24,6 +24,8 @@ const options = [
 
 /** How long the appointment card gets to turn over before the page change starts. */
 const CARD_TURN_MS = 480;
+/** How long the thumb takes to slide (matches duration-300 below); the ink waits for it. */
+const THUMB_MS = 300;
 /** Below this width (Tailwind's md) the switch uses the ink spill instead of the card drop. */
 const PHONE_QUERY = "(max-width: 767px)";
 export const CARD_TURN_EVENT = "services-card-turn";
@@ -51,11 +53,17 @@ export default function AudienceSwitch() {
     event.preventDefault();
     if (leaving.current !== null) return; // already on its way
     if (window.matchMedia(PHONE_QUERY).matches) {
-      const box = event.currentTarget.getBoundingClientRect();
-      beginRouteTransition(index === 1 ? "ink-in" : "ink-out", () => router.push(href), {
-        x: box.left + box.width / 2,
-        y: box.top + box.height / 2,
-      });
+      // Let the thumb finish sliding first: the browser photographs the screen when the transition
+      // starts, and that photo is what shows under the ink.
+      const button = event.currentTarget;
+      leaving.current = window.setTimeout(() => {
+        leaving.current = null;
+        const box = button.getBoundingClientRect();
+        beginRouteTransition(index === 1 ? "ink-in" : "ink-out", () => router.push(href), {
+          x: box.left + box.width / 2,
+          y: box.top + box.height / 2,
+        });
+      }, THUMB_MS);
       return;
     }
     const go = () => {
@@ -69,7 +77,7 @@ export default function AudienceSwitch() {
   };
 
   return (
-    <nav aria-label="Who the services are for" className="mx-auto w-full max-w-[20rem] px-4 pt-4 md:pt-5">
+    <nav aria-label="Who the services are for" data-audience-switch="" className="mx-auto w-full max-w-[20rem] px-4 pt-4 md:pt-5">
       <div className={`relative grid grid-cols-2 rounded-full p-1 ${care ? "bg-care-mist" : "bg-brand-wash"}`}>
         <span
           aria-hidden="true"
