@@ -8,10 +8,10 @@ import FirstVisit from "../components/services/FirstVisit";
 import ServiceIndex from "../components/services/ServiceIndex";
 import PriceRings from "../components/services/PriceRings";
 import { portraits } from "../components/site/blocks";
-import { focusRing, texturedGreen } from "../components/site/ui";
+import { focusRing } from "../components/site/ui";
 import { serviceLocations } from "../lib/locations";
 import { getRating } from "../lib/reviews";
-import { referOnSigns, serviceDetails, whoWeHelp } from "../lib/services";
+import { referOnSigns, serviceDetails, servicesFaqs } from "../lib/services";
 import { BUSINESS_ID, prices, SITE_URL, DEFAULT_SOCIAL_IMAGE, searchImages } from "../lib/site";
 import PreferredImage from "../components/site/PreferredImage";
 
@@ -57,6 +57,15 @@ const structuredData = {
         { "@type": "ListItem", position: 2, name: "Services", item: PAGE_URL },
       ],
     },
+    {
+      "@type": "FAQPage",
+      "@id": `${PAGE_URL}#faq`,
+      mainEntity: servicesFaqs.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: { "@type": "Answer", text: faq.answer },
+      })),
+    },
     ...serviceDetails.map((service) => ({
       "@type": "Service",
       "@id": `${PAGE_URL}#${service.id}`,
@@ -77,15 +86,11 @@ const structuredData = {
   ],
 };
 
-// Page type (Nov 2026 redesign, hero and first visit Dec 2026): two-tone Poppins headlines, green cards.
-// Hero: the appointment card (AppointmentCard). Then "Your first visit" (FirstVisit), pinned on desktop.
-// "What we help with" (Dec 2026): the index line of conditions (ServiceIndex), the same on all sizes.
-// Then "Time to do it properly." (PriceRings): visit length and price as two clock rings.
-// Desktop (lg+): the two green cards sit side by side, and "When we'll point you elsewhere" splits into two
-// columns. "The same face, every visit." (WhoVisits) closes the page with Adam and Katie.
-const eyebrow = "text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageDark";
-const headline = "font-heading font-bold tracking-[-0.025em] text-brand-charcoal";
-const greenCard = `${texturedGreen} mx-3.5 rounded-[28px] px-6 py-11 text-center md:mx-auto md:max-w-[1100px] md:py-16 lg:mx-0 lg:max-w-none lg:px-11 lg:py-12 lg:text-left`;
+// Page order (Dec 2026, one section at a time on the canvas "Foot+ individuals page prototype"):
+// hero with the appointment card (AppointmentCard), "Your first visit" (FirstVisit, pinned on desktop),
+// "What we help with" (ServiceIndex), "Time to do it properly." (PriceRings), "The same face, every visit."
+// (WhoVisits), "Good to know" (GoodToKnow: questions + GP / 111) and "Send a request." (ClosingRequest).
+// Sections share a 1200px frame and are 112px apart on desktop, 80px on phones.
 
 const areas = [
   { location: serviceLocations.bristol, href: "/locations/bristol" },
@@ -102,11 +107,9 @@ export default function ServicesPage() {
       <FirstVisit />
       <Treatments />
       <PriceRings />
-      <div className="lg:mx-auto lg:max-w-[1200px] lg:px-8 lg:pt-28">
-        <WhoFor />
-      </div>
-      <Scope />
       <WhoVisits />
+      <GoodToKnow />
+      <ClosingRequest />
       <MobileActions analyticsId="services" />
     </div>
   );
@@ -152,75 +155,12 @@ function Treatments() {
   return <ServiceIndex services={serviceDetails.filter((service) => service.group !== "check")} />;
 }
 
-function WhoFor() {
-  // whoWeHelp[1] ("Anyone who finds reaching their feet difficult") is the headline.
-  const groups = [whoWeHelp[0], whoWeHelp[2]];
-  return (
-    <section className={`${greenCard} mt-12 lg:mt-0`} aria-labelledby="who-heading">
-      <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-sageLight lg:hidden">Who it&rsquo;s for</p>
-      <h2 id="who-heading" className="mt-3 font-heading text-[2rem] font-bold leading-[1.08] tracking-[-0.02em] md:text-5xl lg:text-[2.5rem]">
-        Anyone who finds
-        <br />
-        <span className="text-brand-sageLight">reaching their feet hard.</span>
-      </h2>
-      <ul className="mx-auto mt-6 flex max-w-md flex-col gap-2 lg:mx-0 lg:mt-5 lg:items-start">
-        {groups.map((group) => (
-          <li key={group} className="rounded-full bg-white/10 px-4 py-3 text-[0.9375rem] leading-snug lg:py-2">
-            {group}
-          </li>
-        ))}
-      </ul>
-      <p className="mt-6 leading-[1.5] text-white/85 lg:mt-5">Need extra time or someone with you? Just tell us.</p>
-      <Link
-        href="/advice/foot-care-visits-learning-disabilities-carers-guide"
-        className="mt-1 inline-flex min-h-11 items-center gap-1.5 rounded-lg font-semibold text-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        Accessible foot care guide <span aria-hidden="true">→</span>
-      </Link>
-    </section>
-  );
-}
-
-function Scope() {
-  return (
-    <section
-      className="mx-auto max-w-xl px-[22px] pb-5 pt-14 text-center md:pt-20 lg:grid lg:max-w-[1200px] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-center lg:gap-14 lg:px-8 lg:pb-0 lg:pt-28 lg:text-left"
-      aria-labelledby="scope-heading"
-    >
-      <div>
-      <p className={`${eyebrow} lg:hidden`}>Good to know</p>
-      <h2 id="scope-heading" className={`${headline} mt-2.5 text-[2.125rem] leading-[1.06] md:text-5xl`}>
-        When we&rsquo;ll point you <span className="text-brand-sage">elsewhere.</span>
-      </h2>
-      <p className="mt-3.5 leading-[1.55] text-brand-muted lg:mt-4 lg:text-[1.0625rem]">
-        We provide routine foot care at home. We don&rsquo;t diagnose conditions or give emergency care, and if
-        something needs your GP or urgent care, we&rsquo;ll tell you.
-      </p>
-      </div>
-      {/* A safety notice: kept in full, with its own amber marker so it doesn't read like the rest. */}
-      <div className="mt-6 rounded-3xl bg-white p-[22px] pb-4 text-left shadow-[0_0_0_1px_var(--color-brand-line)] lg:mt-0 lg:rounded-[26px] lg:px-[30px] lg:py-[26px]">
-        <h3 className="flex items-center gap-2.5 font-heading text-[1.0625rem] font-semibold text-brand-charcoal">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#B08A3E]" aria-hidden="true" />
-          Seek medical advice first for
-        </h3>
-        <ul className="mt-3">
-          {referOnSigns.map((sign) => (
-            <li key={sign} className="border-t border-brand-line py-2.5 text-[0.9375rem] leading-[1.45] text-brand-muted lg:py-3 lg:text-base">
-              {sign}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 function WhoVisits() {
   // Canvas page "Who visits", option A (Dec 2026): one practitioner per area, as two equal cards linking to
   // their location page. Credentials appear here once. Phones show photo, area, name and availability only.
   return (
     <section
-      className="mx-auto max-w-[1200px] px-[22px] pb-14 pt-16 md:pb-[4.5rem] lg:px-8 lg:pb-24 lg:pt-28"
+      className="mx-auto max-w-[1200px] px-[22px] pt-20 lg:px-8 lg:pt-28"
       aria-labelledby="who-visits-heading"
     >
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
@@ -285,6 +225,118 @@ function WhoVisits() {
           );
         })}
       </div>
+    </section>
+  );
+}
+
+function GoodToKnow() {
+  // Canvas page "Good to know", option A (Dec 2026): questions on the left (one open at a time, native
+  // <details name> so every answer is in the HTML and it works without JS), GP / 111 panel beside them.
+  return (
+    <section aria-labelledby="know-heading" className="mx-auto max-w-[1200px] px-[22px] pt-20 lg:px-8 lg:pt-28">
+      <h2
+        id="know-heading"
+        className="font-heading text-[2.125rem] font-bold leading-[1.02] tracking-[-0.035em] text-brand-charcoal lg:text-[3.75rem]"
+      >
+        Good
+        <br />
+        <span className="text-brand-sage">to know.</span>
+      </h2>
+      <div className="mt-6 grid gap-7 lg:mt-11 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-start lg:gap-16">
+        <div className="border-t-[1.5px] border-brand-charcoal">
+          {servicesFaqs.map((faq, index) => (
+            <details key={faq.question} name="services-faq" open={index === 0} className="group border-b border-brand-line">
+              <summary
+                className={`flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-5 rounded-lg px-1 font-heading text-[1.0625rem] font-semibold leading-snug text-brand-charcoal lg:min-h-[68px] lg:text-xl [&::-webkit-details-marker]:hidden ${focusRing}`}
+              >
+                {faq.question}
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-wash text-xl text-brand-sageDeep transition-colors group-hover:bg-brand-sageDark group-hover:text-white"
+                >
+                  <span className="group-open:hidden">+</span>
+                  <span className="hidden group-open:inline">&minus;</span>
+                </span>
+              </summary>
+              <p className="pb-4 pl-1 pr-11 text-[0.9375rem] leading-[1.55] text-brand-muted lg:pb-[22px] lg:pr-16 lg:text-[1.0625rem] lg:leading-[1.6]">
+                {faq.answer}
+                {faq.link && (
+                  <>
+                    {" "}
+                    <Link href={faq.link.href} className="font-semibold text-brand-sageDeep underline-offset-2 hover:underline">
+                      {faq.link.label}
+                    </Link>
+                  </>
+                )}
+              </p>
+            </details>
+          ))}
+        </div>
+        <div className="lg:sticky lg:top-28">
+          {/* A safety notice: kept in full, with its own amber marker so it doesn't read like the rest. */}
+          <aside
+            aria-labelledby="gp-heading"
+            className="rounded-[22px] bg-white px-5 pb-1.5 pt-5 shadow-[0_0_0_1px_var(--color-brand-line)] lg:rounded-[26px] lg:px-[30px] lg:pb-3.5 lg:pt-[26px]"
+          >
+            <h3 id="gp-heading" className="flex items-center gap-2.5 font-heading text-[1.0625rem] font-semibold text-brand-charcoal">
+              <span className="h-2.5 w-2.5 rounded-full bg-[#B08A3E]" aria-hidden="true" />
+              Call your GP or 111 first for
+            </h3>
+            <ul className="mt-3">
+              {referOnSigns.map((sign) => (
+                <li key={sign} className="border-t border-brand-line py-2.5 text-sm leading-[1.45] text-brand-muted lg:py-3 lg:text-[0.9375rem]">
+                  {sign}
+                </li>
+              ))}
+            </ul>
+          </aside>
+          <p className="mt-4 px-1 text-sm leading-[1.55] text-brand-muted">
+            We provide routine foot care at home. We don&rsquo;t diagnose conditions or give emergency care.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ClosingRequest() {
+  // Canvas page "Good to know", option C's ending: both faces, one clear request.
+  return (
+    <section
+      aria-labelledby="request-heading"
+      className="mx-auto max-w-[1200px] px-[22px] pb-20 pt-20 text-center lg:px-8 lg:pb-28 lg:pt-28"
+    >
+      <div className="mb-5 flex justify-center lg:mb-[26px]">
+        {areas.map(({ location }, index) => (
+          <Image
+            key={location.slug}
+            src={portraits[location.slug]}
+            alt=""
+            width={144}
+            height={144}
+            className={`h-[60px] w-[60px] rounded-full object-cover object-[center_15%] shadow-[0_0_0_4px_var(--color-brand-offwhite)] lg:h-[72px] lg:w-[72px] ${index > 0 ? "-ml-3.5" : ""}`}
+          />
+        ))}
+      </div>
+      <h2
+        id="request-heading"
+        className="font-heading text-[2.125rem] font-bold leading-[1.02] tracking-[-0.035em] text-brand-charcoal lg:text-[3.75rem]"
+      >
+        Send a request.
+        <br />
+        <span className="text-brand-sage">We do the rest.</span>
+      </h2>
+      <p className="mx-auto mt-4 max-w-[460px] text-[1.0625rem] leading-[1.55] text-brand-muted lg:mt-[18px] lg:text-lg">
+        Adam or Katie will usually reply within 24 hours, with a day that suits.
+      </p>
+      <p className="mt-7">
+        <Link
+          href="/book"
+          className={`inline-flex min-h-14 w-full items-center justify-center rounded-full bg-brand-sageDark px-[30px] text-[1.0625rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep sm:w-auto ${focusRing}`}
+        >
+          Request a visit
+        </Link>
+      </p>
     </section>
   );
 }

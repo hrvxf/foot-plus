@@ -4,7 +4,9 @@
 // Kept deliberately short: the detail for each treatment lives on its own page,
 // and safety, pricing and adapted-visit information each appear once on this page.
 
-import { prices } from "./site";
+import { paymentMethods, prices } from "./site";
+
+const payment = paymentMethods.join(", ").replace(/, ([^,]*)$/, " or $1");
 
 export type ServiceIconKey = "nail" | "thick" | "ingrown" | "fungal" | "corn" | "callus" | "skin" | "heel" | "verruca" | "athlete" | "check";
 
@@ -160,4 +162,36 @@ export const referOnSigns = [
   "Signs of infection, such as heat, spreading redness or discharge",
   "Sudden colour change, swelling or severe pain",
   "Acute diabetic foot concerns",
+];
+
+/**
+ * /foot-care-services "Good to know" (Dec 2026). Answers reuse approved wording from the location FAQs,
+ * the advice guides and Adam (couples visits, 6 Dec). Also published as FAQPage structured data.
+ */
+export const servicesFaqs: { question: string; answer: string; link?: { label: string; href: string } }[] = [
+  {
+    question: "Can I book just for nail cutting?",
+    answer: "Yes. Nail cutting on its own is a perfectly good reason for a visit.",
+  },
+  {
+    question: "Can someone book for me?",
+    answer: "Yes. A relative, carer or support worker can send the request, with the agreement of the person having care.",
+  },
+  {
+    question: "Can the visit go at my own pace?",
+    answer: "Yes. Tell us about anxiety, mobility or other needs and we’ll plan around them. Someone can sit with you, too.",
+    link: { label: "Accessible foot care guide", href: "/advice/foot-care-visits-learning-disabilities-carers-guide" },
+  },
+  {
+    question: "Can two of us be seen together?",
+    answer: "Yes. Couples visits have no travel charge.",
+  },
+  {
+    question: "Do you help with diabetic feet?",
+    answer: "Yes. Circulation and sensation are checked at your first visit and reviews. Urgent problems need your GP.",
+  },
+  {
+    question: "How do I pay?",
+    answer: `${payment.charAt(0).toUpperCase()}${payment.slice(1)}.`,
+  },
 ];
