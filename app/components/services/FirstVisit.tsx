@@ -15,6 +15,7 @@ const heading = "font-heading font-bold tracking-[-0.03em] text-brand-charcoal";
  */
 export default function FirstVisit() {
   const pin = useRef<HTMLDivElement>(null);
+  const stuck = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const [progress, setProgress] = useState(0);
@@ -31,10 +32,13 @@ export default function FirstVisit() {
     const measure = () => {
       frame = 0;
       const viewport = window.innerHeight;
-      if (desktop.matches && pin.current) {
+      if (desktop.matches && pin.current && stuck.current) {
+        // Measure across the stretch where the content is actually held: from when it sticks (its sticky top)
+        // to when it lets go, so every pixel of held scroll moves the line.
         const rect = pin.current.getBoundingClientRect();
-        const travel = rect.height - viewport;
-        setProgress(travel > 0 ? Math.max(0, Math.min(1, -rect.top / travel)) : 1);
+        const top = parseFloat(getComputedStyle(stuck.current).top) || 0;
+        const travel = rect.height - stuck.current.offsetHeight;
+        setProgress(travel > 0 ? Math.max(0, Math.min(1, (top - rect.top) / travel)) : 1);
       }
       if (!desktop.matches && list.current) {
         const rect = list.current.getBoundingClientRect();
@@ -83,7 +87,7 @@ export default function FirstVisit() {
       <div ref={pin} className={`relative hidden lg:block ${still ? "" : "h-[260vh]"}`}>
         {/* Pin the content block itself, near the middle of the screen, rather than a full-height box: a box
             leaves empty screen above and below the steps when the pin starts and ends. */}
-        <div className={still ? "" : "sticky top-[max(7.5rem,calc(50vh_-_17.5rem))]"}>
+        <div ref={stuck} className={still ? "" : "sticky top-[max(7.5rem,calc(50vh_-_17.5rem))]"}>
           <div className="mx-auto w-full max-w-[1200px] px-8">
             <h2 className={`${heading} text-[3.5rem] leading-[1.02]`}>
               No surprises.
@@ -92,11 +96,13 @@ export default function FirstVisit() {
             </h2>
             <div className="relative mt-14">
               <span aria-hidden="true" className="absolute left-1.5 right-0 top-[15px] h-px bg-[#C9D6CD]" />
+              {/* No CSS transition here: the line is set every scroll frame, and a transition restarted each frame
+                  never gets going, so the line stalls behind the dots. Scrolling itself is the animation. */}
               <span
                 aria-hidden="true"
-                className="absolute left-1.5 top-[14.5px] h-0.5 rounded-sm bg-brand-sageDark transition-[width] duration-150 ease-linear"
-                // Dots sit at the start of each of 5 columns with 32px gaps: the 5th dot is 80% + 25.6px along.
-                style={{ width: `calc((80% + 25.6px) * ${lineP.toFixed(4)})` }}
+                className="absolute left-1.5 top-[14.5px] h-0.5 w-[calc(80%+1.6rem)] origin-left rounded-sm bg-brand-sageDark will-change-transform"
+                // Dots sit at the start of each of 5 columns with 2rem gaps: the 5th dot is 80% + 1.6rem along.
+                style={{ transform: `scaleX(${lineP.toFixed(4)})` }}
               />
               <ol className="relative grid grid-cols-5 gap-8">
                 {firstVisitSteps.map((step, index) => {
