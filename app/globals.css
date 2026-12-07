@@ -180,6 +180,70 @@ html[data-vt="green"]::view-transition-new(fullscreen-content) {
   animation-delay: 220ms;
 }
 
+/* Services <-> care settings (AudienceSwitch.tsx). Going to care settings the appointment card has
+   already turned over; it drops off the bottom while the care page slides up over the services page
+   like a sheet. Coming back, the sheet slides down off the services page, whose card swings in on its
+   own entrance. The header pill is lifted out so it stays put instead of riding the sheet.
+   The UA's cross-fade blends (plus-lighter) are switched off: here the old and new screens overlap. */
+html[data-vt="care-in"] [data-svc-card] {
+  view-transition-name: svc-card;
+}
+
+html[data-vt="care-in"] [data-site-header],
+html[data-vt="care-out"] [data-site-header] {
+  view-transition-name: site-header;
+}
+
+html[data-vt="care-in"]::view-transition-old(root),
+html[data-vt="care-in"]::view-transition-new(root),
+html[data-vt="care-in"]::view-transition-old(svc-card),
+html[data-vt="care-out"]::view-transition-old(root),
+html[data-vt="care-out"]::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+html[data-vt="care-in"]::view-transition-old(root),
+html[data-vt="care-out"]::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-vt="care-in"]::view-transition-new(root) {
+  animation: audience-sheet-up 780ms cubic-bezier(0.2, 0.9, 0.25, 1.06) 380ms both;
+}
+
+html[data-vt="care-in"]::view-transition-old(svc-card) {
+  animation: audience-card-drop 560ms cubic-bezier(0.5, 0, 1, 0.6) both;
+}
+
+html[data-vt="care-out"]::view-transition-old(root) {
+  z-index: 2;
+  animation: audience-sheet-down 620ms cubic-bezier(0.5, 0, 0.75, 0.4) both;
+}
+
+@keyframes audience-sheet-up {
+  from {
+    transform: translateY(100%);
+    border-radius: 36px 36px 0 0;
+  }
+  to {
+    transform: none;
+    border-radius: 0;
+  }
+}
+
+@keyframes audience-sheet-down {
+  to {
+    transform: translateY(100%);
+    border-radius: 36px 36px 0 0;
+  }
+}
+
+@keyframes audience-card-drop {
+  to {
+    transform: translate(-24px, 100vh) rotate(-16deg);
+  }
+}
+
 /* Between the full-screen green pages (location chooser, review card) the green is
    the same on both sides, so only the content changes: the old content fades out
    quickly, then the new content fades in with a small rise. The green underneath (part

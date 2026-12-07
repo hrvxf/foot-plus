@@ -79,6 +79,37 @@ export function viewTransitionsSupported() {
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/**
+ * Start a page-change transition by hand, for a link that wants its own choreography instead of the
+ * cross-fade. `navigate` (usually router.push) is called once the browser has taken its picture of the
+ * old screen; starting it earlier can commit the new page before that picture, and then nothing is
+ * left waiting for it. `variant` is set on <html data-vt> for the length of the transition so
+ * globals.css can style it (the services / care settings switch uses "care-in" and "care-out").
+ * Where view transitions aren't available it just navigates.
+ */
+export function beginRouteTransition(variant: string, navigate: () => void) {
+  if (!viewTransitionsSupported()) {
+    navigate();
+    return false;
+  }
+  settle();
+  leavingFullscreen = isFullscreenPage();
+  document.documentElement.dataset.vt = variant;
+  const clear = () => {
+    delete document.documentElement.dataset.vt;
+  };
+  (document as ViewTransitionDocument)
+    .startViewTransition!(
+      () =>
+        new Promise<void>((resolve) => {
+          pending = { resolve, timer: window.setTimeout(settle, MAX_WAIT_MS) };
+          navigate();
+        }),
+    )
+    .finished.then(clear, clear);
+  return true;
+}
+
 export default function RouteViewTransition() {
   const pathname = usePathname();
 
@@ -101,6 +132,7 @@ export default function RouteViewTransition() {
       if (!(anchor instanceof HTMLAnchorElement)) return;
       if (anchor.target && anchor.target !== "_self") return;
       if (anchor.hasAttribute("download")) return;
+      if (anchor.hasAttribute("data-vt-manual")) return; // the link starts its own transition (beginRouteTransition)
 
       const url = new URL(anchor.href, location.href);
       if (url.origin !== location.origin) return;
