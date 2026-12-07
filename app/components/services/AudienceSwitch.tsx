@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { beginRouteTransition, viewTransitionsSupported } from "../RouteViewTransition";
+// The appointment card's handwriting face, so the care page can fetch it before the trip back.
+import "@fontsource/caveat/600.css";
 
 // Two-way switch between /services (families and individuals) and the care settings page,
 // /supported-living-foot-care. Each side is a real link, so both pages keep their own
@@ -12,8 +14,8 @@ import { beginRouteTransition, viewTransitionsSupported } from "../RouteViewTran
 //
 // Where view transitions work, the change is choreographed (globals.css):
 // - Wider screens ("care-in" / "care-out"): going to care settings, the appointment card turns over,
-//   drops away, and the care page slides up like a sheet; coming back, the sheet slides down and the
-//   card swings in again.
+//   drops away, and the care page slides up like a sheet; coming back, the sheet slides down to show
+//   the card already sitting face up (AppointmentCard "ready").
 // - Phones ("ink-in" / "ink-out"): the other page spills out of the button you tapped, like ink, and
 //   floods the screen. No wait for the card.
 // Elsewhere (no view transitions, or reduced motion) it's a plain link.
@@ -37,6 +39,28 @@ export default function AudienceSwitch() {
   const current = pathname === options[1].href ? 1 : 0;
   const [selected, setSelected] = useState<0 | 1>(current);
   const care = current === 1;
+
+  // Load the other page ahead of time, so the screen isn't held waiting for it mid-transition.
+  const other = options[current === 1 ? 0 : 1].href;
+  useEffect(() => {
+    router.prefetch(other);
+    if (current !== 1) return;
+    // On the care page, also fetch what the services page's card waits on (its logo, the handwriting
+    // and the paper texture), so the screen isn't held on the way back while they load.
+    const warm = () => {
+      for (const src of ["/images/footplus-generic-logo_MASTER_FINAL.svg", "/images/footplus-texture.png"]) {
+        const img = new Image();
+        img.src = src;
+      }
+      document.fonts?.load('600 1em "Caveat"').catch(() => undefined);
+    };
+    const idle = window.requestIdleCallback?.(warm, { timeout: 2000 });
+    const timer = idle === undefined ? window.setTimeout(warm, 1000) : undefined;
+    return () => {
+      if (idle !== undefined) window.cancelIdleCallback(idle);
+      if (timer !== undefined) window.clearTimeout(timer);
+    };
+  }, [router, other, current]);
 
   useEffect(
     () => () => {

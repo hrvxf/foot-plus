@@ -41,6 +41,11 @@ export default function AppointmentCard() {
   // Turned by the "For care settings" switch: the back's checklist shows at once instead of writing
   // itself in, because the card is about to drop off the page with it.
   const [quick, setQuick] = useState(false);
+  // Arrived from the care settings page by the switch: the card is already sitting face up and written
+  // out, so the page is ready under the transition instead of the card fading and writing itself in.
+  const [ready] = useState(
+    () => typeof document !== "undefined" && /^(ink|care)-out$/.test(document.documentElement.dataset.vt ?? ""),
+  );
   const [hover, setHover] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [drag, setDrag] = useState<number | null>(null);
@@ -185,7 +190,7 @@ export default function AppointmentCard() {
       : "Swipe or tap the card to turn it over.";
 
   return (
-    <div className={`w-full ${canTilt ? "" : "svc-card-glint"}`}>
+    <div className={`w-full ${canTilt ? "" : "svc-card-glint"} ${ready ? "svc-card-ready" : ""}`}>
       <div ref={wrap} data-svc-card className="svc-card-in relative mx-auto w-full max-w-[560px]">
         <span
           aria-hidden="true"
