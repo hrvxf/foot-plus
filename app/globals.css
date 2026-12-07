@@ -252,6 +252,13 @@ html[data-vt="ink-out"] [data-site-header] {
   view-transition-name: site-header;
 }
 
+/* The switch sits above the ink on its own layer, so it stays where it is with the thumb already
+   across, and just shifts from sage to slate (or back). */
+html[data-vt="ink-in"] [data-audience-switch],
+html[data-vt="ink-out"] [data-audience-switch] {
+  view-transition-name: audience-switch;
+}
+
 html[data-vt="ink-in"]::view-transition-old(root),
 html[data-vt="ink-in"]::view-transition-new(root),
 html[data-vt="ink-out"]::view-transition-old(root),
