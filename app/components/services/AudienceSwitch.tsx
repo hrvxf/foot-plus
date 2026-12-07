@@ -10,9 +10,13 @@ import { beginRouteTransition, viewTransitionsSupported } from "../RouteViewTran
 // URL, title and search listing. The thumb slides before the page changes, and
 // the colours follow each page's palette (sage for services, slate for care).
 //
-// Where view transitions work, the change is choreographed (see "care-in" / "care-out" in globals.css):
-// going to care settings, the appointment card turns over, drops away, and the care page slides up like
-// a sheet; coming back, the sheet slides down and the card swings in again. Elsewhere it's a plain link.
+// Where view transitions work, the change is choreographed (globals.css):
+// - Wider screens ("care-in" / "care-out"): going to care settings, the appointment card turns over,
+//   drops away, and the care page slides up like a sheet; coming back, the sheet slides down and the
+//   card swings in again.
+// - Phones ("ink-in" / "ink-out"): the other page spills out of the button you tapped, like ink, and
+//   floods the screen. No wait for the card.
+// Elsewhere (no view transitions, or reduced motion) it's a plain link.
 const options = [
   { href: "/foot-care-services", label: "For individuals" },
   { href: "/supported-living-foot-care", label: "For care settings" },
@@ -20,6 +24,8 @@ const options = [
 
 /** How long the appointment card gets to turn over before the page change starts. */
 const CARD_TURN_MS = 480;
+/** Below this width (Tailwind's md) the switch uses the ink spill instead of the card drop. */
+const PHONE_QUERY = "(max-width: 767px)";
 export const CARD_TURN_EVENT = "services-card-turn";
 
 export default function AudienceSwitch() {
@@ -44,6 +50,14 @@ export default function AudienceSwitch() {
     if (!viewTransitionsSupported()) return; // plain link
     event.preventDefault();
     if (leaving.current !== null) return; // already on its way
+    if (window.matchMedia(PHONE_QUERY).matches) {
+      const box = event.currentTarget.getBoundingClientRect();
+      beginRouteTransition(index === 1 ? "ink-in" : "ink-out", () => router.push(href), {
+        x: box.left + box.width / 2,
+        y: box.top + box.height / 2,
+      });
+      return;
+    }
     const go = () => {
       leaving.current = null;
       beginRouteTransition(index === 1 ? "care-in" : "care-out", () => router.push(href));
