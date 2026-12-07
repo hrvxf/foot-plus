@@ -6,6 +6,7 @@ import "@fontsource/caveat/600.css";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent, type MouseEvent } from "react";
 import { appointmentLines, everyVisitIncludes } from "../../lib/firstVisit";
 import { focusRing } from "../site/ui";
+import { CARD_TURN_EVENT } from "./AudienceSwitch";
 import { footMarkPaths, footMarkViewBox } from "./footMark";
 
 // Caveat (self-hosted) is for the handwritten entries only: it reads as a pen, not as brand type.
@@ -42,6 +43,22 @@ export default function AppointmentCard() {
   const [drag, setDrag] = useState<number | null>(null);
   const [canTilt, setCanTilt] = useState(false);
   const [reduce, setReduce] = useState(false);
+  const flippedNow = useRef(false);
+  useEffect(() => {
+    flippedNow.current = flipped;
+  }, [flipped]);
+
+  // The "For care settings" switch asks the card to turn over before the page change (AudienceSwitch).
+  useEffect(() => {
+    const turnOver = () => {
+      if (flippedNow.current) return;
+      setFlipped(true);
+      setTurns((value) => value + 1);
+      setTilt({ x: 0, y: 0 });
+    };
+    window.addEventListener(CARD_TURN_EVENT, turnOver);
+    return () => window.removeEventListener(CARD_TURN_EVENT, turnOver);
+  }, []);
 
   useEffect(() => {
     const el = wrap.current;
@@ -163,7 +180,7 @@ export default function AppointmentCard() {
 
   return (
     <div className={`w-full ${canTilt ? "" : "svc-card-glint"}`}>
-      <div ref={wrap} className="svc-card-in relative mx-auto w-full max-w-[560px]">
+      <div ref={wrap} data-svc-card className="svc-card-in relative mx-auto w-full max-w-[560px]">
         <span
           aria-hidden="true"
           className="svc-card-contact"

@@ -1,23 +1,58 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { beginRouteTransition, viewTransitionsSupported } from "../RouteViewTransition";
 
 // Two-way switch between /services (families and individuals) and the care settings page,
 // /supported-living-foot-care. Each side is a real link, so both pages keep their own
 // URL, title and search listing. The thumb slides before the page changes, and
 // the colours follow each page's palette (sage for services, slate for care).
+//
+// Where view transitions work, the change is choreographed (see "care-in" / "care-out" in globals.css):
+// going to care settings, the appointment card turns over, drops away, and the care page slides up like
+// a sheet; coming back, the sheet slides down and the card swings in again. Elsewhere it's a plain link.
 const options = [
   { href: "/foot-care-services", label: "For individuals" },
   { href: "/supported-living-foot-care", label: "For care settings" },
 ] as const;
 
+/** How long the appointment card gets to turn over before the page change starts. */
+const CARD_TURN_MS = 480;
+export const CARD_TURN_EVENT = "services-card-turn";
+
 export default function AudienceSwitch() {
   const pathname = usePathname();
+  const router = useRouter();
+  const leaving = useRef<number | null>(null);
   const current = pathname === options[1].href ? 1 : 0;
   const [selected, setSelected] = useState<0 | 1>(current);
   const care = current === 1;
+
+  useEffect(
+    () => () => {
+      if (leaving.current !== null) window.clearTimeout(leaving.current);
+    },
+    [],
+  );
+
+  const choose = (event: MouseEvent<HTMLAnchorElement>, index: 0 | 1, href: string) => {
+    setSelected(index);
+    if (index === current) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (!viewTransitionsSupported()) return; // plain link
+    event.preventDefault();
+    if (leaving.current !== null) return; // already on its way
+    const go = () => {
+      leaving.current = null;
+      beginRouteTransition(index === 1 ? "care-in" : "care-out", () => router.push(href));
+    };
+    if (index === 1 && document.querySelector("[data-svc-card]")) {
+      window.dispatchEvent(new Event(CARD_TURN_EVENT));
+      leaving.current = window.setTimeout(go, CARD_TURN_MS);
+    } else go();
+  };
 
   return (
     <nav aria-label="Who the services are for" className="mx-auto w-full max-w-[20rem] px-4 pt-4 md:pt-5">
@@ -37,7 +72,8 @@ export default function AudienceSwitch() {
               key={option.href}
               href={option.href}
               aria-current={index === current ? "page" : undefined}
-              onClick={() => setSelected(index as 0 | 1)}
+              data-vt-manual=""
+              onClick={(event) => choose(event, index as 0 | 1, option.href)}
               data-analytics-id={`audience-switch-${index === 1 ? "care" : "individuals"}`}
               className={`relative flex min-h-11 items-center justify-center rounded-full text-[0.8125rem] font-semibold transition-colors duration-300 focus-visible:outline-[3px] focus-visible:outline-offset-2 ${ring} ${
                 active ? "text-white" : idle
