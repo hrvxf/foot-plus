@@ -1151,10 +1151,10 @@ html[data-vt] .svc-card-face[aria-hidden="true"] {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-.svc-index-panel.is-active { animation: svc-index-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.svc-index-panel:not([hidden]) { animation: svc-index-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @media (prefers-reduced-motion: reduce) {
   .svc-index-word { transition: none; }
-  .svc-index-panel.is-active { animation: none; }
+  .svc-index-panel:not([hidden]) { animation: none; }
 }
 
 /* /foot-care-services "Time to do it properly." (PriceRings). Finished and still by default; JS arms the
