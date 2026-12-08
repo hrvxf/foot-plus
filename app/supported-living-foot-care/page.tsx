@@ -119,7 +119,7 @@ export default function SupportedLivingFootCarePage() {
       {/* Who it's for */}
       <section
         aria-labelledby="care-heading"
-        className="relative mx-3 mt-4 overflow-hidden rounded-[32px] bg-care-deep px-6 pb-12 pt-12 text-center text-white md:mx-auto md:mt-5 md:max-w-5xl md:pb-20 md:pt-20 lg:mx-0 lg:max-w-none lg:rounded-none lg:px-0 lg:pb-24 lg:pt-[88px] lg:text-left"
+        className="relative mt-4 overflow-hidden bg-care-deep px-6 pb-12 pt-12 text-center text-white md:mt-5 md:pb-20 md:pt-20 lg:px-0 lg:pb-24 lg:pt-[88px] lg:text-left"
       >
         {marks.map((mark) => (
           <span
@@ -161,7 +161,7 @@ export default function SupportedLivingFootCarePage() {
 
       {review ? (
         <figure className="mx-auto mt-14 max-w-xl px-3 md:mt-20 md:px-0 lg:mt-28 lg:max-w-[1000px]">
-          <div className="rounded-[30px] bg-white px-[22px] py-7 text-center shadow-[0_0_0_1px_var(--color-care-line)] lg:bg-transparent lg:p-0 lg:shadow-none">
+          <div className="border-y border-care-line py-8 text-center lg:border-0 lg:py-0">
             <p aria-label={`Rated ${review.rating} out of 5`} className="text-lg tracking-[0.15em] text-brand-gold">
               <span aria-hidden="true">{"★".repeat(review.rating)}</span>
             </p>
@@ -179,7 +179,7 @@ export default function SupportedLivingFootCarePage() {
       <section
         id="care-book"
         aria-labelledby="care-book-heading"
-        className="mx-3 mt-14 scroll-mt-24 rounded-[32px] bg-care-deep px-5 py-10 text-center text-white md:mx-auto md:mt-20 md:max-w-3xl md:px-10 md:py-14 lg:mt-28 lg:grid lg:max-w-[1200px] lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-16 lg:py-[72px] lg:text-left"
+        className="mt-14 scroll-mt-24 bg-care-deep px-5 py-10 text-center text-white md:mt-20 md:px-[max(2.5rem,calc((100%-48rem)/2+2.5rem))] md:py-14 lg:mt-28 lg:grid lg:grid-cols-2 lg:px-[max(4rem,calc((100%-1200px)/2+4rem))] lg:items-center lg:gap-16 lg:py-[72px] lg:text-left"
       >
         <div>
           <p className={`${eyebrow} text-care-soft`}>Your first step</p>

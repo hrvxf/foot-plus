@@ -97,23 +97,23 @@ export default function CareBookActions({ contacts, residentHref }: { contacts: 
 
   return (
     <div ref={box} data-armed={armed || undefined} className="care-book mx-auto mt-6 max-w-md lg:mx-0 lg:mt-0 lg:w-full lg:max-w-none">
-      <ul className="flex flex-col gap-2 text-left lg:gap-3">
+      <ul className="flex flex-col border-t border-white/20 text-left">
         {contacts.map((contact, index) => (
           <li key={contact.slug} className="care-book-item" style={{ "--i": index } as CSSProperties}>
             <Link
               href={contact.href}
               onClick={(event) => openSheet(event, contact.slug)}
               data-analytics-id={`care-book-${contact.slug}`}
-              className="care-book-card group flex min-h-[76px] items-center gap-3.5 rounded-[22px] bg-white py-3 pl-3 pr-4 text-care-ink focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="care-book-card group flex min-h-[76px] items-center gap-3.5 border-b border-white/20 py-3.5 pr-1 text-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span className="care-book-photo relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full bg-care-line">
                 <Image src={portraits[contact.slug]} alt="" fill sizes="52px" className="object-cover object-[center_15%]" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-heading text-lg font-semibold">{contact.area}</span>{" "}
-                <span className="text-sm text-care-muted">{contact.action}</span>
+                <span className="text-sm text-white/75">{contact.action}</span>
               </span>
-              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-care-deep text-white">
+              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-care-deep">
                 <svg className="care-book-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
