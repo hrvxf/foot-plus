@@ -7,7 +7,7 @@ import AudienceSwitch from "../components/services/AudienceSwitch";
 import FirstVisit from "../components/services/FirstVisit";
 import ServiceIndex from "../components/services/ServiceIndex";
 import PriceRings from "../components/services/PriceRings";
-import { portraits } from "../components/site/blocks";
+import { portraitBlurs, portraits } from "../components/site/blocks";
 import { focusRing } from "../components/site/ui";
 import { serviceLocations } from "../lib/locations";
 import { getRating } from "../lib/reviews";
@@ -190,6 +190,9 @@ function WhoVisits() {
                   src={portraits[location.slug]}
                   alt=""
                   fill
+                  loading="eager"
+                  placeholder="blur"
+                  blurDataURL={portraitBlurs[location.slug]}
                   sizes="(min-width: 1024px) 240px, 118px"
                   className="object-cover object-[center_15%] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
                 />
@@ -297,6 +300,8 @@ function ClosingRequest() {
           <Image
             key={location.slug}
             src={portraits[location.slug]}
+            placeholder="blur"
+            blurDataURL={portraitBlurs[location.slug]}
             alt=""
             width={144}
             height={144}

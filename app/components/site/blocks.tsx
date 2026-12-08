@@ -212,6 +212,12 @@ export const portraits: Record<ServiceLocation["slug"], string> = {
   southampton: "/images/katie-preston.webp",
 };
 
+/** Tiny blurred copies of the portraits, shown while the real photo loads (placeholder="blur"). */
+export const portraitBlurs: Record<ServiceLocation["slug"], string> = {
+  bristol: "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABMAPtFUo0uoJKMhsAgBABoJZwC7AYvW1Nz17woeYQZfctqIAP72Dm/UlhD9ZykakLsU1sqX82FbKmVgFKelZ4OnQ9auK8mvlygKVU77ucABVa89PVkVuyhS0GvLc9OMGl2I2rxIqz1TJ8xKaR8xskgQlvIoSZlqWhgAAAA=",
+  southampton: "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoQABUAPtFUo0uoJKMhsAgBABoJQBOmUGSPiTRzlhcXjDZ+/6SJgAD+9hKwkCtXYgTfRJGDr8j79GKzw7JNek+CVx9fLRM9bERVsCsuCaDDBt71Zc0hTxtXoHuK/+8ZtsvDGa5sbsYX3S/GdHd9XgfcJd/Xk4hC2ytPGdNIPklVKEyBUbgktmiuh4KWPIB3NgAAAA==",
+};
+
 /** One location: portrait, practitioner, coverage, availability and its links. */
 export function LocationSummary({
   location,
@@ -241,6 +247,8 @@ export function LocationSummary({
     >
       <Image
         src={portraits[location.slug]}
+        placeholder="blur"
+        blurDataURL={portraitBlurs[location.slug]}
         alt=""
         width={176}
         height={208}

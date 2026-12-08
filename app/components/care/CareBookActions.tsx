@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent as ReactMouseEvent } from "react";
 
-import { portraits } from "../site/blocks";
+import { portraitBlurs, portraits } from "../site/blocks";
 import type { CareLocation } from "./CareEnquiryForm";
 
 // Only fetched when a card is opened.
@@ -107,7 +107,7 @@ export default function CareBookActions({ contacts, residentHref }: { contacts: 
               className="care-book-card group flex min-h-[76px] items-center gap-3.5 border-b border-white/20 py-3.5 pr-1 text-white focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <span className="care-book-photo relative h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full bg-care-line">
-                <Image src={portraits[contact.slug]} alt="" fill sizes="52px" className="object-cover object-[center_15%]" />
+                <Image src={portraits[contact.slug]} placeholder="blur" blurDataURL={portraitBlurs[contact.slug]} alt="" fill sizes="52px" className="object-cover object-[center_15%]" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-heading text-lg font-semibold">{contact.area}</span>{" "}
