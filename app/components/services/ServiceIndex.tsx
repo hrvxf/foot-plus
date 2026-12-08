@@ -92,19 +92,16 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
             hidden={index !== active}
             className="svc-index-panel scroll-mt-28 grid gap-2.5 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto] lg:gap-10"
           >
-            <div className="flex items-start gap-3 lg:block">
-              <h3 className="font-heading text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-brand-charcoal lg:text-2xl lg:leading-snug">{service.title}</h3>
-              <StripNav className="ml-auto flex shrink-0 lg:hidden" index={index} count={count} services={services} select={select} />
-            </div>
+            <h3 className="font-heading text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-brand-charcoal lg:text-2xl lg:leading-snug">{service.title}</h3>
             <p className="text-base leading-[1.45] text-brand-charcoal lg:text-lg lg:leading-[1.5]">{service.summary}</p>
-            <div className="mt-2 flex lg:mt-0 lg:flex-col lg:items-start lg:gap-[18px]">
+            <div className="hidden lg:flex lg:flex-col lg:items-start lg:gap-[18px]">
               <Link
                 href={service.link?.href ?? "/book"}
                 className={`inline-flex min-h-12 items-center gap-2 whitespace-nowrap rounded-full bg-brand-sageDark px-[22px] text-[0.9375rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep ${focusRing}`}
               >
                 {service.link?.label ?? "Request a visit"} <span aria-hidden="true">→</span>
               </Link>
-              <StripNav className="hidden lg:flex" index={index} count={count} services={services} select={select} />
+              <StripNav className="flex" index={index} count={count} services={services} select={select} />
             </div>
           </div>
         ))}
@@ -114,8 +111,8 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
   );
 }
 
-/** Previous / next. On phones they sit beside the title, so they never move with the width of the link
- * button; from lg they sit under the link. */
+/** Previous / next, under the link from lg. Phones show neither: the word wall is the picker and the
+ * sticky bar carries "Request a visit". */
 function StripNav({
   className,
   index,
