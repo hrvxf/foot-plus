@@ -174,7 +174,7 @@ function WhoVisits() {
         </h2>
         <p className="text-[0.9375rem] text-brand-muted">Qualified &middot; Insured &middot; DBS-checked</p>
       </div>
-      <div className="mt-6 grid gap-3 lg:mt-11 lg:grid-cols-2 lg:gap-5">
+      <div className="-mx-[22px] mt-6 border-t-[1.5px] border-brand-charcoal lg:mx-0 lg:mt-11 lg:grid lg:grid-cols-2 lg:gap-x-10">
         {areas.map(({ location, href }) => {
           const practitioner = location.practitioner;
           if (!practitioner) return null;
@@ -183,18 +183,18 @@ function WhoVisits() {
               key={location.slug}
               href={href}
               aria-label={`${practitioner.name}, ${location.displayName}. ${location.availability}.`}
-              className={`svc-who-card group grid grid-cols-[112px_minmax(0,1fr)] overflow-hidden rounded-[22px] bg-white shadow-[0_0_0_1px_var(--color-brand-line)] transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_0_1.5px_var(--color-brand-sage)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:rounded-[28px] ${focusRing}`}
+              className={`group grid grid-cols-[118px_minmax(0,1fr)] overflow-hidden border-b border-brand-line lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${focusRing}`}
             >
-              <span className="relative block min-h-[132px] bg-brand-wash lg:min-h-[260px]">
+              <span className="relative block min-h-[128px] bg-brand-wash lg:min-h-[260px]">
                 <Image
                   src={portraits[location.slug]}
                   alt=""
                   fill
-                  sizes="(min-width: 1024px) 240px, 112px"
+                  sizes="(min-width: 1024px) 240px, 118px"
                   className="object-cover object-[center_15%] transition-transform duration-[600ms] ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.04] motion-reduce:transition-none"
                 />
               </span>
-              <span className="flex flex-col p-4 lg:px-7 lg:pb-6 lg:pt-7">
+              <span className="flex flex-col py-4 pl-4 pr-[22px] lg:px-7 lg:pb-6 lg:pt-7">
                 <span className="text-xs font-semibold uppercase tracking-[0.22em] text-brand-sageDark">{location.name}</span>
                 <span className="mt-1.5 font-heading text-[1.375rem] font-semibold leading-[1.1] tracking-[-0.02em] text-brand-charcoal lg:mt-2 lg:text-[1.875rem]">
                   {practitioner.name}
@@ -204,7 +204,7 @@ function WhoVisits() {
                 <span className="flex justify-end">
                   <span
                     aria-hidden="true"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-wash text-brand-sageDeep transition-colors group-hover:bg-brand-sageDark group-hover:text-white"
+                    className="text-xl text-brand-sageDeep transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none lg:text-2xl"
                   >
                     →
                   </span>
@@ -265,15 +265,15 @@ function GoodToKnow() {
           {/* A safety notice: kept in full, with its own amber marker so it doesn't read like the rest. */}
           <aside
             aria-labelledby="gp-heading"
-            className="rounded-[22px] bg-white px-5 pb-1.5 pt-5 shadow-[0_0_0_1px_var(--color-brand-line)] lg:rounded-[26px] lg:px-[30px] lg:pb-3.5 lg:pt-[26px]"
+            className="lg:pt-5"
           >
             <h3 id="gp-heading" className="flex items-center gap-2.5 font-heading text-[1.0625rem] font-semibold text-brand-charcoal">
               <span className="h-2.5 w-2.5 rounded-full bg-[#B08A3E]" aria-hidden="true" />
               Call your GP or 111 first for
             </h3>
-            <ul className="mt-3">
+            <ul className="mt-3 border-b border-brand-line">
               {referOnSigns.map((sign) => (
-                <li key={sign} className="border-t border-brand-line py-2.5 text-sm leading-[1.45] text-brand-muted lg:py-3 lg:text-[0.9375rem]">
+                <li key={sign} className="border-t border-brand-line py-3 text-[0.9375rem] leading-[1.45] text-brand-muted lg:py-3.5">
                   {sign}
                 </li>
               ))}

@@ -162,7 +162,7 @@ export default function HowWeWork({ id }: { id: string }) {
           >
             +
           </span>
-          <div className="relative overflow-hidden rounded-t-[40px] bg-care-deep px-[22px] pb-12 pt-12 text-white lg:min-h-[46rem] lg:rounded-t-none lg:rounded-tl-[48px] lg:px-0 lg:pb-0 lg:pl-16 lg:pt-14">
+          <div className="relative overflow-hidden bg-care-deep px-[22px] pb-12 pt-12 text-white lg:min-h-[46rem] lg:px-0 lg:pb-0 lg:pl-16 lg:pt-14">
             <div className="mx-auto max-w-xl lg:mx-0 lg:max-w-[17rem]">
               <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-care-soft">Our part</p>
               <ul className="mt-6 flex flex-col gap-4 lg:mt-7 lg:gap-[1.375rem]">

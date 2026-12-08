@@ -113,7 +113,7 @@ export default function SharedExperience({
       ref={box}
       id={id}
       aria-labelledby={`${id}-heading`}
-      className={`mx-3 mt-14 rounded-[32px] bg-care-mist px-6 py-10 text-center md:mx-auto md:mt-20 md:max-w-3xl md:py-14 ${className}`}
+      className={`mt-14 bg-care-mist px-6 py-10 text-center md:mt-20 md:px-[max(1.5rem,calc((100%-48rem)/2+1.5rem))] md:py-14 ${className}`}
     >
       <h2 id={`${id}-heading`} className="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] text-care-deep">
         Our experience

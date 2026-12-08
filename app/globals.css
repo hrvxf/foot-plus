@@ -965,18 +965,18 @@ html:has([data-care-page]) body {
 .care-sheet[open] { animation: care-sheet-up 320ms cubic-bezier(.2, .8, .2, 1); }
 @keyframes care-sheet-up { from { transform: translateY(32px); opacity: .4; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .care-sheet[open] { animation: none; } }
-.care-book-card { transition: transform 250ms ease, box-shadow 250ms ease; }
+.care-book-card { transition: background-color 250ms ease; }
 .care-book-photo { transition: box-shadow 250ms ease; }
 .care-book-arrow { transition: transform 250ms ease; }
 @media (hover: hover) {
-  .care-book-card:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -18px rgb(0 0 0 / 0.45); }
+  .care-book-card:hover { background-color: rgb(255 255 255 / 0.06); }
   .care-book-card:hover .care-book-photo { box-shadow: 0 0 0 3px var(--color-care-soft); }
   .care-book-card:hover .care-book-arrow { transform: translateX(3px); }
 }
-.care-book-card:active { transform: scale(0.98); }
+.care-book-card:active { background-color: rgb(255 255 255 / 0.06); }
 @keyframes care-book-glow {
-  0% { box-shadow: 0 0 0 0 rgb(169 203 224 / 0.7); }
-  100% { box-shadow: 0 0 0 16px rgb(169 203 224 / 0); }
+  0% { background-color: rgb(169 203 224 / 0.22); }
+  100% { background-color: rgb(169 203 224 / 0); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .care-book[data-armed] .care-book-item { opacity: 0; transform: translateY(16px); transition: opacity 500ms ease calc(var(--i, 0) * 130ms), transform 600ms cubic-bezier(.2,.8,.2,1) calc(var(--i, 0) * 130ms); }
@@ -985,7 +985,6 @@ html:has([data-care-page]) body {
 }
 @media (prefers-reduced-motion: reduce) {
   .care-book-card, .care-book-photo, .care-book-arrow { transition: none; }
-  .care-book-card:hover, .care-book-card:active { transform: none; }
 }
 
 /* Care settings "How a visit works" (HowWeWork.tsx). Hidden states apply only once JavaScript arms the
