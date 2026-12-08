@@ -56,9 +56,6 @@ export default function PriceRings() {
             <br />
             <span className="text-brand-sage">properly.</span>
           </h2>
-          <p className="mt-4 text-pretty text-[1.0625rem] leading-[1.55] text-brand-muted lg:mt-5 lg:text-lg">
-            One price covers your nails and any suitable skin care.
-          </p>
           <Link href="/prices" className="mt-4 hidden min-h-11 items-center gap-1.5 rounded-lg font-semibold text-brand-sageDeep lg:inline-flex">
             See prices <span aria-hidden="true">→</span>
           </Link>

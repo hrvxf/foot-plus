@@ -9,8 +9,9 @@ import { focusRing } from "../site/ui";
  * /foot-care-services "What we help with" (Dec 2026, canvas option B "The index").
  * Every condition is one word in a large line of type, joined by "+": nails in charcoal, skin in sage.
  * The words are tabs; the strip below is the selected one's tabpanel: its name, one line, a link.
- * Every panel is in the server HTML (the others carry `hidden`), so all ten are readable without JS
- * tools and by search engines. Panel ids are the service ids, so /foot-care-services#corns still works.
+ * Every panel is in the server HTML, stacked in one grid cell with the others invisible and inert, so
+ * the strip is always as tall as the longest panel and the section below never moves when the
+ * selection changes. All ten stay readable by search engines. Panel ids are the service ids, so /foot-care-services#corns still works.
  */
 export default function ServiceIndex({ services }: { services: ServiceDetail[] }) {
   const [active, setActive] = useState(0);
@@ -82,15 +83,16 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
         ))}
       </div>
 
-      <div className="mt-7 border-t-[1.5px] border-brand-charcoal pt-5 lg:mt-14 lg:pt-8">
+      <div className="mt-7 grid border-t-[1.5px] border-brand-charcoal pt-5 lg:mt-14 lg:pt-8">
         {services.map((service, index) => (
           <div
             key={service.id}
             id={service.id}
             role="tabpanel"
             aria-labelledby={`${service.id}-tab`}
-            hidden={index !== active}
-            className="svc-index-panel scroll-mt-28 grid gap-2.5 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto] lg:gap-10"
+            aria-hidden={index !== active}
+            inert={index !== active}
+            className={`svc-index-panel ${index === active ? "is-active" : "invisible"} scroll-mt-28 [grid-area:1/1] grid gap-2.5 lg:grid-cols-[minmax(0,4fr)_minmax(0,6fr)_auto] lg:gap-10 content-start`}
           >
             <h3 className="font-heading text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-brand-charcoal lg:text-2xl lg:leading-snug">{service.title}</h3>
             <p className="text-base leading-[1.45] text-brand-charcoal lg:text-lg lg:leading-[1.5]">{service.summary}</p>
