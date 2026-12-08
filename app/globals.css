@@ -367,6 +367,21 @@ html[data-footer-landed] [data-mobile-actions] {
   opacity: 0;
   transform: translateY(100%);
 }
+/* Phones: the sticky bar settles into the page's own copy of its row (MobileActions / MobileBarDock). The swap is
+   instant so the two never show at once; only the bar's fade behind it eases out. */
+html[data-bar-armed]:not([data-bar-docked]) [data-bar-dock] {
+  visibility: hidden;
+}
+html[data-bar-docked] [data-mobile-actions] {
+  opacity: 0;
+  visibility: hidden;
+  transition-property: opacity, visibility;
+  transition-duration: 250ms, 0s;
+  transition-delay: 0s, 250ms;
+}
+html[data-bar-docked] [data-mobile-actions] > * {
+  visibility: hidden;
+}
 html[data-footer-landed] [data-site-header],
 html[data-footer-landed] [data-mobile-actions] {
   visibility: hidden;

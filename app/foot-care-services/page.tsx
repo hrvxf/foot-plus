@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import MobileActions from "../components/site/MobileActions";
+import MobileActions, { MobileBarDock } from "../components/site/MobileActions";
 import AppointmentCard from "../components/services/AppointmentCard";
 import AudienceSwitch from "../components/services/AudienceSwitch";
 import FirstVisit from "../components/services/FirstVisit";
@@ -315,10 +315,12 @@ function ClosingRequest() {
       <p className="mx-auto mt-4 max-w-[460px] text-[1.0625rem] leading-[1.55] text-brand-muted lg:mt-[18px] lg:text-lg">
         Adam or Katie will usually reply within 24 hours, with a day that suits.
       </p>
-      <p className="mt-7">
+      {/* Phones: the sticky Request / Call bar settles into this row (MobileActions). */}
+      <MobileBarDock analyticsId="services" className="-mx-2 mt-7" />
+      <p className="mt-7 hidden md:block">
         <Link
           href="/book"
-          className={`inline-flex min-h-14 w-full items-center justify-center rounded-full bg-brand-sageDark px-[30px] text-[1.0625rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep sm:w-auto ${focusRing}`}
+          className={`inline-flex min-h-14 items-center justify-center rounded-full bg-brand-sageDark px-[30px] text-[1.0625rem] font-semibold text-white transition-colors hover:bg-brand-sageDeep ${focusRing}`}
         >
           Request a visit
         </Link>
