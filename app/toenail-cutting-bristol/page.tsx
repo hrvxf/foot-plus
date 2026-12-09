@@ -124,7 +124,6 @@ export default function ToenailCuttingPage() {
       <PreferredImage path="/toenail-cutting-bristol" image={searchImages.bristol} />
       <NailCuttingPage
         location={serviceLocations.bristol}
-        intro="Adam James visits you at home to cut, file and thin difficult toenails."
         coverage="Central, north, south and east Bristol, including Clifton, Redland, Bishopston, Henleaze, Bedminster, Southville and Easton. Nearby towns by request."
         aboutHref="/locations/bristol#adam-james"
         areasHref="/locations/bristol/areas-we-cover"

@@ -41,8 +41,8 @@ const guides = [
 
 export type NailCuttingPageProps = {
   location: ServiceLocation;
-  /** One line under the heading. */
-  intro: string;
+  /** Optional line under the heading. */
+  intro?: string;
   /** Areas covered, shown beside the postcode checker. */
   coverage: string;
   /** Optional page listing every area covered, linked from the coverage line. */
@@ -95,7 +95,7 @@ export default function NailCuttingPage({
           <br />
           <span className="text-brand-sage">in your own home.</span>
         </h1>
-        <p className="mx-auto mt-3 max-w-[36ch] text-[1.0625rem] leading-[1.55] text-brand-muted md:text-lg lg:mx-0 lg:mt-5 lg:text-[1.1875rem]">{intro}</p>
+        {intro ? <p className="mx-auto mt-3 max-w-[36ch] text-[1.0625rem] leading-[1.55] text-brand-muted md:text-lg lg:mx-0 lg:mt-5 lg:text-[1.1875rem]">{intro}</p> : null}
         <div className="mx-auto mt-6 max-w-sm lg:mx-0 lg:mt-8 lg:flex lg:max-w-none lg:items-start lg:gap-5" data-hero-actions>
           <Link
             href={bookingHref}
