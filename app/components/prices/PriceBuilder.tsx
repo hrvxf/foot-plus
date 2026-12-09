@@ -9,8 +9,7 @@ import { focusRing } from "../site/ui";
 import { serviceLocations } from "../../lib/locations";
 import { checkServiceArea } from "../../lib/postcodes";
 import {
-  estimateTravel,
-  lookupPostcode,
+  fetchTravelEstimate,
   travelBandFor,
   travelBands,
 } from "../../lib/travel";
@@ -201,9 +200,8 @@ function ReceiptPostcode({ onDistance }: { onDistance: (miles: number) => void }
     const controller = new AbortController();
     lookup.current = controller;
     setCheck({ state: "checking", postcode: area.postcode });
-    const point = await lookupPostcode(area.postcode, controller.signal);
+    const estimate = await fetchTravelEstimate(area.postcode, area.status, controller.signal);
     if (controller.signal.aborted) return;
-    const estimate = point ? estimateTravel(point.lat, point.lng, area.status) : null;
     trackAdviceEvent("prices_postcode_check", { ...params, travel_band: estimate?.band ?? "unknown" });
 
     const location = serviceLocations[area.status];

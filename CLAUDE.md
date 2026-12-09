@@ -7,8 +7,8 @@ Layer 0 of this repo's ICM (Interpretable Context Methodology) map: read this fi
 The site at https://foot-plus.co.uk for Foot+, home-visit foot care (toenail cutting and routine foot care). Next.js 16 App Router, TypeScript, Tailwind 4, hosted on Vercel. `main` deploys to production; every pushed branch gets a Vercel preview.
 
 Two locations share the brand:
-- **Bristol**: Adam James (owner). Base BS2 0QF.
-- **Southampton**: Katie Preston, her own independent practice under the Foot+ name. Base SO16 5LF.
+- **Bristol**: Adam James (owner). Base area BS2.
+- **Southampton**: Katie Preston, her own independent practice under the Foot+ name. Base area SO16.
 
 Shared pages (home, services, prices, advice) serve both and must not name one location. Location pages, `-bristol` and `-southampton` pages belong to one.
 
@@ -19,7 +19,7 @@ Shared pages (home, services, prices, advice) serve both and must not name one l
 - **SEO and Google rankings are the top priority.** Keep one page per search intent; don't add near-duplicate pages.
 - **Copy:** short, warm, plain, British spelling, no em dashes. No repetition between sections.
 - **Design:** premium, understated, editorial. Mobile first; each section fits one phone screen. No generic healthcare templates, tile grids or stock photos. Brand colours and fonts: `docs/04-brand-and-promo/brand-guide.md`.
-- **Privacy:** patient data stays in Splose. Analytics only after cookie consent. Never publish Adam's home address.
+- **Privacy:** patient data stays in Splose. Analytics only after cookie consent. Never publish Adam's or Katie's home address, full base postcode or base coordinates, in the site or in this repo. Base coordinates live only in Vercel env vars `TRAVEL_BASE_BRISTOL` / `TRAVEL_BASE_SOUTHAMPTON` ("lat,lng"), read by `app/lib/travel-geo.ts` (server only) via `/api/travel`.
 - **Adam reviews before anything goes live:** branch → PR → Vercel preview → he merges. Never push to `main`.
 
 ## Map

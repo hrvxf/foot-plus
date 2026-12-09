@@ -11,7 +11,8 @@ Content comes from these files, never typed straight into a page. Change the fac
 | `site.ts` | `SITE_URL`, schema IDs, social images, phones and emails per location, `prices`, `phoneForPath` / `emailForPath` |
 | `locations.ts` | Bristol and Southampton: practitioner, credentials, bio, intro, availability, coverage line, status |
 | `postcodes.ts` | Postcode validation and which location covers a postcode |
-| `travel.ts` | Travel bases (BS2 0QF, SO16 5LF) and fee bands by driving distance |
+| `travel.ts` | Travel fee bands and public base labels (BS2, SO16). Client-safe |
+| `travel-geo.ts` | Server-only distance maths; base coordinates come from env vars, served via `/api/travel` |
 | `services.ts` | Services, appointment types, who we help, refer-on signs |
 | `treatments.ts` | Content for the shared treatment pages (corn, hard skin and callus, cracked heels) |
 | `reviews.ts` | Google reviews per location. Text added by hand; rating and count synced daily. Build fails on protected titles |

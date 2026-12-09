@@ -5,10 +5,8 @@ import AreaDeck, { type AreaGroup } from "../../../components/areas/AreaDeck";
 import { bristolContactActions, ContactGlyph } from "../../../components/site/ContactIcons";
 import { focusRing, texturedGreen } from "../../../components/site/ui";
 import PreferredImage from "../../../components/site/PreferredImage";
-import {
-  estimateTravel,
-  travelSummary,
-} from "../../../lib/travel";
+import { travelSummary } from "../../../lib/travel";
+import { estimateTravel } from "../../../lib/travel-geo";
 import {
   BRISTOL_BUSINESS_ID,
   phoneDisplay,
@@ -93,10 +91,12 @@ const placeList: Place[] = [
   { name: "Yate", direction: "East", lat: 51.54, lng: -2.411 },
 ];
 
-const places = placeList.map((place) => ({
-  ...place,
-  ...estimateTravel(place.lat, place.lng),
-}));
+const places = placeList.map((place) => {
+  const estimate = estimateTravel(place.lat, place.lng);
+  // Fail the build rather than group every area wrongly when the env var is missing.
+  if (!estimate) throw new Error("TRAVEL_BASE_BRISTOL is not set");
+  return { ...place, ...estimate };
+});
 
 const directionOrder: Direction[] = ["Central", "North", "East", "South", "West"];
 
