@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 
 import { homeServices } from "../../lib/home";
 import { serviceDetails } from "../../lib/services";
+import TownNailLinks from "../site/TownNailLinks";
 import { focusRing, texturedGreen } from "../site/ui";
 
 /** The services-page summary for each home treatment, matched by its `#id` link. */
@@ -108,9 +109,10 @@ export default function TreatmentSpotlight() {
               );
             })}
           </ul>
+          <TownNailLinks className="mt-5 flex-col sm:flex-row" />
           <Link
             href="/foot-care-services"
-            className={`mt-6 inline-flex min-h-11 items-center text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-brand-sageDark lg:hidden ${focusRing}`}
+            className={`mt-2 inline-flex min-h-11 items-center text-[0.8125rem] font-semibold uppercase tracking-[0.16em] text-brand-sageDark lg:hidden ${focusRing}`}
           >
             All in one home visit →
           </Link>

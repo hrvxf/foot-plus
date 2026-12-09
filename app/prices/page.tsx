@@ -5,6 +5,7 @@ import PostcodeChecker from "../components/home/PostcodeChecker";
 import PriceBuilder, { PriceBuilderIncluded, PriceBuilderReceipt } from "../components/prices/PriceBuilder";
 import PriceTickets from "../components/prices/PriceTickets";
 import TravelSlider from "../components/prices/TravelSlider";
+import TownNailLinks from "../components/site/TownNailLinks";
 import { focusRing, texturedGreen } from "../components/site/ui";
 import { homeSteps } from "../lib/home";
 import { appointmentTypes } from "../lib/services";
@@ -116,11 +117,12 @@ export default function PricesPage() {
       </section>
 
       {/* From lg this link sits under what's included, in the price builder. */}
-      <p className="mx-auto max-w-xl px-[18px] pb-14 pt-6 text-center md:pb-[4.5rem] lg:hidden">
+      <p className="mx-auto max-w-xl px-[18px] pt-6 text-center lg:hidden">
         <Link href="/foot-care-services" className={arrowLink}>
           What each treatment involves <span aria-hidden="true">→</span>
         </Link>
       </p>
+      <TownNailLinks className="flex-col items-center px-[18px] pb-14 sm:flex-row sm:justify-center md:pb-[4.5rem] lg:-mt-14 lg:pb-24" />
     </div>
   );
 }

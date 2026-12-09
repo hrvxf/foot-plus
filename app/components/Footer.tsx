@@ -8,6 +8,7 @@ import { Phone } from "lucide-react";
 import AnimatedFootPlusLogo from "./AnimatedFootPlusLogo";
 import CookieSettingsButton from "./CookieSettingsButton";
 import CallButton from "./site/CallButton";
+import TownNailLinks from "./site/TownNailLinks";
 import LgbtqFriendly from "./site/LgbtqFriendly";
 import { facebookUrl, phoneLocationForPath } from "../lib/site";
 import { focusRing } from "./site/ui";
@@ -296,7 +297,12 @@ export default function Footer() {
 /** The small print row: Facebook, the Pride flag, copyright, Privacy, Terms, Cookies. Light, for green backgrounds. */
 export function SmallPrint({ className = "" }: { className?: string }) {
   return (
-    <div className={`mx-auto flex max-w-[75rem] items-center justify-between gap-4 px-1 text-[0.78125rem] text-brand-line md:px-6 ${className}`}>
+    <div className={className}>
+    <TownNailLinks
+      className="justify-center text-[0.8125rem] md:px-6"
+      linkClassName="min-h-9 text-brand-offwhite hover:text-white"
+    />
+    <div className="mx-auto flex max-w-[75rem] items-center justify-between gap-4 px-1 text-[0.78125rem] text-brand-line md:px-6">
       <div className="flex items-center gap-2">
         <a
           href={facebookUrl}
@@ -328,6 +334,7 @@ export function SmallPrint({ className = "" }: { className?: string }) {
           </li>
         </ul>
       </nav>
+    </div>
     </div>
   );
 }

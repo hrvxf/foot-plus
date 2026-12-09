@@ -127,7 +127,14 @@ export default function TreatmentsMarquee({ id, place }: { id: string; place: st
               </div>
             ))}
           </dl>
-          <Link href="/foot-care-services" className={`mt-1 inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-brand-sageDeep ${focusRing}`}>
+          <Link
+            href={`/toenail-cutting-${place.toLowerCase()}`}
+            className={`mt-1 flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-brand-sageDeep ${focusRing}`}
+          >
+            Toenail cutting in {place}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+          <Link href="/foot-care-services" className={`inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-brand-sageDeep ${focusRing}`}>
             All treatments
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>

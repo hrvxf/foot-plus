@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Fragment, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import type { ServiceDetail } from "../../lib/services";
+import TownNailLinks from "../site/TownNailLinks";
 import { focusRing } from "../site/ui";
 
 /**
@@ -109,6 +110,7 @@ export default function ServiceIndex({ services }: { services: ServiceDetail[] }
         ))}
       </div>
 
+      <TownNailLinks className="mt-5 flex-col sm:flex-row lg:mt-8" />
     </section>
   );
 }
