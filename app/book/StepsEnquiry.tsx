@@ -10,7 +10,7 @@ import { homeServices } from "../lib/home";
 import { serviceLocations } from "../lib/locations";
 import { checkServiceArea, normalisePostcode, type EnquiryLocation } from "../lib/postcodes";
 import { prices } from "../lib/site";
-import { estimateTravel, lookupPostcode, type TravelEstimate } from "../lib/travel";
+import { fetchTravelEstimate, type TravelEstimate } from "../lib/travel";
 import { trackAdviceEvent } from "../components/advice/AdviceTracker";
 import RatingBadge from "../components/reviews/RatingBadge";
 import { portraits } from "../components/site/blocks";
@@ -134,9 +134,8 @@ export default function StepsEnquiry({ onSubmitted }: { onSubmitted?: () => void
   async function lookupTravel(code: string, base: Slug) {
     const controller = new AbortController();
     lookup.current = controller;
-    const point = await lookupPostcode(code, controller.signal);
+    const estimate = await fetchTravelEstimate(code, base, controller.signal);
     if (controller.signal.aborted) return;
-    const estimate = point ? estimateTravel(point.lat, point.lng, base) : null;
     setTravel(estimate);
     trackAdviceEvent("enquiry_postcode_check", {
       service_location: base,

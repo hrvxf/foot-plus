@@ -8,7 +8,7 @@ import { ArrowRight, Check, Info, X } from "lucide-react";
 import { serviceLocations } from "../../lib/locations";
 import { checkServiceArea, type ServiceAreaCheck } from "../../lib/postcodes";
 import { emailForPath, phoneForPath } from "../../lib/site";
-import { estimateTravel, lookupPostcode, type TravelEstimate } from "../../lib/travel";
+import { fetchTravelEstimate, type TravelEstimate } from "../../lib/travel";
 import { trackAdviceEvent } from "../advice/AdviceTracker";
 import { texturedGreen } from "../site/ui";
 
@@ -185,9 +185,8 @@ export default function PostcodeChecker({
     const controller = new AbortController();
     lookup.current = controller;
     setTravel("loading");
-    const point = await lookupPostcode(check.postcode, controller.signal);
+    const estimate = await fetchTravelEstimate(check.postcode, check.status, controller.signal);
     if (controller.signal.aborted) return;
-    const estimate = point ? estimateTravel(point.lat, point.lng, check.status) : null;
     setTravel(estimate);
     trackAdviceEvent(`${source}_postcode_check`, {
       ...eventParams,
