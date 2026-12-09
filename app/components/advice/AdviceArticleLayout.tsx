@@ -66,7 +66,7 @@ function SectionLinks({ links, slug }: { links: AdviceLink[]; slug: string }) {
     <div className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-1 lg:justify-start">
       {shown.map((link) => (
         <AdviceTrackedLink
-          key={link.href + link.label}
+          key={`${link.kind ?? "service"}-${link.label}`}
           href={link.href}
           eventName={link.kind === "article" ? "advice_related_article_click" : "advice_service_link_click"}
           params={{ article_slug: slug, cta_type: link.kind || "service", position: "inline" }}

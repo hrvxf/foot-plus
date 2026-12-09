@@ -14,10 +14,8 @@ export const metadata = {
   manifest: "/site.webmanifest",
   applicationName: "Foot+",
 
-  // Canonical (site-wide default)
-  alternates: {
-    canonical: `${SITE_URL}/`,
-  },
+  // No site-wide canonical: every indexable page sets its own. A default here
+  // would point 404s and any page that forgot one at the homepage.
 
   title: {
     default: "Foot+",
