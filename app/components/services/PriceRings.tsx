@@ -19,7 +19,8 @@ const rings = [
   { type: appointmentTypes[1], label: "Every visit after", note: "Suggested every 6 to 8 weeks", colour: "var(--color-brand-sageLight)", delay: 1 },
 ];
 
-export default function PriceRings() {
+/** `note`: an optional line under the heading (the Bristol nail cutting page). */
+export default function PriceRings({ note }: { note?: string } = {}) {
   const ref = useRef<HTMLElement>(null);
   const [state, setState] = useState<"still" | "armed" | "go">("still");
 
@@ -56,6 +57,7 @@ export default function PriceRings() {
             <br />
             <span className="text-brand-sage">properly.</span>
           </h2>
+          {note && <p className="mt-4 max-w-[38ch] text-[1.0625rem] leading-[1.55] text-brand-muted lg:mt-5 lg:text-lg">{note}</p>}
           <Link href="/prices" className="mt-4 hidden min-h-11 items-center gap-1.5 rounded-lg font-semibold text-brand-sageDeep lg:inline-flex">
             See prices <span aria-hidden="true">→</span>
           </Link>
