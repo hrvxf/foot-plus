@@ -10,6 +10,7 @@ import { serviceLocations } from "../../lib/locations";
 import { KATIE_ID, SITE_URL, SOUTHAMPTON_BUSINESS_ID, businessProfiles, coveragePlaces, facebookUrl, locationEmails, locationPhones, DEFAULT_SOCIAL_IMAGE, searchImages, southamptonWhatsAppHref } from "../../lib/site";
 import PreferredImage from "../../components/site/PreferredImage";
 import { getRating, googleRatingLine } from "../../lib/reviews";
+import FirstReview from "../../components/reviews/FirstReview";
 import ReviewsSection from "../../components/reviews/ReviewsSection";
 import TreatmentsMarquee from "../../components/location/TreatmentsMarquee";
 import CoverageWall from "../../components/location/CoverageWall";
@@ -87,6 +88,8 @@ export default function SouthamptonLocationPage() {
         rating={getRating("southampton")}
       />
 
+      {/* Until Southampton has about three reviews: one review, no rating. Then ReviewsSection takes over. */}
+      <FirstReview location="southampton" id="southampton-first-review" heading="Katie's first review" />
       <ReviewsSection scope="southampton" id="southampton-reviews" analyticsPrefix="southampton" />
 
       <TreatmentsMarquee id="southampton-services" place="Southampton" />
