@@ -175,12 +175,23 @@ export const reviewLocations: Record<ReviewLocation, LocationReviews> = {
     // Filled in by the daily sync from `placeName`.
     placeId: "",
     placeName: "Foot+ Southampton",
-    rating: { average: 0, count: 0 },
-    checked: "2026-11-11",
+    rating: { average: 5.0, count: 1 },
+    checked: "2026-12-10",
     // Add Foot+ Southampton's Google profile and review links when it has a listing.
     readUrl: "",
     writeUrl: "https://g.page/r/CSxFOLYdDyIoEBM/review",
-    reviews: [],
+    // While `enabled` is false, the first review here shows on the Southampton page
+    // without a rating or count (FirstReview). It gives way to the full section once switched on.
+    reviews: [
+      {
+        name: "Zoe F.",
+        month: "2026-12",
+        rating: 5,
+        text: "Absolutely incredible service from Katie. She made me feel instantly at ease and answered all questions I had in a professional and knowledgable manner. I will definitely be using this service for all my future foot needs. Thank you Katie!",
+        excerpt: "… She made me feel instantly at ease and answered all questions I had in a professional and knowledgable manner. …",
+        highlight: "instantly at ease",
+      },
+    ],
   },
 };
 
@@ -242,6 +253,12 @@ export function getReviews(scope: ReviewScope, limit = 3) {
     }
   }
   return mixed;
+}
+
+/** A location's first review while it has too few to switch its rating on. Null once it's on. */
+export function getFirstReview(location: ReviewLocation) {
+  const { enabled, reviews } = reviewLocations[location];
+  return enabled ? null : (reviews[0] ?? null);
 }
 
 /** Google links for each location in scope (one per location). */
