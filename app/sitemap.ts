@@ -13,7 +13,7 @@ const pages: Record<string, string> = {
   "/locations/bristol": "2026-11-25",
   "/locations/bristol/areas-we-cover": "2026-11-21",
   "/locations/southampton": "2026-11-25",
-  "/toenail-cutting-bristol": "2026-11-23",
+  "/toenail-cutting-bristol": "2026-12-10",
   "/toenail-cutting-southampton": "2026-11-23",
   "/foot-care-services": "2026-11-25",
   "/hard-skin-and-callus": "2026-11-25",

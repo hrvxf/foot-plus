@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 
-import { bristolContactActions } from "../components/site/ContactIcons";
-import NailCuttingPage from "../components/site/NailCuttingPage";
-import { serviceLocations } from "../lib/locations";
+import BristolNailPage from "../components/nails/BristolNailPage";
 import { ADAM_ID, BRISTOL_BUSINESS_ID, DEFAULT_SOCIAL_IMAGE, prices, SITE_URL, searchImages } from "../lib/site";
 import PreferredImage from "../components/site/PreferredImage";
 import { googleRatingLine } from "../lib/reviews";
@@ -33,30 +31,42 @@ export const metadata: Metadata = {
   },
   robots: { index: true, follow: true },
 };
+// Written as Adam ("I"), like the Bristol location page. Also published as FAQPage structured data.
 const faqs = [
   {
-    question: "Can you visit just to cut my toenails?",
-    answer:
-      "Yes. Toenail cutting can be the only reason for your visit. Adam checks your feet first and can help with other routine nail or skin care while he is there.",
+    question: "Can you come just to cut my toenails?",
+    answer: "Yes. Nail cutting on its own is a perfectly good reason for a visit.",
   },
   {
-    question: "Can you cut thickened toenails?",
+    question: "Can you cut thick toenails?",
     answer:
-      "Where suitable, Adam can trim and conservatively reduce thickened nails. Routine reduction manages the nail; it does not diagnose or cure every underlying cause.",
+      "Yes, where suitable. I reduce them carefully, so they’re easier to manage and more comfortable in shoes.",
   },
   {
-    question: "Is this a pedicure or a podiatry appointment?",
+    question: "I have diabetes. Can you cut my nails?",
     answer:
-      "Neither. It's routine nail and foot care from a qualified Foot Health Practitioner.",
+      "Yes. I check circulation and sensation at your first visit and at reviews. Urgent problems need your GP.",
   },
   {
-    question: "How often will I need my toenails cut?",
-    answer: "It depends on nail growth, footwear and mobility. Adam can suggest a routine that suits you.",
+    question: "How often will I need a visit?",
+    answer: "I usually suggest every 6 to 8 weeks. It depends how fast your nails grow.",
   },
   {
-    question: "Can a relative or carer arrange and attend the visit?",
+    question: "Can I arrange it for someone else?",
     answer:
-      "Yes. A relative, carer or support worker can help enquire, coordinate access and be present, with appropriate consent from the person receiving care.",
+      "Yes. Lots of visits are arranged by a relative or carer, with the person’s agreement. You’re welcome to be there.",
+  },
+  {
+    question: "Can two of us be seen together?",
+    answer: "Yes, and there’s no travel charge.",
+  },
+  {
+    question: "What is a Foot Health Practitioner?",
+    answer: "Someone trained in routine nail and foot care. If you need a podiatrist or your GP, I’ll tell you.",
+  },
+  {
+    question: "How do I pay?",
+    answer: "At the end of the visit, by cash, card, cheque or bank transfer.",
   },
 ];
 const schema = {
@@ -122,16 +132,7 @@ export default function ToenailCuttingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <PreferredImage path="/toenail-cutting-bristol" image={searchImages.bristol} />
-      <NailCuttingPage
-        location={serviceLocations.bristol}
-        coverage="Central, north, south and east Bristol, including Clifton, Redland, Bishopston, Henleaze, Bedminster, Southville and Easton. Nearby towns by request."
-        aboutHref="/locations/bristol#adam-james"
-        areasHref="/locations/bristol/areas-we-cover"
-        bookingHref="/book?location=bristol&service=nails"
-        contactActions={bristolContactActions({ analyticsPrefix: "nails-hero" })}
-        faqs={faqs}
-        analyticsPrefix="nails"
-      />
+      <BristolNailPage faqs={faqs} />
     </>
   );
 }
