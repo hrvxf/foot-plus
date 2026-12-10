@@ -44,7 +44,7 @@ const steps = [
     title: "You send a request.",
     text: "Online, by phone or on WhatsApp. I’ll usually reply within 24 hours, with a day that suits.",
   },
-  { title: "I come to you.", text: "I bring my own seat. A chair for you and good light is all we need." },
+  { title: "I come to your home.", text: "I bring my own seat. A chair for you and good light is all we need." },
   { title: "We agree what to do.", text: "A chat and a proper look first. Nothing happens that you’re not happy with." },
   { title: "Then put your feet up.", text: "I’ll take care of the rest, in no rush." },
 ];
@@ -113,9 +113,9 @@ function Hero() {
             <li>
               <Link href={bristol.href} className={`inline-flex min-h-11 items-center rounded font-semibold text-brand-sageDeep ${focusRing}`}>
                 {bristol.displayName}
-              </Link>
+              </Link>{" "}
             </li>
-            <li aria-hidden="true">/</li>
+            <li aria-hidden="true">/ </li>
             <li aria-current="page">Toenail cutting</li>
           </ol>
         </nav>
@@ -124,22 +124,21 @@ function Hero() {
           className="mt-2 font-heading text-[clamp(2.4rem,11vw,2.75rem)] font-bold leading-[1.02] tracking-[-0.035em] text-brand-charcoal md:text-6xl lg:text-[3.125rem] xl:text-[3.75rem]"
         >
           Toenail cutting in&nbsp;Bristol,
-          <br />
-          <span className="text-brand-sage">in your own chair.</span>
+          <br />{" "}
+          <span className="text-brand-sage">in your own home.</span>
         </h1>
-        <p className="mt-5 text-lg leading-[1.55] text-brand-muted">No reaching, no travelling, no rushing. I&nbsp;come to you.</p>
         {rating && rating.average >= 4.5 && (
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 text-[0.9375rem] font-medium text-brand-charcoal">
+          <p className="mt-5 flex flex-wrap items-center gap-x-2 text-[0.9375rem] font-medium text-brand-charcoal">
             <span aria-hidden="true" className="tracking-[2px] text-brand-gold">
               ★★★★★
-            </span>
+            </span>{" "}
             {rating.average.toFixed(1)} from {rating.count} Google reviews
           </p>
         )}
         <div className="mt-8 hidden items-center gap-6 md:flex" data-hero-actions>
           <Link href={bookingHref} className={solidButton} data-analytics-id="nails-hero-book">
             Request a visit
-          </Link>
+          </Link>{" "}
           {whatsapp && (
             <a href={whatsapp.href} target="_blank" rel="noopener noreferrer" className={arrowLink} data-analytics-id={whatsapp.analyticsId}>
               {whatsapp.label}
@@ -160,7 +159,7 @@ function Hero() {
         />
         <p className="absolute left-[22px] top-5 font-heading text-[1.5625rem] font-bold leading-[1.1] tracking-[-0.03em] text-white lg:left-8 lg:top-[26px] lg:text-[2.125rem]">
           All over
-          <br />
+          <br />{" "}
           Bristol.
         </p>
       </div>
@@ -173,7 +172,7 @@ function Included() {
     <section aria-labelledby="included-heading" className={section}>
       <h2 id="included-heading" className={heading}>
         More than
-        <br />
+        <br />{" "}
         <span className="text-brand-sage">a quick trim.</span>
       </h2>
       <ul className="mt-6 border-t-[1.5px] border-brand-charcoal lg:mt-11">
@@ -181,7 +180,7 @@ function Included() {
           <li key={item.title} className="grid gap-x-16 gap-y-1 border-b border-brand-line py-4 lg:grid-cols-2 lg:items-center lg:py-5">
             <h3 className="font-heading text-[1.375rem] font-semibold leading-[1.15] tracking-[-0.02em] text-brand-charcoal lg:text-[2rem]">
               {item.title}
-            </h3>
+            </h3>{" "}
             <p className="text-base leading-[1.55] text-brand-muted lg:text-[1.0625rem]">{item.text}</p>
           </li>
         ))}
@@ -204,9 +203,9 @@ function AdamAndVisit() {
         />
         <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 bg-brand-sageDark px-6 py-4 text-white">
           <span>
-            <span className="block font-heading text-xl font-semibold">{bristol.practitioner?.name}</span>
+            <span className="block font-heading text-xl font-semibold">{bristol.practitioner?.name}</span>{" "}
             <span className="whitespace-nowrap text-sm">Qualified &middot; Insured &middot; DBS-checked</span>
-          </span>
+          </span>{" "}
           <Link
             href="/locations/bristol#adam-james"
             className="inline-flex min-h-11 items-center gap-1.5 rounded-lg font-semibold focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -218,7 +217,7 @@ function AdamAndVisit() {
       <div>
         <h2 id="visit-heading" className={heading}>
           It&rsquo;s me,
-          <br />
+          <br />{" "}
           <span className="text-brand-sage">every time.</span>
         </h2>
         <ol className="mt-7 flex flex-col gap-6 lg:mt-8">
@@ -229,9 +228,9 @@ function AdamAndVisit() {
                 className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-sageDark font-heading text-sm font-semibold text-white"
               >
                 {index + 1}
-              </span>
+              </span>{" "}
               <div>
-                <h3 className="font-heading text-xl font-semibold leading-[1.5] text-brand-charcoal">{step.title}</h3>
+                <h3 className="font-heading text-xl font-semibold leading-[1.5] text-brand-charcoal">{step.title}</h3>{" "}
                 <p className="mt-0.5 text-base leading-[1.55] text-brand-muted">{step.text}</p>
               </div>
             </li>
@@ -264,7 +263,7 @@ function ReviewBand() {
           {after}”
         </blockquote>
         <figcaption className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
-          {review.name}, Google review
+          {review.name}, Google review{" "}
           {readUrl && rating && (
             <a
               href={readUrl}
@@ -287,7 +286,7 @@ function WhereIVisit() {
       <div>
         <h2 id="where-heading" className={heading}>
           Do I
-          <br />
+          <br />{" "}
           <span className="text-brand-sage">visit you?</span>
         </h2>
         <p className="mt-5 font-heading text-[1.375rem] font-semibold leading-[1.35] tracking-[-0.02em] lg:mt-6 lg:text-[2rem]">
@@ -312,7 +311,7 @@ function GoodToKnow({ faqs }: { faqs: NailFaq[] }) {
     <section aria-labelledby="know-heading" className={section}>
       <h2 id="know-heading" className={heading}>
         Good
-        <br />
+        <br />{" "}
         <span className="text-brand-sage">to know.</span>
       </h2>
       <div className="mt-6 grid gap-9 lg:mt-11 lg:grid-cols-2 lg:items-start lg:gap-16">
@@ -322,13 +321,13 @@ function GoodToKnow({ faqs }: { faqs: NailFaq[] }) {
               <summary
                 className={`flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-5 rounded-lg px-1 py-2 font-heading text-[1.0625rem] font-semibold leading-snug text-brand-charcoal lg:min-h-[66px] lg:text-lg [&::-webkit-details-marker]:hidden ${focusRing}`}
               >
-                {faq.question}
+                {faq.question}{" "}
                 <span
                   aria-hidden="true"
                   className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-wash text-xl text-brand-sageDeep transition-colors group-hover:bg-brand-sageDark group-hover:text-white"
                 >
-                  <span className="group-open:hidden">+</span>
-                  <span className="hidden group-open:inline">&minus;</span>
+                  <span className="group-open:hidden">+</span>{" "}
+                  <span className="hidden group-open:inline">&minus;</span>{" "}
                 </span>
               </summary>
               <p className="pb-4 pl-1 pr-11 text-base leading-[1.6] text-brand-muted lg:pb-5 lg:text-[1.0625rem]">{faq.answer}</p>
@@ -361,9 +360,9 @@ function GoodToKnow({ faqs }: { faqs: NailFaq[] }) {
                     href={link.href}
                     className={`flex min-h-[50px] items-center justify-between gap-4 py-2 leading-snug rounded-lg font-semibold text-brand-sageDeep transition-colors hover:text-brand-charcoal ${focusRing}`}
                   >
-                    {link.label}
+                    {link.label}{" "}
                     <span aria-hidden="true">→</span>
-                  </Link>
+                  </Link>{" "}
                 </li>
               ))}
             </ul>
@@ -388,7 +387,7 @@ function ClosingRequest() {
       />
       <h2 id="request-heading" className={heading}>
         Tidy toes,
-        <br />
+        <br />{" "}
         <span className="text-brand-sage">no trip out.</span>
       </h2>
       <p className="mx-auto mt-4 max-w-[460px] text-[1.0625rem] leading-[1.55] text-brand-muted lg:mt-[18px] lg:text-lg">

@@ -402,7 +402,7 @@ function CompactAnswer({
     return (
       <p className={`${line} font-medium text-red-800`}>
         <Info className="h-5 w-5 shrink-0" aria-hidden="true" />
-        Enter a full postcode, like {bookLocation === "southampton" ? "SO16 5LF" : "BS6 7QN"}.
+        Enter a full postcode, like {bookLocation === "southampton" ? "SO14 7LY" : "BS6 7QN"}.
       </p>
     );
   }
