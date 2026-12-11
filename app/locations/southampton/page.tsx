@@ -94,7 +94,10 @@ export default function SouthamptonLocationPage() {
 
       <TreatmentsMarquee id="southampton-services" place="Southampton" />
 
-      <CoverageWall id="southampton-coverage" source="southampton" summary="Southampton and nearby." places={coveragePlaces.southampton} />
+      <CoverageWall id="southampton-coverage" source="southampton" summary="Southampton and nearby." places={coveragePlaces.southampton}
+        areasHref="/locations/southampton/areas-we-cover"
+        areasLabel="Every area we cover in Southampton"
+      />
 
       <VisitChat id="southampton-process" practitioner="Katie" place="Romsey" replies="Replies within 24 hours by WhatsApp or email." />
 
