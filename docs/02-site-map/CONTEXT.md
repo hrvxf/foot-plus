@@ -30,6 +30,7 @@ Content comes from these files, never typed straight into a page. Change the fac
 | `/` | Brand front door for both locations: why a home visit, treatments, prices, reviews, routing to a practitioner. `app/components/HomeContent.tsx` + `app/components/home/` |
 | `/locations/bristol`, `/locations/southampton` | Meeting the practitioner. `app/components/location/` |
 | `/locations/bristol/areas-we-cover` | Bristol coverage hub with postcode checker (replaced 16 area pages; see `docs/03-seo-and-content/area-pages-consolidation.md`) |
+| `/locations/southampton/areas-we-cover` | Southampton coverage hub, same layout as Bristol's. Places are Katie's Google Business Profile service area (`coveragePlaces.southampton`) in two cards: Southampton, then nearby towns |
 | `/toenail-cutting-bristol`, `/toenail-cutting-southampton` | Main search-intent pages for nail cutting. Bristol: `app/components/nails/BristolNailPage.tsx` (illustrated map `public/images/bristol-map.svg`). Southampton: `app/components/site/NailCuttingPage.tsx` |
 | `/corn-treatment`, `/hard-skin-and-callus`, `/cracked-heels` | Shared treatment pages (`app/components/site/TreatmentPage.tsx`) |
 | `/foot-care-services` (was `/services`, 301), `/prices`, `/advice`, `/advice/[slug]`, `/partners` | Shared pages. `/about` was folded into the location pages in Nov 2026 (301 to `/locations`; practitioner anchors are `/locations/bristol#adam-james` and `/locations/southampton#katie-preston`) |
