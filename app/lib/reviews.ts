@@ -107,7 +107,7 @@ export const reviewLocations: Record<ReviewLocation, LocationReviews> = {
         month: "2026-12",
         rating: 5,
         text: "Adam provided excellent care for my 13-year-old son with ASD during a home visit for ingrown toenails. He was calm, patient, and respectful, which made my son feel comfortable right away. The treatment was done carefully and made a big difference straight away. I’d happily recommend Adam to other families.",
-        excerpt: "… He was calm, patient, and respectful, which made my son feel comfortable right away. …",
+        excerpt: "Adam provided excellent care for my 13-year-old son with ASD during a home visit for ingrown toenails. He was calm, patient, and respectful …",
         highlight: "calm, patient, and respectful",
       },
       {
