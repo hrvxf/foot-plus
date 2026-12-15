@@ -85,8 +85,8 @@ export const reviewLocations: Record<ReviewLocation, LocationReviews> = {
     label: "Bristol",
     enabled: true,
     placeId: "ChIJocFh7_g3GqERyA37JOJh0VQ",
-    rating: { average: 5.0, count: 11 },
-    checked: "2026-12-04",
+    rating: { average: 5.0, count: 12 },
+    checked: "2026-12-15",
     readUrl: "https://maps.google.com/maps?cid=6111773793229409736",
     writeUrl: "https://search.google.com/local/writereview?placeid=ChIJocFh7_g3GqERyA37JOJh0VQ",
     // Sheena B. (Jul 2026) is shown on /supported-living-foot-care only (careSettingsReview);
@@ -100,6 +100,15 @@ export const reviewLocations: Record<ReviewLocation, LocationReviews> = {
         text: "We cannot recommend Adam highly enough! He provides a wonderful home foot care service for my mum, and from the very first visit, his friendly, caring and professional approach has really stood out. Adam is incredibly kind, patient and attentive, always taking the time to make sure Mum feels comfortable, listened to and well looked after. It is clear that her wellbeing is genuinely at the heart of everything he does, and he goes above and beyond to provide a service that is not only professional but also personal and reassuring. Having someone you can trust to care for a loved one is so important, and Adam certainly provides that peace of mind. His warm nature and genuine compassion makes all the difference. We are so grateful for the care he provides and would wholeheartedly recommend his services to anyone looking for friendly, reliable and compassionate foot care in the comfort of their own home. Thank you, Adam, for the wonderful work you do!",
         excerpt: "… Having someone you can trust to care for a loved one is so important, and Adam certainly provides that peace of mind. …",
         highlight: "peace of mind",
+      },
+      {
+        // Posted by a parent for their son; Google name shown as given.
+        name: "blocky ninja",
+        month: "2026-12",
+        rating: 5,
+        text: "Adam provided excellent care for my 13-year-old son with ASD during a home visit for ingrown toenails. He was calm, patient, and respectful, which made my son feel comfortable right away. The treatment was done carefully and made a big difference straight away. I’d happily recommend Adam to other families.",
+        excerpt: "… He was calm, patient, and respectful, which made my son feel comfortable right away. …",
+        highlight: "calm, patient, and respectful",
       },
       {
         name: "Hazel W.",
