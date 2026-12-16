@@ -85,8 +85,8 @@ export const reviewLocations: Record<ReviewLocation, LocationReviews> = {
     label: "Bristol",
     enabled: true,
     placeId: "ChIJocFh7_g3GqERyA37JOJh0VQ",
-    rating: { average: 5.0, count: 12 },
-    checked: "2026-12-15",
+    rating: { average: 5.0, count: 13 },
+    checked: "2026-12-16",
     readUrl: "https://maps.google.com/maps?cid=6111773793229409736",
     writeUrl: "https://search.google.com/local/writereview?placeid=ChIJocFh7_g3GqERyA37JOJh0VQ",
     // Sheena B. (Jul 2026) is shown on /supported-living-foot-care only (careSettingsReview);
@@ -102,8 +102,17 @@ export const reviewLocations: Record<ReviewLocation, LocationReviews> = {
         highlight: "peace of mind",
       },
       {
+        // Posted by Andrea for her mum.
+        name: "Andrea W.",
+        month: "2026-12",
+        rating: 5,
+        text: "I found Adam on-line for my mother who is 84 and lives in Clifton, Bristol. She needs care. I live in France but came over the week of the appointment. He cut her complicated nails, gave advice, cleansed and moisturised, all with great care and humour. Highly recommend!",
+        excerpt: "… He cut her complicated nails, gave advice, cleansed and moisturised, all with great care and humour. Highly recommend!",
+        highlight: "great care and humour",
+      },
+      {
         // Posted by a parent for their son; Google name shown as given.
-        name: "blocky ninja",
+        name: "blocky ninja9",
         month: "2026-12",
         rating: 5,
         text: "Adam provided excellent care for my 13-year-old son with ASD during a home visit for ingrown toenails. He was calm, patient, and respectful, which made my son feel comfortable right away. The treatment was done carefully and made a big difference straight away. I’d happily recommend Adam to other families.",
