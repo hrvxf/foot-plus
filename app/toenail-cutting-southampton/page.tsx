@@ -44,9 +44,19 @@ const faqs = [
       "Neither. It's routine nail and foot care from a qualified Foot Health Practitioner.",
   },
   {
+    question: "Do you visit older people at home?",
+    answer:
+      "Yes. Katie comes to you, so there is no travelling or waiting room. It suits older people, and anyone who can't easily reach their feet or get out.",
+  },
+  {
     question: "Can I book for a parent or someone I care for?",
     answer:
       "Yes. A relative, carer or support worker can arrange the visit and be there, with the agreement of the person receiving care.",
+  },
+  {
+    question: "Is there a travel charge?",
+    answer:
+      "Travel is free within 2 miles of Katie's base, £5 from 2 to 7 miles, and from £10 beyond that. We confirm any fee before you book.",
   },
 ];
 
@@ -105,7 +115,7 @@ export default function ToenailCuttingSouthamptonPage() {
       <PreferredImage path="/toenail-cutting-southampton" image={searchImages.southampton} />
       <NailCuttingPage
         location={serviceLocations.southampton}
-        intro="Katie Preston visits you at home to cut, file and thin difficult toenails."
+        intro="Home visits for older people, and anyone who can't easily get out. Katie Preston cuts, files and thins difficult toenails."
         coverage={serviceLocations.southampton.coverage}
         aboutHref="/locations/southampton#katie-preston"
         bookingHref={bookingHref}
